@@ -4693,6 +4693,14 @@
 </div>
 
 <script>
+  // ป้าย DBD: onerror บนแท็กทำงานได้แค่ตอนที่ DBD ตอบ error กลับมา แต่ตอนล่ม เซิร์ฟเวอร์ค้าง 15 วินาทีก่อนตอบ 503 (วัด 29 พ.ย. 2026)
+  // ป้ายจึงว่างตลอดช่วงนั้น -> ครบ 3 วินาทีนับจากเปิดหน้าแล้วรูปยังไม่มา เรียก onerror ตัวเดิมให้สลับไปสำเนาเลย
+  // รูปหลักยังเป็นของ DBD เหมือนเดิม สำเนาขึ้นแทนเฉพาะตอนที่ DBD error หรือช้าเกิน
+  const dbdImg = document.querySelector('.dbd img');
+  if (dbdImg) setTimeout(() => {
+    if (dbdImg.onerror && !(dbdImg.complete && dbdImg.naturalWidth)) dbdImg.onerror();
+  }, Math.max(0, 3000 - performance.now()));
+
   // เมนูมือถือ
   const menuToggle = document.querySelector('.menu-toggle');
   const primaryNav = document.querySelector('#primary-nav');
