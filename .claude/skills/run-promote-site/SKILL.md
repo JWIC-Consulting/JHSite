@@ -81,7 +81,7 @@ Measured on the hero master `jwic-month-60.mp4` (21 Oct 2026, SSIM against the m
 
 | Encode | Video kbps | SSIM |
 |---|---|---|
-| libx264 CRF 26 — the current `video/month.mp4`, CPU, made before the rule | 970 | 0.9946 |
+| libx264 CRF 26 — `video/month.mp4` until 11 Dec 2026, CPU, made before the rule | 970 | 0.9946 |
 | **this recipe** (cq 30, max 3M) | 2034 | 0.9961 |
 | NVENC cq 34 | 1630 | 0.9950 |
 | NVENC cq 36 | 1339 | 0.9943 |
@@ -89,6 +89,10 @@ Measured on the hero master `jwic-month-60.mp4` (21 Oct 2026, SSIM against the m
 
 NVENC needs about 1.7× libx264's bitrate for the same SSIM. When a file must be smaller, raise `-cq` (34 matches the
 old file's quality); a bitrate target loses to CQ at the same size.
+
+The owner keeps the web files near their old size rather than taking the recipe's 2× (11 Dec 2026, new-logo re-encode):
+`video/month.mp4` = `-cq 33 -maxrate 1.4M -bufsize 2.8M` (15.1 MB, SSIM 0.9918; the recipe gave 25.4 MB) and
+`video/localization.mp4` = `-cq 32 -maxrate 2M -bufsize 4M` (18.6 MB, SSIM 0.9976, the old file's 0.9974).
 
 ## Run (human path)
 
