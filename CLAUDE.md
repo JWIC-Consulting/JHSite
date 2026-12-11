@@ -2,7 +2,7 @@
 
 Landing page selling Microsoft Dynamics 365 Business Central localization for Thai businesses (JWIC Consulting, single page, TH/EN).
 
-- **Live: https://www.jwicconsulting.com/** — GitHub Pages deploys on every push to `main` (repo sunshanlin/JHSite, **public**). Never delete `CNAME` at the root, or the custom domain breaks.
+- **Live: https://www.jwicconsulting.com/** — GitHub Pages deploys on every push to `main` (repo JWIC-Consulting/JHSite, **public**). Never delete `CNAME` at the root, or the custom domain breaks.
 - One file: `index.html` — all HTML + CSS inline, no build step, no dependencies (`poster.html` = A4 poster, printed to PDF).
 - Run / screenshot / test: skill `/run-promote-site` (not `python -m http.server` — python on this machine is a Store stub).
 - Contact: phone/LINE 084-148-7480 (Jirapat Wichayapong — Sun) · e-mail **`jirapat@jwicconsulting.com`** (domain mailbox on Microsoft 365, replaced `jirapat.wi@outlook.co.th` on 20 Nov 2026) in every file of this repo (page, JSON-LD, articles, print pages, llms.txt, PRODUCT.md), never mixed with the old Outlook addresses — schema and Google Business Profile should match. The LINE QR code in `#contact` (`img/line-qr.svg`) is an image of the button's link, so grep cannot find it: a new LINE ID means remaking it with `D:\Riposte\qr.cjs`.
@@ -63,7 +63,7 @@ Presales (the former `_presales/`) moved to `D:\BC\Project\JHCore\docs\Presentat
 
 - `#vat-service` on the live site calls `https://api.jwicconsulting.com/vat` (the worker's custom domain in `worker/wrangler.toml`) cross-origin, relying on CORS in `vat-proxy.js` · run locally (localhost) it calls `https://jwic-vat.jwic.workers.dev` instead (or `?vat=<url>`) · CSP `connect-src` must list both hosts.
 - ⚠ **The `www` and apex records in Cloudflare must always be grey-cloud (DNS only)** — GitHub Pages can renew its Let's Encrypt cert only while DNS points straight at it. The old route `www.jwicconsulting.com/api/vat*` needed orange cloud on www, so the cert could not renew (status `bad_authz`), expired on 18 Oct 2026, and Cloudflare Full (strict) answered 526 for the whole site; hence the `api` subdomain.
-- Cert status on GitHub: `gh api repos/sunshanlin/JHSite/pages --jq .https_certificate` · worker check: `curl -s "https://api.jwicconsulting.com/vat?tin=0105558000123"` returning JSON that starts `{"ok"` = working.
+- Cert status on GitHub: `gh api repos/JWIC-Consulting/JHSite/pages --jq .https_certificate` · worker check: `curl -s "https://api.jwicconsulting.com/vat?tin=0105558000123"` returning JSON that starts `{"ok"` = working.
 - Limit 20 requests/minute/IP (`[[unsafe.bindings]]` named RL) · the Revenue Department account goes in via `npx wrangler secret put RD_USER`, never in code — every file in `worker/` is a public URL.
 
 ## CI
