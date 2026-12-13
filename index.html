@@ -1855,10 +1855,10 @@
      .sub กับ .slider-hint เดิม #57746F ได้ 4.43 บนพื้นนี้ ไม่ผ่าน AA → --ui-muted ได้ 5.35 */
   #reports { background: var(--ui-tint); }
   #reports .sub, #reports .slider-hint { color: var(--ui-muted); }
-  /* #faq ต่อจาก #cost-trace (.alt) ที่เป็น --ui-page เหมือน body → พื้นขาวให้แยกจาก Highlight Feature
+  /* #faq ต่อจาก #pricing (ย้ายมาอยู่หลัง #cost-trace 13 ธ.ค. 2026) ที่เป็น --ui-page เหมือน body → พื้นขาวให้แยกกัน
      ขาวไม่ใช่ ivory: ตอนเลือก (5 ต.ค. 2026) ยังมี .sub #57746F ซึ่งบน ivory ได้ 4.40 ไม่ผ่าน AA · บนขาว 5.08 */
   #faq { background: #fff; }
-  /* #pp36 ต่อจาก #pricing ที่พื้นเดียวกัน ตั้งแต่ #contact ย้ายไปล่างสุด (28 พ.ย. 2026) → พื้นขาวแบบ #faq */
+  /* #pp36 ต่อจาก #reports (--ui-tint) ตั้งแต่ #pricing ย้ายลงไปก่อน #faq (13 ธ.ค. 2026) → พื้นขาวแบบ #faq */
   #pp36 { background: #fff; }
   /* showcase: ทราย → มิ้นต์ → น้ำทะเล สูงขึ้นมาหลังแผงฟีเจอร์ครึ่งล่าง (แบบ Industries ของ MS) */
   #features {
@@ -3536,8 +3536,8 @@
     <div class="links" id="primary-nav">
       <a href="#services">บริการ</a>
       <a href="#features">ฟังก์ชัน</a>
-      <a href="#pricing">แพ็กเกจ</a>
       <a href="#pp36">นำเสนอ</a>
+      <a href="#pricing">แพ็กเกจ</a>
       <a href="#faq">FAQ</a>
       <a href="#about">เกี่ยวกับเรา</a>
       <a href="#articles">บทความ</a>
@@ -3940,120 +3940,6 @@
   </div>
 </section>
 
-<section id="pricing">
-  <div class="wrap">
-    <p class="section-kicker">Transparent <wbr>Pricing</p>
-    <h2>เริ่ม<wbr>วางแผน<wbr>งบประมาณ<wbr>ได้<wbr>ตั้งแต่<wbr>วันนี้</h2>
-    <div class="pricing-plans">
-      <div class="plan-group reveal">
-        <div class="plan-group-cards">
-      <article class="plan-card plan-dark plan-loc reveal">
-        <div class="plan-banner">
-          <span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9"/><path d="M14 8H9M14 12H9M14 16h-3"/><path d="M6 8H3.5a1.5 1.5 0 0 0 0 3H6M6 13H3.5a1.5 1.5 0 0 0 0 3H6"/><path d="M6 5.5v13"/></svg></span>
-          <p class="plan-banner-text">ผู้ใช้ <wbr>Business <wbr>Central <wbr>อยู่แล้ว</p>
-        </div>
-        <div class="plan-body">
-          <h3 class="plan-name">JWIC Thai Localization</h3>
-          <p class="plan-desc">ยกระดับ <wbr>Microsoft <wbr>Dynamics <wbr>365 <wbr>Business <wbr>Central <wbr>ให้<wbr>รองรับ<wbr>การ<wbr>ดำเนินงาน<wbr>และ<wbr>ข้อกำหนด<wbr>ด้าน<wbr>ภาษี<wbr>ของ<wbr>ประเทศไทย<wbr>อย่าง<wbr>ครบถ้วน</p>
-          <div class="plan-price">
-            <div class="plan-price-box">
-              <span class="plan-price-prefix">ราคา<wbr>แพ็กเกจ</span>
-              <s class="plan-price-was">300,000 บาท</s>
-              <div class="plan-price-line">
-                <strong>280,000<sup aria-hidden="true">*</sup></strong>
-                <span class="plan-currency">บาท</span>
-              </div>
-              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
-            </div>
-          </div>
-          <p class="plan-note">ต่อ <wbr>1 <wbr>Tenant <wbr>ชำระ<wbr>ครั้ง<wbr>เดียว <wbr>ใช้<wbr>งาน<wbr>ได้<wbr>ตลอดไป</p>
-          <a class="pricing-cta" href="#contact">ปรึกษา<wbr>การ<wbr>ติดตั้ง <wbr>ฟรี</a>
-          <details class="plan-more">
-            <summary class="plan-list-head">สิ่งที่<wbr>รวม<wbr>ใน<wbr>แพ็กเกจ</summary>
-          <ul class="plan-features">
-            <li>รายงาน<wbr>ภาษี<wbr>ซื้อ<wbr>ขาย <wbr>ภ.พ.30 <wbr>และ<wbr>ใบแนบ <wbr>รองรับ<wbr>สำนักงานใหญ่<wbr>และ<wbr>สาขา</li>
-            <li>ภาษี<wbr>หัก <wbr>ณ <wbr>ที่จ่าย <wbr>หนังสือ<wbr>รับรอง <wbr>50 <wbr>ทวิ <wbr>และ <wbr>ภ.ง.ด.2, <wbr>3, <wbr>53, <wbr>54 <wbr>พร้อม<wbr>ใบแนบ <wbr>ภ.ง.ด. <wbr>และ <wbr>Text <wbr>File</li>
-            <li>ระบบ<wbr>วางบิล<wbr>และ<wbr>พิมพ์<wbr>ใบเสร็จ<wbr>รับเงิน</li>
-            <li>ฟอร์ม<wbr>เอกสาร<wbr>ไทย<wbr>กว่า <wbr>20 <wbr>ชุด</li>
-            <li>อบรม<wbr>การ<wbr>ใช้งาน <wbr>ทดสอบ <wbr>และ<wbr>คู่มือ<wbr>การ<wbr>ใช้งาน</li>
-            <li>รายงาน<wbr>ทะเบียน<wbr>ทรัพย์สิน<wbr>และ <wbr>Stock <wbr>Card</li>
-            <li>สร้าง<wbr>ข้อมูล<wbr>ลูกค้า<wbr>และ<wbr>ผู้ขาย <wbr>ด้วย<wbr>ระบบ<wbr>ค้นหา<wbr>ข้อมูล<wbr>เลข<wbr>ประจำตัว<wbr>ผู้เสียภาษี<wbr>จาก<wbr>กรมสรรพากร <wbr>(VAT <wbr>Service)</li>
-            <li>และ<wbr>ฟังก์ชัน<wbr>น่าสนใจ<wbr>อื่น ๆ</li>
-          </ul>
-          </details>
-        </div>
-      </article>
-      <article class="plan-card plan-dark plan-full reveal">
-        <div class="plan-banner">
-          <span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
-          <p class="plan-banner-text">เริ่ม<wbr>วาง<wbr>ระบบ<wbr>ใหม่<wbr>ครบ<wbr>ทุก<wbr>ขั้นตอน</p>
-        </div>
-        <div class="plan-body">
-          <h3 class="plan-name">Dynamics 365 Business Central Implementation</h3>
-          <p class="plan-desc">ดูแล<wbr>ครบ<wbr>ตั้งแต่<wbr>วิเคราะห์<wbr>กระบวนการ <wbr>ตั้งค่า<wbr>ระบบ <wbr>ย้าย<wbr>ข้อมูล <wbr>อบรม<wbr>ผู้ใช้งาน <wbr>จนถึง<wbr>การ<wbr>สนับสนุน<wbr>ใน<wbr>ช่วง<wbr>เริ่ม<wbr>ใช้งาน<wbr>จริง</p>
-          <div class="plan-price">
-            <div class="plan-price-box">
-              <span class="plan-price-prefix">ราคา</span>
-              <strong class="plan-price-quote">ตาม<wbr>ขอบเขต<wbr>งาน<sup aria-hidden="true">*</sup></strong>
-              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
-            </div>
-          </div>
-          <a class="pricing-cta" href="#contact">ปรึกษา<wbr>ขอบเขต<wbr>โครงการ <wbr>ฟรี</a>
-          <details class="plan-more">
-            <summary class="plan-list-head">ขอบเขต<wbr>งาน<wbr>ที่<wbr>ดูแล</summary>
-          <ul class="plan-features">
-            <li>รวม <wbr>JWIC <wbr>Thai <wbr>Localization <wbr>ใน<wbr>แพ็กเกจ</li>
-            <li>เก็บ<wbr>ความ<wbr>ต้องการ <wbr>วิเคราะห์ <wbr>Fit-Gap <wbr>และ<wbr>ออกแบบ<wbr>ระบบ</li>
-            <li>ย้าย <wbr>Master <wbr>Data <wbr>และ<wbr>ยอด<wbr>ยกมา<wbr>เข้า<wbr>ระบบ</li>
-            <li>จัดทำ<wbr>คู่มือ <wbr>อบรม<wbr>ผู้ใช้ <wbr>และ<wbr>ดูแล<wbr>การ<wbr>ทดสอบ<wbr>ระบบ <wbr>(UAT)</li>
-            <li>ดูแล<wbr>การ<wbr>ขึ้น<wbr>ระบบจริง <wbr>พร้อม <wbr>Hypercare</li>
-            <li>สนับสนุน<wbr>การ<wbr>ปิด<wbr>บัญชี<wbr>หลังจาก<wbr>ขึ้น<wbr>ระบบ</li>
-          </ul>
-          <div class="plan-assurance"><strong>ยืนยัน<wbr>ขอบเขต<wbr>และ<wbr>ราคา<wbr>ก่อน<wbr>เริ่มงาน</strong>หลัง<wbr>วิเคราะห์ <wbr>Fit-Gap <wbr>เรา<wbr>จะ<wbr>สรุป<wbr>ขอบเขต<wbr>งาน<wbr>และ<wbr>ราคา<wbr>ให้<wbr>ยืนยัน <wbr>งาน<wbr>เพิ่มเติม<wbr>จะ<wbr>แจ้ง<wbr>ผลกระทบ<wbr>และ<wbr>ขอ<wbr>อนุมัติ<wbr>ก่อน<wbr>เสมอ</div>
-          </details>
-        </div>
-      </article>
-        </div>
-      </div>
-      <article class="plan-card plan-ondemand reveal">
-        <div class="plan-banner">
-          <span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7.6V12l3.3 2"/></svg></span>
-          <p class="plan-banner-text">งาน<wbr>เฉพาะกิจ <wbr>คิด<wbr>ตาม<wbr>วัน<wbr>ทำงาน</p>
-        </div>
-        <div class="plan-body">
-          <h3 class="plan-name">On-Demand Consulting</h3>
-          <p class="plan-desc">จ้าง<wbr>ที่ปรึกษา<wbr>ส่งมอบ<wbr>งาน<wbr>ตาม<wbr>ความ<wbr>ต้องการ</p>
-          <div class="plan-price">
-            <div class="plan-price-box">
-              <span class="plan-price-prefix">ราคา</span>
-              <div class="plan-price-line">
-                <strong>9,000<sup aria-hidden="true">*</sup></strong>
-                <span class="plan-currency">บาท</span>
-                <span class="plan-price-unit">/ Manday</span>
-              </div>
-              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
-            </div>
-          </div>
-          <a class="pricing-cta" href="#contact">รับ<wbr>การ<wbr>ประเมิน <wbr>Manday <wbr>ฟรี</a>
-          <details class="plan-more">
-            <summary class="plan-list-head">บริการ</summary>
-          <ul class="plan-features">
-            <li>งาน <wbr>Presales <wbr>สาธิต<wbr>ระบบ <wbr>ตอบ<wbr>คำถาม<wbr>เชิง<wbr>เทคนิค <wbr>และ<wbr>ประเมิน<wbr>ความ<wbr>เหมาะสม</li>
-            <li>เก็บ <wbr>Requirement <wbr>และ<wbr>วิเคราะห์ <wbr>Fit-Gap</li>
-            <li>ออกแบบ<wbr>ระบบ <wbr>และ<wbr>จัดทำ<wbr>เอกสาร <wbr>Functional <wbr>Design</li>
-            <li>งาน <wbr>Develop <wbr>และ <wbr>Customization <wbr>(AL <wbr>Extension)</li>
-            <li>ปรับ<wbr>รายงาน<wbr>และ<wbr>ฟอร์ม<wbr>เอกสาร<wbr>ตาม<wbr>ที่<wbr>ต้องการ</li>
-            <li>สื่อสาร<wbr>ภาษา<wbr>อังกฤษ<wbr>ได้</li>
-          </ul>
-          <div class="plan-assurance"><strong>ประเมิน <wbr>Manday <wbr>อย่าง<wbr>เหมาะสม</strong>สรุป<wbr>จำนวน<wbr>วัน<wbr>และ<wbr>สิ่งที่<wbr>จะ<wbr>ได้<wbr>ให้<wbr>ยืนยัน<wbr>ก่อน<wbr>เริ่ม<wbr>งาน <wbr>ถ้า<wbr>มี<wbr>งาน<wbr>เพิ่ม<wbr>จะ<wbr>แจ้ง<wbr>และ<wbr>ขอ<wbr>อนุมัติ<wbr>ก่อน<wbr>ทุก<wbr>ครั้ง</div>
-          </details>
-        </div>
-      </article>
-    </div>
-    <p class="pricing-excludes"><strong>อธิบาย<wbr>เพิ่มเติม</strong>*ราคา<wbr>และ<wbr>ค่าบริการ<wbr>ไม่<wbr>รวม<wbr>ค่า <wbr>Microsoft <wbr>License, <wbr>ค่าบริการ<wbr>ดูแล<wbr>รายปี <wbr>และ <wbr>Customization <wbr>เพิ่มเติม</p>
-  </div>
-</section>
-
 <!-- Highlight Feature 1 — ภ.พ.36 (หน้า PP36 Report ของ JHCore) · เดโมปุ่มขั้นแบบ #cost-trace แต่ฉากเป็น pictograph ไม่ใช่ภาพหน้าจอ (ผู้ใช้สั่ง 4 ต.ค. 2026)
      ข้อความไทยผ่าน jhthai + /kode-thai · ตัวเลขและข้อความในเดโมวาดจากสคริปต์ #pp36 ข้อความใน HTML ต้องตรงกับ T.th ทุกตัวอักษร
      คลิปจากหน้าจอจริงอยู่ขวากล่องนิยาม แบบ #billing-flow (เลขประจำตัวผู้เสียภาษีบนแบบ ภ.พ.36 ถูกปิดไว้ในคลิป) -->
@@ -4323,6 +4209,120 @@
       <dialog class="ct-dlg" id="ct-dlg" aria-label="Cost Traceability"></dialog>
     </div>
     </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="section-kicker">Transparent <wbr>Pricing</p>
+    <h2>เริ่ม<wbr>วางแผน<wbr>งบประมาณ<wbr>ได้<wbr>ตั้งแต่<wbr>วันนี้</h2>
+    <div class="pricing-plans">
+      <div class="plan-group reveal">
+        <div class="plan-group-cards">
+      <article class="plan-card plan-dark plan-loc reveal">
+        <div class="plan-banner">
+          <span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9"/><path d="M14 8H9M14 12H9M14 16h-3"/><path d="M6 8H3.5a1.5 1.5 0 0 0 0 3H6M6 13H3.5a1.5 1.5 0 0 0 0 3H6"/><path d="M6 5.5v13"/></svg></span>
+          <p class="plan-banner-text">ผู้ใช้ <wbr>Business <wbr>Central <wbr>อยู่แล้ว</p>
+        </div>
+        <div class="plan-body">
+          <h3 class="plan-name">JWIC Thai Localization</h3>
+          <p class="plan-desc">ยกระดับ <wbr>Microsoft <wbr>Dynamics <wbr>365 <wbr>Business <wbr>Central <wbr>ให้<wbr>รองรับ<wbr>การ<wbr>ดำเนินงาน<wbr>และ<wbr>ข้อกำหนด<wbr>ด้าน<wbr>ภาษี<wbr>ของ<wbr>ประเทศไทย<wbr>อย่าง<wbr>ครบถ้วน</p>
+          <div class="plan-price">
+            <div class="plan-price-box">
+              <span class="plan-price-prefix">ราคา<wbr>แพ็กเกจ</span>
+              <s class="plan-price-was">300,000 บาท</s>
+              <div class="plan-price-line">
+                <strong>280,000<sup aria-hidden="true">*</sup></strong>
+                <span class="plan-currency">บาท</span>
+              </div>
+              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
+            </div>
+          </div>
+          <p class="plan-note">ต่อ <wbr>1 <wbr>Tenant <wbr>ชำระ<wbr>ครั้ง<wbr>เดียว <wbr>ใช้<wbr>งาน<wbr>ได้<wbr>ตลอดไป</p>
+          <a class="pricing-cta" href="#contact">ปรึกษา<wbr>การ<wbr>ติดตั้ง <wbr>ฟรี</a>
+          <details class="plan-more">
+            <summary class="plan-list-head">สิ่งที่<wbr>รวม<wbr>ใน<wbr>แพ็กเกจ</summary>
+          <ul class="plan-features">
+            <li>รายงาน<wbr>ภาษี<wbr>ซื้อ<wbr>ขาย <wbr>ภ.พ.30 <wbr>และ<wbr>ใบแนบ <wbr>รองรับ<wbr>สำนักงานใหญ่<wbr>และ<wbr>สาขา</li>
+            <li>ภาษี<wbr>หัก <wbr>ณ <wbr>ที่จ่าย <wbr>หนังสือ<wbr>รับรอง <wbr>50 <wbr>ทวิ <wbr>และ <wbr>ภ.ง.ด.2, <wbr>3, <wbr>53, <wbr>54 <wbr>พร้อม<wbr>ใบแนบ <wbr>ภ.ง.ด. <wbr>และ <wbr>Text <wbr>File</li>
+            <li>ระบบ<wbr>วางบิล<wbr>และ<wbr>พิมพ์<wbr>ใบเสร็จ<wbr>รับเงิน</li>
+            <li>ฟอร์ม<wbr>เอกสาร<wbr>ไทย<wbr>กว่า <wbr>20 <wbr>ชุด</li>
+            <li>อบรม<wbr>การ<wbr>ใช้งาน <wbr>ทดสอบ <wbr>และ<wbr>คู่มือ<wbr>การ<wbr>ใช้งาน</li>
+            <li>รายงาน<wbr>ทะเบียน<wbr>ทรัพย์สิน<wbr>และ <wbr>Stock <wbr>Card</li>
+            <li>สร้าง<wbr>ข้อมูล<wbr>ลูกค้า<wbr>และ<wbr>ผู้ขาย <wbr>ด้วย<wbr>ระบบ<wbr>ค้นหา<wbr>ข้อมูล<wbr>เลข<wbr>ประจำตัว<wbr>ผู้เสียภาษี<wbr>จาก<wbr>กรมสรรพากร <wbr>(VAT <wbr>Service)</li>
+            <li>และ<wbr>ฟังก์ชัน<wbr>น่าสนใจ<wbr>อื่น ๆ</li>
+          </ul>
+          </details>
+        </div>
+      </article>
+      <article class="plan-card plan-dark plan-full reveal">
+        <div class="plan-banner">
+          <span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+          <p class="plan-banner-text">เริ่ม<wbr>วาง<wbr>ระบบ<wbr>ใหม่<wbr>ครบ<wbr>ทุก<wbr>ขั้นตอน</p>
+        </div>
+        <div class="plan-body">
+          <h3 class="plan-name">Dynamics 365 Business Central Implementation</h3>
+          <p class="plan-desc">ดูแล<wbr>ครบ<wbr>ตั้งแต่<wbr>วิเคราะห์<wbr>กระบวนการ <wbr>ตั้งค่า<wbr>ระบบ <wbr>ย้าย<wbr>ข้อมูล <wbr>อบรม<wbr>ผู้ใช้งาน <wbr>จนถึง<wbr>การ<wbr>สนับสนุน<wbr>ใน<wbr>ช่วง<wbr>เริ่ม<wbr>ใช้งาน<wbr>จริง</p>
+          <div class="plan-price">
+            <div class="plan-price-box">
+              <span class="plan-price-prefix">ราคา</span>
+              <strong class="plan-price-quote">ตาม<wbr>ขอบเขต<wbr>งาน<sup aria-hidden="true">*</sup></strong>
+              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
+            </div>
+          </div>
+          <a class="pricing-cta" href="#contact">ปรึกษา<wbr>ขอบเขต<wbr>โครงการ <wbr>ฟรี</a>
+          <details class="plan-more">
+            <summary class="plan-list-head">ขอบเขต<wbr>งาน<wbr>ที่<wbr>ดูแล</summary>
+          <ul class="plan-features">
+            <li>รวม <wbr>JWIC <wbr>Thai <wbr>Localization <wbr>ใน<wbr>แพ็กเกจ</li>
+            <li>เก็บ<wbr>ความ<wbr>ต้องการ <wbr>วิเคราะห์ <wbr>Fit-Gap <wbr>และ<wbr>ออกแบบ<wbr>ระบบ</li>
+            <li>ย้าย <wbr>Master <wbr>Data <wbr>และ<wbr>ยอด<wbr>ยกมา<wbr>เข้า<wbr>ระบบ</li>
+            <li>จัดทำ<wbr>คู่มือ <wbr>อบรม<wbr>ผู้ใช้ <wbr>และ<wbr>ดูแล<wbr>การ<wbr>ทดสอบ<wbr>ระบบ <wbr>(UAT)</li>
+            <li>ดูแล<wbr>การ<wbr>ขึ้น<wbr>ระบบจริง <wbr>พร้อม <wbr>Hypercare</li>
+            <li>สนับสนุน<wbr>การ<wbr>ปิด<wbr>บัญชี<wbr>หลังจาก<wbr>ขึ้น<wbr>ระบบ</li>
+          </ul>
+          <div class="plan-assurance"><strong>ยืนยัน<wbr>ขอบเขต<wbr>และ<wbr>ราคา<wbr>ก่อน<wbr>เริ่มงาน</strong>หลัง<wbr>วิเคราะห์ <wbr>Fit-Gap <wbr>เรา<wbr>จะ<wbr>สรุป<wbr>ขอบเขต<wbr>งาน<wbr>และ<wbr>ราคา<wbr>ให้<wbr>ยืนยัน <wbr>งาน<wbr>เพิ่มเติม<wbr>จะ<wbr>แจ้ง<wbr>ผลกระทบ<wbr>และ<wbr>ขอ<wbr>อนุมัติ<wbr>ก่อน<wbr>เสมอ</div>
+          </details>
+        </div>
+      </article>
+        </div>
+      </div>
+      <article class="plan-card plan-ondemand reveal">
+        <div class="plan-banner">
+          <span class="plan-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7.6V12l3.3 2"/></svg></span>
+          <p class="plan-banner-text">งาน<wbr>เฉพาะกิจ <wbr>คิด<wbr>ตาม<wbr>วัน<wbr>ทำงาน</p>
+        </div>
+        <div class="plan-body">
+          <h3 class="plan-name">On-Demand Consulting</h3>
+          <p class="plan-desc">จ้าง<wbr>ที่ปรึกษา<wbr>ส่งมอบ<wbr>งาน<wbr>ตาม<wbr>ความ<wbr>ต้องการ</p>
+          <div class="plan-price">
+            <div class="plan-price-box">
+              <span class="plan-price-prefix">ราคา</span>
+              <div class="plan-price-line">
+                <strong>9,000<sup aria-hidden="true">*</sup></strong>
+                <span class="plan-currency">บาท</span>
+                <span class="plan-price-unit">/ Manday</span>
+              </div>
+              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
+            </div>
+          </div>
+          <a class="pricing-cta" href="#contact">รับ<wbr>การ<wbr>ประเมิน <wbr>Manday <wbr>ฟรี</a>
+          <details class="plan-more">
+            <summary class="plan-list-head">บริการ</summary>
+          <ul class="plan-features">
+            <li>งาน <wbr>Presales <wbr>สาธิต<wbr>ระบบ <wbr>ตอบ<wbr>คำถาม<wbr>เชิง<wbr>เทคนิค <wbr>และ<wbr>ประเมิน<wbr>ความ<wbr>เหมาะสม</li>
+            <li>เก็บ <wbr>Requirement <wbr>และ<wbr>วิเคราะห์ <wbr>Fit-Gap</li>
+            <li>ออกแบบ<wbr>ระบบ <wbr>และ<wbr>จัดทำ<wbr>เอกสาร <wbr>Functional <wbr>Design</li>
+            <li>งาน <wbr>Develop <wbr>และ <wbr>Customization <wbr>(AL <wbr>Extension)</li>
+            <li>ปรับ<wbr>รายงาน<wbr>และ<wbr>ฟอร์ม<wbr>เอกสาร<wbr>ตาม<wbr>ที่<wbr>ต้องการ</li>
+            <li>สื่อสาร<wbr>ภาษา<wbr>อังกฤษ<wbr>ได้</li>
+          </ul>
+          <div class="plan-assurance"><strong>ประเมิน <wbr>Manday <wbr>อย่าง<wbr>เหมาะสม</strong>สรุป<wbr>จำนวน<wbr>วัน<wbr>และ<wbr>สิ่งที่<wbr>จะ<wbr>ได้<wbr>ให้<wbr>ยืนยัน<wbr>ก่อน<wbr>เริ่ม<wbr>งาน <wbr>ถ้า<wbr>มี<wbr>งาน<wbr>เพิ่ม<wbr>จะ<wbr>แจ้ง<wbr>และ<wbr>ขอ<wbr>อนุมัติ<wbr>ก่อน<wbr>ทุก<wbr>ครั้ง</div>
+          </details>
+        </div>
+      </article>
+    </div>
+    <p class="pricing-excludes"><strong>อธิบาย<wbr>เพิ่มเติม</strong>*ราคา<wbr>และ<wbr>ค่าบริการ<wbr>ไม่<wbr>รวม<wbr>ค่า <wbr>Microsoft <wbr>License, <wbr>ค่าบริการ<wbr>ดูแล<wbr>รายปี <wbr>และ <wbr>Customization <wbr>เพิ่มเติม</p>
   </div>
 </section>
 
@@ -4653,8 +4653,8 @@
         <p class="footer-head">เมนู</p>
         <a href="#services">บริการ</a>
         <a href="#features">ฟังก์ชัน</a>
-        <a href="#pricing">แพ็กเกจ</a>
         <a href="#pp36">นำเสนอ</a>
+        <a href="#pricing">แพ็กเกจ</a>
         <a href="#faq">FAQ</a>
         <a href="#about">เกี่ยวกับเรา</a>
         <a href="#articles">บทความ</a>
