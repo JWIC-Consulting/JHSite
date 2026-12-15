@@ -397,7 +397,7 @@
   body :is(.skip-link, .cta, .hero-learn-link, .feature-tab, .feature-link, .feature-chips li, .pricing-cta,
   .plan-price-prefix, .plan-currency, .plan-price-unit, .ct-play, .ct-chip, .vs-chip, .vs-lbl, .p36-play, .p36-step,
   .start-here, .row-title, .tip > b, .ci-name, .ci-list, .profile-role, .footer-brand strong,
-  .footer-reach a, .footer-menu a, .article-jump a, .cookie-actions button, .lang button,
+  .footer-reach a, .footer-menu a, .footer-app a, .article-jump a, .cookie-actions button, .lang button,
   .linkedin-link, .credential-badge figcaption, .line-qr figcaption, .credential-verification, .bf-chip, .bf-due, .bf-foot) {
     font-family: "Anuphan", "Segoe UI", sans-serif;
   }
@@ -2365,7 +2365,7 @@
   footer { padding: 46px 0 30px; }
   footer .wrap { display: block; }
   .footer-main {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: repeat(4, auto); justify-content: space-between;
     padding-bottom: 26px;
   }
   footer .wrap > .footer-main, footer .wrap > .footer-bottom { display: grid; }
@@ -3458,7 +3458,7 @@
     #business-central .bc-tabs, .feature-tab-scroll, .feature-visual, .feature-link, .tip-film,
     #reports, .pricing-cta, .plan-more > summary, .form-heading, .contact-form,
     #pp36, #billing-flow, #vat-service, #cost-trace, #faq, #about, #articles,
-    .footer-menu, #cookie-manage, footer a[href="#contact"] { display: none !important; }
+    .footer-menu, .footer-app, #cookie-manage, footer a[href="#contact"] { display: none !important; }
 
     .topnav { position: static; border-bottom: 1px solid #c9d6d2; }
     .topnav .wrap { min-height: 0; padding-block: 0 8px; }
@@ -4665,6 +4665,13 @@
         <a href="#about">เกี่ยวกับเรา</a>
         <a href="#articles">บทความ</a>
       </nav>
+      <div class="footer-col footer-app">
+        <p class="footer-head">JWIC Thai Localization</p>
+        <a href="/thai-localization/help/" hreflang="en">คู่มือการใช้งาน</a>
+        <a href="/thai-localization/support.html" hreflang="en">ช่องทางแจ้งปัญหา</a>
+        <a href="/thai-localization/privacy.html" hreflang="en">นโยบายความเป็นส่วนตัว</a>
+        <a href="/thai-localization/eula.html" hreflang="en">ข้อตกลงสิทธิ์การใช้งาน</a>
+      </div>
       <div class="footer-col footer-reach">
         <p class="footer-head">ติดต่อ</p>
         <a href="tel:0841487480">084-148-7480</a>
@@ -6647,6 +6654,10 @@
     ['.footer-menu a[href="#pp36"]', 'Demos', 'นำเสนอ'],
     ['.footer-menu a[href="#about"]', 'About', 'เกี่ยวกับเรา'],
     ['.footer-menu a[href="#articles"]', 'Articles', 'บทความ'],
+    ['.footer-app a[href$="/help/"]', 'Help', 'คู่มือการใช้งาน'],
+    ['.footer-app a[href$="support.html"]', 'Support', 'ช่องทางแจ้งปัญหา'],
+    ['.footer-app a[href$="privacy.html"]', 'Privacy policy', 'นโยบายความเป็นส่วนตัว'],
+    ['.footer-app a[href$="eula.html"]', 'Licence agreement', 'ข้อตกลงสิทธิ์การใช้งาน'],
     ['.footer-reach .footer-head', 'Contact', 'ติดต่อ'],
     ['.footer-reach a[href="#contact"]', 'Contact us', 'ติดต่อเรา'],
     ['.footer-legal', '175 Udomsuk 58, Sukhumvit 103 Road, Bang Na, Bangkok 10260 · Commercial registration no. 1101700150933', '175 อุดมสุข 58 ถนนสุขุมวิท 103 แขวงบางนา เขตบางนา กรุงเทพมหานคร 10260 · เลขทะเบียนพาณิชย์ 1101700150933'],
