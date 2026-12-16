@@ -39,7 +39,18 @@
     <summary>On this page</summary>
     <p>Getting started</p>
     <ul>
-      <li><a href="#setup">First setup</a></li>
+      <li><a href="#setup">First setup</a>
+        <ol>
+          <li><a href="#setup-company">Company details</a></li>
+          <li><a href="#setup-branches">Tax branches</a></li>
+          <li><a href="#setup-numbers">Number series</a></li>
+          <li><a href="#setup-vat">VAT</a></li>
+          <li><a href="#setup-wht">Withholding tax</a></li>
+          <li><a href="#setup-signers">Signers on the tax forms</a></li>
+          <li><a href="#setup-vendors">Vendors, customers and items</a></li>
+          <li><a href="#setup-reports">Thai documents</a></li>
+        </ol>
+      </li>
       <li><a href="#permissions">Permission sets</a></li>
       <li><a href="#bot">Bank of Thailand rates and holidays</a></li>
     </ul>
@@ -60,25 +71,101 @@
   </details>
 </nav>
 <article>
-<p>Open a page by typing its name in the Business Central search (Alt+Q). Names in bold are the captions you see on the screen.</p>
+<p>To open a page, type its name in the Business Central search (Alt+Q). Names in bold are the captions on your screen.</p>
 
   <h2>Getting started</h2>
   <p>Set these up once, before you post the first document.</p>
 
   <h3 id="setup">First setup</h3>
-  <p class="when">Tells the app your tax branches, your number series and the accounts for withholding tax.</p>
+  <p class="when">Do the eight parts in this order. The person who does them needs the permission sets JHC SYSTEM ADMIN and JHC FIN. USER, together with Microsoft's D365 BUS FULL ACCESS.</p>
+
+  <h4 id="setup-company">Part 1: Company details</h4>
+  <p><strong>Company Information</strong> holds your address twice: once for documents and once for the tax forms.</p>
   <ol>
-    <li>In <strong>General Ledger Setup</strong>, <strong>Thai Localization</strong>, choose <strong>Tax Branch Dimension Code</strong> and then <strong>Head Office Tax Branch</strong>. The dimension must be global dimension 1 or 2. Leave both blank if you have one establishment.</li>
-    <li>For each other branch, open <strong>Dimension Values</strong>, choose <strong>Branch Info.</strong> and enter its address.</li>
-    <li>In <strong>Company Information</strong>, fill in <strong>Thai Statutory Address</strong>.</li>
-    <li>In <strong>Sales &amp; Receivables Setup</strong>, choose <strong>Billing Note Nos.</strong>, <strong>Receipt Nos.</strong> and <strong>Tax Receipt Nos.</strong> These series must not allow manual numbers. In <strong>Purchases &amp; Payables Setup</strong>, choose <strong>Withholding Tax Certificate Nos.</strong></li>
-    <li>In <strong>PP and PND Report Setup</strong>, enter the names of the signers and choose <strong>PP30 VAT Calculation Mode</strong>.</li>
-    <li>In <strong>Withholding Tax Posting Setup</strong>, enter <strong>Payable Withholding Tax Account Code</strong> on each row, and <strong>Prepaid Withholding Tax Account Code</strong> for tax that customers withhold from you. The app creates the groups and rates, but leaves the accounts blank.</li>
-    <li>On each vendor you withhold tax from, turn on <strong>Withholding Tax Liable</strong> and choose <strong>Withholding Tax Bus. Post. Group</strong>.</li>
+    <li>On <strong>General</strong>, enter <strong>Name</strong>, <strong>Address</strong>, <strong>City</strong>, <strong>Post Code</strong>, <strong>Phone No.</strong> and your 13-digit tax ID in <strong>VAT Registration No.</strong> Documents, the VAT reports and the 50 Tawi certificate print these. The tax forms take the tax ID, post code and phone number from here too.</li>
+    <li>On <strong>Thai Statutory Address</strong>, enter the same address in the parts that the forms ask for, such as <strong>Room No.</strong>, <strong>Moo</strong>, <strong>Road</strong>, <strong>Sub-district</strong>, <strong>District</strong> and <strong>Province</strong>. PP30, PP36 and the PND forms use these.</li>
+  </ol>
+  <p class="fix">A field you leave blank is also blank on the form, and no message warns you. Compare your first form with your VAT registration certificate (PP20).</p>
+
+  <h4 id="setup-branches">Part 2: Tax branches</h4>
+  <p>Only for a company with more than one establishment. If you have one, leave <strong>Tax Branch Dimension Code</strong> blank. Everything is then filed as the head office, branch 00000.</p>
+  <ol>
+    <li>In <strong>Dimensions</strong>, create a dimension with one value for each establishment. Use the branch number from the Revenue Department as the code: 00000 for the head office, 00001 for the first branch. The forms read the last five digits of the code, and documents print the code as it is.</li>
+    <li>In <strong>General Ledger Setup</strong>, choose <strong>Change Global Dimensions</strong> and make this dimension global dimension 1 or 2, if it is not one already.</li>
+    <li>On the same page, on <strong>Thai Localization</strong>, choose it in <strong>Tax Branch Dimension Code</strong>, and then choose <strong>Head Office Tax Branch</strong>.</li>
+    <li>In <strong>Dimensions</strong>, select it and choose <strong>Dimension Values</strong>. Select each of the other branches, choose <strong>Branch Info.</strong> and enter both addresses as in part 1. <strong>Copy from Company Info.</strong> fills them in from the head office, so you change only what differs.</li>
+  </ol>
+  <p class="fix">The head office takes its address from <strong>Company Information</strong>. If <strong>Head Office Tax Branch</strong> is blank, the PP30 attachment stops with an error. A branch with posted entries cannot be deleted.</p>
+
+  <h4 id="setup-numbers">Part 3: Number series</h4>
+  <p>Create the series in <strong>No. Series</strong>. Then choose the first three in <strong>Sales &amp; Receivables Setup</strong> and the last one in <strong>Purchases &amp; Payables Setup</strong>.</p>
+  <table>
+    <tr><th>Field</th><th>Gives numbers to</th></tr>
+    <tr><td><strong>Billing Note Nos.</strong></td><td>Billing notes</td></tr>
+    <tr><td><strong>Receipt Nos.</strong></td><td>Receipts</td></tr>
+    <tr><td><strong>Tax Receipt Nos.</strong></td><td>Tax receipts, for invoices whose VAT falls due at payment</td></tr>
+    <tr><td><strong>Withholding Tax Certificate Nos.</strong></td><td>50 Tawi certificates</td></tr>
+  </table>
+  <p class="fix">Turn off <strong>Manual Nos.</strong> on the three sales series, or the setup page does not accept them. If a series is missing, you get an error when you create the document or print the certificate.</p>
+
+  <h4 id="setup-vat">Part 4: VAT</h4>
+  <p>The app creates these VAT posting groups with their rates. You add the accounts, because they depend on your chart of accounts.</p>
+  <table>
+    <tr><th scope="col">Field</th><th scope="col">Group</th><th scope="col">Use it for</th></tr>
+    <tr><td rowspan="4">VAT Bus. Posting Group</td><td>DOM</td><td>Customers and vendors in Thailand. A customer who is not registered for VAT is still DOM.</td></tr>
+    <tr><td>NOVAT</td><td>Vendors not registered for VAT, and customers whose purchases from you are exempt</td></tr>
+    <tr><td>OVS</td><td>Customers abroad, and foreign suppliers of goods</td></tr>
+    <tr><td>PP36</td><td>Foreign suppliers of services</td></tr>
+    <tr><td rowspan="3">VAT Prod. Posting Group</td><td>REALIZED</td><td>Goods: VAT falls due on the invoice</td></tr>
+    <tr><td>UNREALIZED</td><td>Services: VAT falls due at payment</td></tr>
+    <tr><td>EXEMPT</td><td>Goods and services exempt from VAT</td></tr>
+  </table>
+  <ol>
+    <li>In <strong>General Ledger Setup</strong>, on <strong>General</strong>, choose <strong>Show more</strong> and turn on <strong>Unrealized VAT</strong>. Without it, VAT on services stays in the unrealized accounts after the payment and does not reach PP30.</li>
+    <li>In <strong>VAT Posting Setup</strong>, enter <strong>Sales VAT Account</strong> and <strong>Purchase VAT Account</strong> on each row you use. The DOM row with UNREALIZED also needs <strong>Sales VAT Unreal. Account</strong> and <strong>Purch. VAT Unreal. Account</strong>.</li>
+    <li>If you buy services from abroad, fill in four accounts on the PP36 rows with REALIZED and UNREALIZED: <strong>Purchase VAT Account</strong>, <strong>Purch. VAT Unreal. Account</strong>, <strong>Reverse Chrg. VAT Acc.</strong> and <strong>Reverse Chrg. VAT Unreal. Acc.</strong></li>
+    <li>If you add a row of your own, choose <strong>Standard</strong>, <strong>Zero-Rated</strong> or <strong>Exempt</strong> in <strong>Sales VAT Type</strong>. It decides which PP30 box the sale goes in. On a row for foreign services, also turn on <strong>PP36</strong>, or the VAT is not in <strong>PP36 Report</strong>.</li>
+  </ol>
+  <p class="fix">Finish this part before you post. Entries already posted do not change when you change these settings.</p>
+
+  <h4 id="setup-wht">Part 5: Withholding tax</h4>
+  <p>The app creates these groups, with a row for each type of income and its rate. SER3, for example, is services at 3%, and RENT5 is rent at 5%. Here too, you add the accounts.</p>
+  <table>
+    <tr><th>Business group</th><th>Form</th><th>Who you pay</th></tr>
+    <tr><td>WHT02</td><td>PND2</td><td>Individuals, for interest, dividends and royalties</td></tr>
+    <tr><td>WHT03</td><td>PND3</td><td>Individuals, for other income such as services and rent</td></tr>
+    <tr><td>WHT53</td><td>PND53</td><td>Companies in Thailand</td></tr>
+    <tr><td>WHT54</td><td>PND54</td><td>Companies abroad</td></tr>
+  </table>
+  <ol>
+    <li>In <strong>Withholding Tax Posting Setup</strong>, enter <strong>Payable Withholding Tax Account Code</strong> on each row you use.</li>
+    <li>If customers withhold tax from you, also enter <strong>Prepaid Withholding Tax Account Code</strong> on the rows for that income. One row can have both accounts.</li>
+    <li>If you add a row of your own, also choose <strong>PND Type</strong> and <strong>Revenue Type</strong>. If <strong>PND Type</strong> is blank, the tax is not on any PND form. If <strong>Revenue Type</strong> is blank, the amount is not on the 50 Tawi certificate.</li>
+  </ol>
+  <p class="fix">The ITEM rows are for goods, at 0%, and need no account. <strong>Enable Withholding Tax</strong> in <strong>General Ledger Setup</strong> turns on Microsoft's own calculation, which the steps on this page do not use.</p>
+
+  <h4 id="setup-signers">Part 6: Signers on the tax forms</h4>
+  <p>Enter the signers in <strong>PP and PND Report Setup</strong>. If you leave a name blank, the form has an empty line to fill in by hand.</p>
+  <ol>
+    <li>On <strong>PP30 / PP36 Report</strong>, enter <strong>Default Signature Name</strong>.</li>
+    <li>On <strong>PND Report</strong>, enter <strong>Default Signature Name</strong> and <strong>Default Position Name</strong>.</li>
   </ol>
 
+  <h4 id="setup-vendors">Part 7: Vendors, customers and items</h4>
+  <ol>
+    <li>On each vendor and customer, choose <strong>VAT Service</strong> to fill in the name, address, tax ID and branch. See <a href="#lookups">Tax ID lookup</a>.</li>
+    <li>On a vendor you withhold tax from, turn on <strong>Withholding Tax Liable</strong> first. Then choose <strong>Withholding Tax Bus. Post. Group</strong>, for example WHT53 for a company.</li>
+    <li>On each vendor and customer, choose <strong>VAT Bus. Posting Group</strong>. On each item, resource and G/L account you buy or sell with, choose <strong>VAT Prod. Posting Group</strong>. The table in part 4 shows which.</li>
+    <li>On a vendor you report on PND2, add the bank account in <strong>Bank Accounts</strong> and choose it in <strong>Preferred Bank Account Code</strong>. The PND2 attachment shows its number.</li>
+  </ol>
+  <p class="fix">If <strong>VAT Registration No.</strong> is blank on a vendor, the tax ID box on the PND form is empty.</p>
+
+  <h4 id="setup-reports">Part 8: Thai documents</h4>
+  <p>In <strong>Enhancement Setup</strong>, choose <strong>Set Default Reports</strong>. Business Central then prints your invoices, orders and other documents in the app's Thai layouts. Do this once in each company.</p>
+  <p class="fix">If you chose a report of your own for a document, the app does not change it. A message lists these documents.</p>
+
   <h3 id="permissions">Permission sets</h3>
-  <p class="when">Give each user one of these sets, in addition to their Microsoft permission sets.</p>
+  <p class="when">Choose by job, and add the set to the user's Microsoft permission sets. A user with two jobs gets two sets.</p>
   <table>
     <tr><th>Permission set</th><th>For</th></tr>
     <tr><td>JHC FIN. USER</td><td>Accounting: VAT, withholding tax, tax forms, tax ID lookup, exchange rates</td></tr>
@@ -89,22 +176,24 @@
   </table>
 
   <h3 id="bot">Bank of Thailand rates and holidays</h3>
-  <p class="when">Brings the daily average exchange rates and the bank holidays into Business Central, so that nobody types them in. It stays off until you enter an API key.</p>
+  <p class="when">Brings the daily average exchange rates and the bank holidays into Business Central, so nobody types them in.</p>
   <ol>
-    <li>Request an API key from the Bank of Thailand. In <strong>API Service Setup</strong>, enter it in <strong>API Key</strong> on both rows of the Bank of Thailand.</li>
-    <li>In <strong>Enhancement Setup</strong>, turn on <strong>Enable BOT API</strong>.</li>
+    <li>Request an API key from the Bank of Thailand. In <strong>API Service Setup</strong>, enter it in <strong>API Key</strong> on both rows: <strong>BOT Daily Exchange Rate</strong> and <strong>BOT Financial Institutions Holidays</strong>.</li>
+    <li>In <strong>Enhancement Setup</strong>, turn on <strong>Enable BOT API</strong>. This switches on the exchange rates.</li>
     <li>In <strong>Currencies</strong>, choose <strong>BOT Rate Type</strong> for each currency: <strong>Mid Rate</strong>, <strong>Selling</strong> or <strong>Buying Transfer</strong>.</li>
-    <li>On the same page, choose <strong>BOT Exchange Rate</strong> and then <strong>Schedule</strong>. Set the days and the time. Business Central creates a job in <strong>Job Queue Entries</strong> that brings the rates in from then on. To bring them in once, choose <strong>OK</strong> instead.</li>
-    <li>In <strong>Base Calendars</strong>, turn on <strong>Import BOT Holidays</strong> on the calendar and then run the action <strong>Import BOT Holidays</strong>.</li>
+    <li>On the same page, choose <strong>BOT Exchange Rate</strong>. Leave <strong>Exchange Rate Date</strong> blank, so that each run uses its own day, and choose <strong>Schedule</strong>.</li>
+    <li>Choose <strong>Show more</strong>, enter 1D in <strong>Next Run Date Formula</strong> for a daily run, enter the first run in <strong>Earliest Start Date/Time</strong> and choose <strong>OK</strong>. A job in <strong>Job Queue Entries</strong> brings the rates in from then on. To bring them in only once, choose <strong>OK</strong> in the step before instead of <strong>Schedule</strong>.</li>
+    <li>For the holidays, open your calendar from <strong>Base Calendars</strong> and turn on <strong>Import BOT Holidays</strong>. Back in the list, run the action with the same name. It brings in this year and next year, so run it again each year.</li>
   </ol>
-  <p class="fix">Each run writes the rates of the last 15 days, so a day that was missed is filled in by the next run. A rate that you changed by hand in those 15 days goes back to the Bank of Thailand's. If a run fails, the job in <strong>Job Queue Entries</strong> shows the error. If you have several companies, schedule the import in one of them only.</p>
+  <p class="fix">Each run updates the last 15 days, so the next run fills in a day that was missed. It also overwrites any rate you changed by hand in those 15 days. If a run fails, the job in <strong>Job Queue Entries</strong> shows the error.</p>
+  <p class="fix">If you have several companies, schedule the import in one of them only. With <strong>Scope</strong> set to <strong>All</strong>, it covers every company where <strong>Enable BOT API</strong> is on.</p>
   <p class="fix">If a message says that the call was blocked, open <strong>Extension Management</strong>, choose the app and turn on <strong>Allow HttpClient Requests</strong>.</p>
 
   <h2>Daily work</h2>
   <p>What you post here decides what the forms show at the end of the month.</p>
 
   <h3 id="lookups">Tax ID lookup at the Revenue Department</h3>
-  <p class="when">Use it when you create a customer or a vendor. The name, address and branch come from the VAT register.</p>
+  <p class="when">Use it when you create a customer or a vendor. The name, address and branch come from the Revenue Department's VAT register.</p>
   <ol>
     <li>Open a customer or vendor and choose <strong>VAT Service</strong>.</li>
     <li>Enter the 13-digit tax ID and choose <strong>Search</strong>. Leave <strong>Branch No.</strong> blank to see every branch.</li>
@@ -112,29 +201,29 @@
   </ol>
 
   <h3 id="wht">Withholding tax and the 50 Tawi certificate</h3>
-  <p class="when">Use it when you pay a vendor and withhold tax. You get the tax line of the journal and the certificate for the vendor.</p>
+  <p class="when">Use it when you pay a vendor and withhold tax. The app calculates the tax line in the journal and prints the certificate for the vendor.</p>
   <ol>
     <li>In the <strong>Payment Journal</strong>, enter the vendor line for the full invoice amount and apply it to the invoice. Leave <strong>Bal. Account No.</strong> blank.</li>
-    <li>Add a line with the same <strong>Document No.</strong>, the account type <strong>G/L Account</strong> and your withholding tax payable account.</li>
+    <li>Add a second line with the same <strong>Document No.</strong> Set the account type to <strong>G/L Account</strong> and choose your withholding tax payable account.</li>
     <li>On that line, choose <strong>Direct Withholding Tax Info.</strong></li>
-    <li>Check the vendor and whether you withhold at source or pay the tax for the vendor. Choose a bank account if you want the bank line created for you.</li>
+    <li>Check the vendor, and choose whether you deduct the tax from the payment or pay it on the vendor's behalf. If you want the app to create the bank line too, choose a bank account.</li>
     <li>Under <strong>Lines</strong>, choose <strong>Withholding Tax Prod. Post. Group</strong> and check the amount paid, the base and the tax.</li>
-    <li>Choose <strong>Generate and Print Certificate</strong> if the vendor needs the certificate with the payment.</li>
+    <li>If the vendor needs the certificate with the payment, choose <strong>Generate and Print Certificate</strong>.</li>
     <li>Close the page, confirm the amount and post the journal.</li>
   </ol>
-  <p class="fix">To print a certificate after posting, select the entries in <strong>Withholding Tax Entries</strong> and choose <strong>Generate and Print Withholding Tax Certificate</strong>. The certificate gets its number when you first print it, and a reprint keeps that number.</p>
-  <p class="fix">Use one method for each payment. Posting stops with an error if Microsoft's own withholding tax calculation is also active on the vendor line of the same document.</p>
+  <p class="fix">To print a certificate after posting, select the entries in <strong>Withholding Tax Entries</strong> and choose <strong>Generate and Print Withholding Tax Certificate</strong>. The certificate gets its number the first time you print it and keeps that number when you print it again.</p>
+  <p class="fix">Do not combine these steps with Microsoft's own withholding tax calculation. If both are on the same document, posting stops with an error.</p>
 
   <h3 id="billing">Billing days and billing notes</h3>
-  <p class="when">Use it for customers who accept billing only on certain days. You see who is due and create their billing notes together.</p>
+  <p class="when">Use it for customers who accept billing only on certain days. The app shows who is due, and you create their billing notes together.</p>
   <ol>
     <li>In <strong>Billing Days</strong>, create a schedule. Choose <strong>Lines</strong> to add the days, and <strong>Simulate</strong> to see the dates they give.</li>
     <li>On the customer, choose the schedule in <strong>Billing Days Code</strong>. Each invoice gets its billing date when you post it.</li>
     <li>In <strong>Billing Worklist</strong>, select the customers that are due and choose <strong>Create Billing Notes</strong>.</li>
     <li>Open the billing note, check its lines, and choose <strong>Release</strong> and then <strong>Print</strong>.</li>
     <li>When the customer has received it, choose <strong>Deliver</strong> and enter <strong>Delivered Date</strong> and <strong>Collection Date</strong>.</li>
-    <li>Open <strong>Billing Board</strong> to see the month on a calendar. Drag a billing note to move its date.</li>
   </ol>
+  <p class="fix"><strong>Billing Board</strong> shows the month on a calendar. Drag a billing note to another day to change its date.</p>
   <p class="fix">You can <strong>Reopen</strong> a billing note until it is delivered. After that, use <strong>Cancel</strong> or <strong>Clear Remaining</strong>.</p>
 
   <h3 id="receipts">Receipts and tax receipts</h3>
@@ -146,59 +235,62 @@
     <li>Post the journal.</li>
     <li>Open <strong>Receivable Receipt</strong> and choose <strong>Print</strong>.</li>
   </ol>
-  <p class="fix">Invoices whose VAT falls due at payment get a tax receipt, and other invoices get a receipt. Enter the two kinds on separate journal lines. A payment that makes sales VAT fall due cannot be posted without a receipt number.</p>
+  <p class="fix">An invoice whose VAT falls due at payment gets a tax receipt. Any other invoice gets a receipt. Enter the two kinds on separate journal lines.</p>
+  <p class="fix">A payment that makes sales VAT fall due cannot be posted without a receipt number.</p>
 
   <h2>Month-end filing</h2>
   <p>Finish posting the month first. The forms are filled in from posted entries.</p>
   <div class="note">
     <b>Opening the forms</b>
-    <p>Open the downloaded PP30, PP36 and PND forms in Adobe Acrobat or Acrobat Reader. Other PDF readers may show the Thai text incompletely.</p>
+    <p>Open the downloaded PP30, PP36 and PND forms in Adobe Acrobat or Acrobat Reader. Other PDF readers may not show all of the Thai text.</p>
   </div>
 
   <h3 id="vat">Purchase and sales VAT reports</h3>
-  <p class="when">Run both before PP30, because you compare the form with them.</p>
+  <p class="when">Run both before PP30, so you can check the form against them.</p>
   <ol>
     <li>Open <strong>Purchase VAT Report</strong> or <strong>Sales VAT Report</strong>.</li>
-    <li>Enter <strong>Starting Date</strong>. <strong>Ending Date</strong> becomes the end of that month.</li>
+    <li>Enter <strong>Starting Date</strong>. The app sets <strong>Ending Date</strong> to the end of that month.</li>
     <li>Choose a tax branch, or turn on <strong>All Tax Branches</strong> for one section per branch.</li>
     <li>Preview or print the report.</li>
   </ol>
-  <p class="fix">An entry is in the report only when it has a <strong>Tax Invoice No.</strong>, and its month follows <strong>VAT Date</strong>, not the posting date. If an entry is missing, look at <strong>Tax Invoice No.</strong> and <strong>Exclude From Report</strong> in <strong>VAT Entries</strong>.</p>
+  <p class="fix">The reports list only entries with a <strong>Tax Invoice No.</strong>, in the month of their <strong>VAT Date</strong>, not of their posting date. If an entry is missing, check <strong>Tax Invoice No.</strong> and <strong>Exclude From Report</strong> in <strong>VAT Entries</strong>.</p>
+  <p class="fix">VAT on a service you bought in Thailand is in the report only when you have its tax invoice. Enter the number in <strong>Tax Invoice No.</strong> on the payment line, or choose <strong>Realize Unrealized VAT</strong> in <strong>VAT Entries</strong> when the invoice arrives after the payment.</p>
 
   <h3 id="pp30">PP30</h3>
   <p class="when">The monthly VAT return, for all branches together or for one branch.</p>
   <ol>
     <li>Open <strong>PP30 Report</strong> and enter <strong>Starting Date</strong> and <strong>Filing Date</strong>.</li>
     <li>Leave the tax branch blank to file all branches together, or choose one branch to file it separately.</li>
-    <li>Check boxes 1 to 16. You enter boxes 10, 13 and 14 yourself. <strong>Reset</strong> clears those three and calculates the rest again.</li>
+    <li>Go through boxes 1 to 16. Enter boxes 10, 13 and 14 yourself. The app calculates the others. <strong>Reset</strong> clears your three boxes and calculates the rest again.</li>
     <li>Compare boxes 1 and 6 with the sales and purchase VAT reports for the same month.</li>
     <li>Choose <strong>Download PP30 Report</strong>.</li>
-    <li>When you file several branches together, also choose <strong>Download Attachment of PP30</strong>.</li>
+    <li>If you file several branches together, also choose <strong>Download Attachment of PP30</strong>. It always lists every branch.</li>
   </ol>
-  <p class="fix">The attachment always lists every branch. If <strong>PP30 VAT Calculation Mode</strong> is <strong>Specific Rate</strong>, boxes 5 and 7 are the base times the VAT rate. Choose <strong>Report Amount</strong> to use the posted VAT.</p>
+  <p class="fix"><strong>PP30 VAT Calculation Mode</strong> in <strong>PP and PND Report Setup</strong> decides boxes 5 and 7. <strong>Specific Rate</strong>, the default, multiplies the base by the VAT rate. <strong>Report Amount</strong> uses the VAT you posted.</p>
 
   <h3 id="pp36">PP36</h3>
-  <p class="when">The VAT that you remit for a service from a foreign supplier.</p>
-  <p>Before you start, turn on <strong>PP36</strong> on the row of <strong>VAT Posting Setup</strong> that you use for foreign services. Post the payment and apply it to the invoice.</p>
+  <p class="when">The VAT you pay to the Revenue Department for a service from a foreign supplier.</p>
+  <p>Before you start, post the payment to the supplier and apply it to the invoice. Leave <strong>Tax Invoice No.</strong> blank on the payment line. The supplier must have PP36 in <strong>VAT Bus. Posting Group</strong>, as in <a href="#setup-vendors">part 7 of First setup</a>.</p>
   <ol>
     <li>Open <strong>PP36 Report</strong> and enter <strong>Starting Date</strong> and <strong>Filing Date</strong>.</li>
-    <li>Select the lines with <strong>Status</strong> <strong>To Remit</strong> and choose <strong>Download PP36</strong>. Several forms arrive in one ZIP file.</li>
+    <li>Select the lines whose <strong>Status</strong> is <strong>To Remit</strong>, and choose <strong>Download PP36</strong>. Several forms arrive in one ZIP file.</li>
     <li>Pay the Revenue Department from the <strong>Payment Journal</strong>.</li>
-    <li>Select the line, choose <strong>Remit PP36</strong> and enter the number and date of the Revenue Department's receipt.</li>
+    <li>Back in <strong>PP36 Report</strong>, select the line, choose <strong>Remit PP36</strong> and enter the number and date of the Revenue Department's receipt.</li>
     <li>Review the journal lines that open, and post them.</li>
   </ol>
-  <p class="fix">A form belongs to the month of the payment, not of the invoice. <strong>Remit PP36</strong> claims the input VAT and does not pay the tax. To reverse it, turn on <strong>Show Remitted</strong> and choose <strong>Undo Remit PP36</strong>.</p>
+  <p class="fix">The form belongs to the month in which you paid the supplier, not the month of the invoice.</p>
+  <p class="fix"><strong>Remit PP36</strong> claims the input VAT. It does not pay the Revenue Department. To reverse it, turn on <strong>Show Remitted</strong> and choose <strong>Undo Remit PP36</strong>.</p>
 
   <h3 id="pnd">PND2, PND3, PND53 and PND54</h3>
   <p class="when">The monthly withholding tax returns, filled in from the tax you withheld when you paid.</p>
+  <p>For PND54, open <strong>PND54 Report</strong>, select the entries and choose <strong>Download PND54</strong>. You get one form for each entry. For the other three:</p>
   <ol>
     <li>Open <strong>PND Report</strong> and choose <strong>Form Type</strong>. Enter <strong>Starting Date</strong> and <strong>Filing Date</strong>.</li>
     <li>Choose a tax branch, or leave it blank for all branches.</li>
-    <li>Check the totals. Enter the surcharge if you file late.</li>
+    <li>Check the totals. If you file late, enter the surcharge.</li>
     <li>Choose <strong>Download PND</strong>, then <strong>Download Attachment of PND</strong>.</li>
-    <li>For PND54, open <strong>PND54 Report</strong>, select the entries and choose <strong>Download PND54</strong>. You get one form for each entry.</li>
   </ol>
-  <p class="fix">The month follows the posting date of the payment. Each entry keeps the form it was posted with, so a later change in the setup does not move it to another form.</p>
+  <p class="fix">The month follows the posting date of the payment. Each entry stays on the form it was posted with, even if you change the setup later.</p>
 
   <div class="more">
     <h2>More about the app</h2>
