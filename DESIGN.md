@@ -176,7 +176,7 @@ A deep-teal institutional family carried on warm ivory paper, interrupted by a s
 
 ## Typography
 
-**Display Font:** **Anuphan** (Thai, loopless, and its own Latin) — all headings, kickers, buttons, labels, numerals and the wordmark. Plus Jakarta Sans was retired in October 2026 so the site runs on two faces only: Anuphan's Latin is drawn with its Thai (it descends from IBM Plex Sans), so a mixed heading reads as one face. Anuphan stops at 700; the old 800s were set to 700
+**Display Font:** **Anuphan** (Thai, loopless, and its own Latin) — all headings, kickers, buttons, labels and numerals. The logo is outlines, not type (see Logo). Plus Jakarta Sans was retired in October 2026 so the site runs on two faces only: Anuphan's Latin is drawn with its Thai (it descends from IBM Plex Sans), so a mixed heading reads as one face. Anuphan stops at 700; the old 800s were set to 700
 **Body Font:** **Sarabun** (Thai, looped, and its own Latin) — all running copy, on the home page and in the body of every article. Replaced Niramit + Plus Jakarta Sans in October 2026; the owner picked it from a reference page set in Sarabun 400
 **Fallbacks:** Segoe UI, Leelawadee UI, Tahoma
 **Delivery:** self-hosted in `css/fonts/` since September 2026 — the same woff2 files Google Fonts serves, Thai/Latin/Latin-ext subsets only. Anuphan is variable and declared 500–700. Sarabun ships only the weights measured in use: 400 running copy and 600/700 bold; articles declare 400/700 only. The `@font-face` rules open the `<style>` block of `index.html` and the top of `css/article.css`; keep the two in step. The print pages (`poster.html`, `banner.html`) still load Anuphan from Google Fonts; the two flyers are set in Kanit, a print-only exception. The og:image template (`.claude/skills/run-promote-site/og-template.html`) loads Anuphan from `css/fonts/`
@@ -261,15 +261,30 @@ The hero contributes the system's one piece of geometry: a `200px` bottom-left r
 - **Padding:** 28px
 - **Hover:** no lift; the shadow deepens to the Hover Hairline, the border warms, and a 3px accent bar fades in along the top edge (`.card::before`). Today the only `.card`s are the three `#articles` groups, whose topic bar stays on
 
+### Logo
+
+**The One Logo Rule.** The site has one main logo: the full name on one line, JWIC CONSULTING, from the official set `07-full-name` (horizontal). A first-time visitor cannot tell from "JWIC" alone what the company is. The other two files step in only where the main one does not fit. Chosen 16 December 2026.
+
+| Where | File in `img/brand/` |
+|---|---|
+| Light ground: home page bar | `jwic-full-horizontal-color.svg` |
+| Dark ground: bar of the articles and the four app pages, footer of the home page (the same drawing, inline) | `jwic-full-horizontal-reverse.svg` |
+| No room for the full name at its smallest size: home page bar below 340px | `jwic-primary-color.svg`, icon and JWIC |
+| Square slots: favicon, touch icon, profile pictures | `favicon.svg`, `apple-touch-icon.png`, `jwic-icon.png` |
+
+- **Size:** the JWIC letters stand at least 20px high, which makes the image 31px. The bars show it at 36px, and at 31px from 600px down. CONSULTING is then about 7 to 9px high, so there is nothing left to shrink: swap to the short logo instead
+- **The files are outlines,** taken unchanged from the official set. Their greens (`#1C4A3C`, `#4BA389`, `#B9E0D1`) belong to the logo and are not page tokens
+- **Not on the site:** the compact, stacked, monogram (JW) and document versions, and the icon with the name typed beside it, which the articles carried until December 2026
+
 ### Navigation
 - **Style:** sticky, `rgba(255,255,255,.94)` with a 1px Hairline bottom border. Ink links, 0.9rem, weight 500, in the display family
 - **Hover:** ink → Deep Teal with a `rgba(1,47,42,.06)` wash
 - **Active:** a pink→burgundy gradient underline via `::after`
-- **Links follow the page order:** บริการ · ฟังก์ชัน · ตัวอย่างรายงาน · แพ็กเกจ · นำเสนอ (`#pp36`, the first demo; the scrollspy keeps it lit over `#billing-flow` too) · FAQ · เกี่ยวกับเรา · บทความ. The Thai copy uses the Thai word นำเสนอ, not the loanword เดโม; English keeps Demos. There is no Home link; the logo goes to the top. Links carry 7px side padding. The DBD badge is the only item in the bar that can shrink, so any width the links need comes out of the badge: at 1180px and up it shows at 94px in Thai against the intended 97px, and full size in English. Between 1101 and 1179px the bar itself narrows with the screen, so the links drop to 6px and the bar's gaps to 10px to keep the badge legible
+- **Links follow the page order:** บริการ, ฟังก์ชัน, นำเสนอ (`#pp36`, the first demo; the scrollspy keeps it lit over `#billing-flow` too), แพ็กเกจ, FAQ, เกี่ยวกับเรา, บทความ, then the contact button. The Thai copy uses the Thai word นำเสนอ, not the loanword เดโม; English keeps Demos. There is no Home link; the logo goes to the top. Links carry 7px side padding. The DBD badge is the only item in the bar that can shrink, so any width the links need comes out of the badge. With the full-name logo it still shows at its full 97px, with about 47px free at 1101px, the tightest width: measure there before adding a link or lengthening a label. Between 1101 and 1179px the links drop to 6px and the bar's gaps to 10px
 - **Floating sheet (≥1280px):** over the first 600px of scroll the white sheet pulls in from the viewport edges to the `.wrap` content plus about 16px a side, 5px from the top and 4px from the bottom, with 8px corners, a solid white fill and the Hairline shadow: the idea of Microsoft's detached section bar (28 Nov 2026). The sheet is `.topnav::before` driven by `animation-timeline: scroll(root)` (`navFloat`); `.topnav` itself keeps its full-width 69px box, because `scroll-padding-top` and the click handler that measures the bar both depend on it. Below 1280px (the links are already tight from 1101 to 1179px), under reduced motion, and in a browser without scroll-driven animations, the bar stays full width as described above
 - **The last link is the contact CTA:** burgundy fill, white text, 3px radius — the only colored item in the bar
 - **Language toggle:** two small outlined buttons; the active one fills Deep Teal
-- **Mobile (≤760px):** collapses to a bordered hamburger; the link list animates open via `max-height` + opacity in 220ms. The hamburger (34px) and the DBD badge keep their size so the bar stays 68px tall; each gets a transparent `::after` that grows its tap area to 44px. TH/EN are 44×44. Below 340px the logo, badge and hamburger need 300px in a 280px row, so the bar's gaps drop to 8px and the wordmark to 1rem; the badge keeps its 54px
+- **Folded (≤1100px):** collapses to a bordered hamburger; the link list animates open via `max-height` + opacity in 220ms. The first row is 52px high and everything in it is centred, so the bar is 69px at every width and the row does not move when the menu opens. The open list needs 436px on a phone, where TH/EN move into it, against a `max-height` of 460px: a new link means raising that, or the contact button is cut off. The hamburger (34px) and the DBD badge (76px wide, 54px from 600px down) each get a transparent `::after` that grows the tap area to 44px. TH/EN are 44×44 on phones. Below 340px the full-name logo, badge and hamburger do not fit in a 280px row, so `<picture>` swaps in the short logo and the gaps drop to 8px
 
 ### Price Cards (signature)
 
@@ -285,7 +300,7 @@ The working demo in `#billing-flow` is laid out as bento tiles on the `--bg-soft
 
 ### Footer
 
-Deep Teal ground (`#01211D`), Mist and `#CBDCD8` text, one hairline rule. Four columns above 760px — brand, menu, JWIC Thai Localization, contact — collapsing to one below. The app column links the four English pages the Marketplace listing points to (help, support, privacy, licence agreement). There is no copyright line; below the rule sits the cookie control alone. Column headings are `<p class="footer-head">` styled as Labels rather than real headings, so the footer does not add anything to the document outline; the menu is a `<nav>` with its own `aria-label`. Link labels are the same strings the top nav and `#contact` already use, so the footer costs the `I18N` dictionary only two column headings and the four app links.
+Deep Teal ground (`#01211D`), Mist and `#CBDCD8` text, one hairline rule. Four columns above 760px — brand (the reverse logo at 36px over the tagline), menu, JWIC Thai Localization, contact — collapsing to one below. The app column links the four English pages the Marketplace listing points to (help, support, privacy, licence agreement). There is no copyright line; below the rule sits the cookie control alone. Column headings are `<p class="footer-head">` styled as Labels rather than real headings, so the footer does not add anything to the document outline; the menu is a `<nav>` with its own `aria-label`. Link labels are the same strings the top nav and `#contact` already use, so the footer costs the `I18N` dictionary only two column headings and the four app links.
 
 Under the rule sits the ghost **Cookie settings** button (`#cookie-manage`) on its own, flush left with the columns above, which reopens the consent bar and focuses Accept. It is the only route back to the choice once it has been made. Withdrawing consent after it was granted reloads the page — GA's script stays resident otherwise, and a consent control that leaves the tracker running is worse than not offering one.
 
@@ -377,4 +392,5 @@ The page opens with what the first screen needs; everything else waits until it 
 - **Don't** introduce a new radius value. The long tail of 9/12/14/16/18/20/22/24/28px is debt, not vocabulary.
 - **Don't** put a gradient back on `header`. The hero ground is flat Paper Ivory (`#EFEFE9`). A multi-stop teal gradient and its `--hero-deep` / `--hero-mid` / `--hero-end` tokens lived here for a while, overridden and never rendering; they have been deleted.
 - **Don't** add a new `!important`. The existing ones are documented specificity fights; each new one makes the next change harder.
+- **Don't** type the company name next to the icon, recolor the logo, or show the full-name logo under 31px high.
 - **Don't** move or rename a file. Every committed path is a live URL that may already have been shared.
