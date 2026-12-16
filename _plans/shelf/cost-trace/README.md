@@ -17,13 +17,12 @@
 
 ## ที่ยังมีชื่อเดิมค้างอยู่
 
-- `DESIGN.md`, `PRODUCT.md`, `.github/workflows/links.yml` (`--exclude` ของ `#cost-trace`) ไม่ได้แตะตอนถอด
 - คอมเมนต์ใน `index.html` ที่เขียนว่า "แบบ #cost-trace" หมายถึงรูปแบบในโฟลเดอร์นี้
-- `video/month.mp4` มีการ์ดชื่อ Cost Traceability ในฉากรวมฟังก์ชัน (`_video/src/scenes/More.tsx`)
 
 ## กู้คืน
 
 1. วาง `section.html` ในช่องที่ต้องการ แล้วแก้เลข kicker
 2. วาง `style.css` ต่อจากบล็อก `#pp36` และคืน 2 บรรทัดตามหัวไฟล์
 3. วาง `script.js` ก่อนสคริปต์ `#pp36` และคืน 3 บรรทัดตามหัวไฟล์
-4. ข้อความต้องบอกว่าเป็นแอปแยก ไม่ใช่ส่วนหนึ่งของ JWIC Thai Localization
+4. เติม `cost-trace` ใน `--exclude` ของ `.github/workflows/links.yml` ถ้ามีบทความลิงก์มาที่ `/#cost-trace`
+5. ข้อความต้องบอกว่าเป็นแอปแยก ไม่ใช่ส่วนหนึ่งของ JWIC Thai Localization
