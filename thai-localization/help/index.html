@@ -92,8 +92,8 @@
   <ol>
     <li>In <strong>Dimensions</strong>, create a dimension with one value for each establishment. Use the branch number from the Revenue Department as the code: 00000 for the head office, 00001 for the first branch. The forms read the last five digits of the code, and documents print the code as it is.</li>
     <li>In <strong>General Ledger Setup</strong>, choose <strong>Change Global Dimensions</strong> and make this dimension global dimension 1 or 2, if it is not one already.</li>
-    <li>On the same page, on <strong>Thai Localization</strong>, choose it in <strong>Tax Branch Dimension Code</strong>, and then choose <strong>Head Office Tax Branch</strong>.</li>
-    <li>In <strong>Dimensions</strong>, select it and choose <strong>Dimension Values</strong>. Select each of the other branches, choose <strong>Branch Info.</strong> and enter both addresses as in part 1. <strong>Copy from Company Info.</strong> fills them in from the head office, so you change only what differs.</li>
+    <li>Back in <strong>General Ledger Setup</strong>, on <strong>Thai Localization</strong>, choose the dimension in <strong>Tax Branch Dimension Code</strong>, and then choose <strong>Head Office Tax Branch</strong>.</li>
+    <li>In <strong>Dimensions</strong>, select the dimension and choose <strong>Dimension Values</strong>. Select each of the other branches, choose <strong>Branch Info.</strong> and enter both addresses as in part 1. <strong>Copy from Company Info.</strong> fills them in from the head office, so you change only what differs.</li>
   </ol>
   <p class="fix">The head office takes its address from <strong>Company Information</strong>. If <strong>Head Office Tax Branch</strong> is blank, the PP30 attachment stops with an error. A branch with posted entries cannot be deleted.</p>
 
@@ -124,7 +124,8 @@
     <li>In <strong>General Ledger Setup</strong>, on <strong>General</strong>, choose <strong>Show more</strong> and turn on <strong>Unrealized VAT</strong>. Without it, VAT on services stays in the unrealized accounts after the payment and does not reach PP30.</li>
     <li>In <strong>VAT Posting Setup</strong>, enter <strong>Sales VAT Account</strong> and <strong>Purchase VAT Account</strong> on each row you use. The DOM row with UNREALIZED also needs <strong>Sales VAT Unreal. Account</strong> and <strong>Purch. VAT Unreal. Account</strong>.</li>
     <li>If you buy services from abroad, fill in four accounts on the PP36 rows with REALIZED and UNREALIZED: <strong>Purchase VAT Account</strong>, <strong>Purch. VAT Unreal. Account</strong>, <strong>Reverse Chrg. VAT Acc.</strong> and <strong>Reverse Chrg. VAT Unreal. Acc.</strong></li>
-    <li>If you add a row of your own, choose <strong>Standard</strong>, <strong>Zero-Rated</strong> or <strong>Exempt</strong> in <strong>Sales VAT Type</strong>. It decides which PP30 box the sale goes in. On a row for foreign services, also turn on <strong>PP36</strong>, or the VAT is not in <strong>PP36 Report</strong>.</li>
+    <li>If you add a row of your own, choose <strong>Standard</strong>, <strong>Zero-Rated</strong> or <strong>Exempt</strong> in <strong>Sales VAT Type</strong>. It decides which PP30 box the sale goes in.</li>
+    <li>For foreign services, use the PP36 rows that the app creates. If you must add one, set it up the same way: <strong>Reverse Charge VAT</strong> in <strong>VAT Calculation Type</strong>, <strong>Percentage</strong> in <strong>Unrealized VAT Type</strong>, and <strong>PP36</strong> turned on.</li>
   </ol>
   <p class="fix">Finish this part before you post. Entries already posted do not change when you change these settings.</p>
 
@@ -181,8 +182,8 @@
     <li>Request an API key from the Bank of Thailand. In <strong>API Service Setup</strong>, enter it in <strong>API Key</strong> on both rows: <strong>BOT Daily Exchange Rate</strong> and <strong>BOT Financial Institutions Holidays</strong>.</li>
     <li>In <strong>Enhancement Setup</strong>, turn on <strong>Enable BOT API</strong>. This switches on the exchange rates.</li>
     <li>In <strong>Currencies</strong>, choose <strong>BOT Rate Type</strong> for each currency: <strong>Mid Rate</strong>, <strong>Selling</strong> or <strong>Buying Transfer</strong>.</li>
-    <li>On the same page, choose <strong>BOT Exchange Rate</strong>. Leave <strong>Exchange Rate Date</strong> blank, so that each run uses its own day, and choose <strong>Schedule</strong>.</li>
-    <li>Choose <strong>Show more</strong>, enter 1D in <strong>Next Run Date Formula</strong> for a daily run, enter the first run in <strong>Earliest Start Date/Time</strong> and choose <strong>OK</strong>. A job in <strong>Job Queue Entries</strong> brings the rates in from then on. To bring them in only once, choose <strong>OK</strong> in the step before instead of <strong>Schedule</strong>.</li>
+    <li>On the same page, choose <strong>BOT Exchange Rate</strong>. Leave <strong>Exchange Rate Date</strong> blank, so that each run uses its own day, and choose <strong>Schedule</strong>. To bring the rates in only once, choose <strong>OK</strong> here instead and skip the next step.</li>
+    <li>Choose <strong>Show more</strong>, enter 1D in <strong>Next Run Date Formula</strong> for a daily run, enter the first run in <strong>Earliest Start Date/Time</strong> and choose <strong>OK</strong>. A job in <strong>Job Queue Entries</strong> brings the rates in from then on.</li>
     <li>For the holidays, open your calendar from <strong>Base Calendars</strong> and turn on <strong>Import BOT Holidays</strong>. Back in the list, run the action with the same name. It brings in this year and next year, so run it again each year.</li>
   </ol>
   <p class="fix">Each run updates the last 15 days, so the next run fills in a day that was missed. It also overwrites any rate you changed by hand in those 15 days. If a run fails, the job in <strong>Job Queue Entries</strong> shows the error.</p>
@@ -254,7 +255,7 @@
     <li>Preview or print the report.</li>
   </ol>
   <p class="fix">The reports list only entries with a <strong>Tax Invoice No.</strong>, in the month of their <strong>VAT Date</strong>, not of their posting date. If an entry is missing, check <strong>Tax Invoice No.</strong> and <strong>Exclude From Report</strong> in <strong>VAT Entries</strong>.</p>
-  <p class="fix">VAT on a service you bought in Thailand is in the report only when you have its tax invoice. Enter the number in <strong>Tax Invoice No.</strong> on the payment line, or choose <strong>Realize Unrealized VAT</strong> in <strong>VAT Entries</strong> when the invoice arrives after the payment.</p>
+  <p class="fix">VAT on a service you bought in Thailand is in the report only after you enter the number of its tax invoice. If you have the invoice when you pay, enter the number in <strong>Tax Invoice No.</strong> on the payment line. If it arrives later, select the VAT entry of the purchase in <strong>VAT Entries</strong>, choose <strong>Realize Unrealized VAT</strong> and post the journal lines that open.</p>
 
   <h3 id="pp30">PP30</h3>
   <p class="when">The monthly VAT return, for all branches together or for one branch.</p>
