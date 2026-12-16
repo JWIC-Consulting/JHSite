@@ -2432,8 +2432,7 @@
   .dbd:focus-visible { outline: 2px solid var(--brand-pink); outline-offset: 3px; }
   .lang-m { display: none; }
   /* 601-1100px เมนูพับเป็น ☰ แล้ว แต่ข้างแบรนด์ยังเหลือที่ 212px ขึ้นไป ย่อป้ายลงแล้วอยู่ต่อได้
-     <=1100px แถบพับเป็น ☰ แล้ว เมนูที่หุบอยู่กินบรรทัดที่สองของ flex ไปอีก 15px
-     กล่องรูปจึงห้ามเกิน 37px ไม่งั้นแถบสูงขึ้นจาก 68 -> 77 (76px = พอดีเพดาน)
+     <=1100px แถวแรกของแถบสูง 52px กล่องรูปจึงห้ามเกินนั้น ไม่งั้นแถบสูงขึ้นจาก 68
      <=600px เดิมเหลือช่องว่างข้างแบรนด์แค่ 14px จึงย้าย TH/EN ลงไปในเมนู ☰ (คืนที่มา ~84px)
      แล้วเอาป้ายขึ้นมาอยู่ข้างแบรนด์แทน — 54px คือใหญ่สุดที่ 360px ยังไม่ตกบรรทัด */
   @media (max-width: 1100px) {
@@ -2455,6 +2454,15 @@
     .topnav .wrap > .dbd { margin-left: 0; padding-left: 8px; }
     .topnav .brand .wordmark { font-size: 1rem; }
   }
+  /* ≤1100px: เมนูที่พับอยู่เป็นบรรทัดที่สองของแถบ ช่องไฟระหว่างบรรทัดดันโลโก้ ป้าย และ ☰ ให้ลอยสูงกว่ากึ่งกลาง 7-8px
+     แถวแรกจึงสูงเต็มแถบ (52 + ขอบบนล่าง 16 = 68) และเส้นของเมนูที่พับไม่กินที่ — กางเมนูแล้วแถวแรกไม่ขยับ */
+  @media screen and (max-width: 1100px) {
+    .topnav .wrap { row-gap: 0; }
+    .topnav .brand { min-height: 52px; }
+    .topnav .links { margin-top: -1px; transition: max-height .22s ease, margin-top .22s ease, opacity .16s ease, padding .22s ease, border-color .22s ease; }
+    .topnav .links.open { margin-top: 6px; max-height: 460px; }  /* เดิม 420 ตัดขอบล่างปุ่มติดต่อเราไป 10px ตอนมีแถว TH/EN ในเมนู */
+  }
+  @media (max-width: 1100px) and (prefers-reduced-motion: reduce) { .topnav .links { transition: none; } }
   .dbd:focus-visible { outline: 2px solid var(--brand-pink); outline-offset: 3px; }
   #cookie-manage {
     min-height: 36px; padding: 7px 16px; cursor: pointer;
