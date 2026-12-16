@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.th https://ad.doubleclick.net https://stats.g.doubleclick.net; script-src 'self' 'inline-speculation-rules' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.th https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src https://td.doubleclick.net https://www.googletagmanager.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ต้นทุนสินค้า 1 กล่องมาจากไหน: ไล่ย้อนใน Business Central ได้ทีละขั้น | JWIC Consulting</title>
-<meta name="description" content="ตัวอย่างถุงมือ 1 กล่องต้นทุน 82 บาท ไล่ย้อนตั้งแต่ใบจัดส่งขายถึงน้ำยางนำเข้า ทำไมต้นทุนในระบบถึงซับซ้อน และดูทั้งเส้นทางใน Business Central ได้ในหน้าเดียว">
+<meta name="description" content="ตัวอย่างถุงมือ 1 กล่องต้นทุน 82 บาท ไล่ย้อนตั้งแต่ใบจัดส่งขายถึงน้ำยางนำเข้า ทำไมต้นทุนในระบบถึงซับซ้อน และต้องเปิดหน้าไหนใน Business Central เพื่อดูที่มา">
 <link rel="canonical" href="https://www.jwicconsulting.com/articles/cost-traceability.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ต้นทุนสินค้า 1 กล่องมาจากไหน: ไล่ย้อนใน Business Central ได้ทีละขั้น">
-<meta property="og:description" content="ไล่ต้นทุนถุงมือกล่องละ 82 บาทย้อนกลับถึงน้ำยางนำเข้า และดูที่มาของต้นทุนใน Business Central ได้ในหน้าเดียว">
+<meta property="og:description" content="ไล่ต้นทุนถุงมือกล่องละ 82 บาทย้อนกลับถึงน้ำยางนำเข้า พร้อมหน้าจอมาตรฐานของ Business Central ที่ใช้ตรวจแต่ละขั้น">
 <meta property="og:url" content="https://www.jwicconsulting.com/articles/cost-traceability.html">
 <meta property="og:image" content="https://www.jwicconsulting.com/img/og/cost-traceability.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "ต้นทุนสินค้า 1 กล่องมาจากไหน: ไล่ย้อนใน Business Central ได้ทีละขั้น",
-  "description": "ไล่ต้นทุนถุงมือกล่องละ 82 บาทย้อนกลับถึงน้ำยางนำเข้า และดูที่มาของต้นทุนใน Business Central ได้ในหน้าเดียว",
+  "description": "ไล่ต้นทุนถุงมือกล่องละ 82 บาทย้อนกลับถึงน้ำยางนำเข้า พร้อมหน้าจอมาตรฐานของ Business Central ที่ใช้ตรวจแต่ละขั้น",
   "image": "https://www.jwicconsulting.com/img/og/cost-traceability.png",
   "inLanguage": "th",
   "mainEntityOfPage": "https://www.jwicconsulting.com/articles/cost-traceability.html",
@@ -37,7 +37,7 @@
     "logo": { "@type": "ImageObject", "url": "https://www.jwicconsulting.com/img/brand/jwic-icon.png" }
   },
   "datePublished": "2026-10-03",
-  "dateModified": "2026-10-03"
+  "dateModified": "2026-12-16"
 }
 </script>
 <script src="/js/article.js" defer></script>
@@ -108,24 +108,11 @@
     <li><strong>Average Cost Calc. Overview</strong> ดูว่าต้นทุนเฉลี่ยของเดือนมาจากของยกมาและของที่รับเข้าเท่าไร</li>
   </ul>
   <p>แล้วยังต้องจดตัวเลขจากแต่ละหน้ามาต่อกันเองทีละขั้น สินค้าที่ผ่านการผลิตสองสามขั้นก็ต้องวนเปิดหน้าเดิมซ้ำอีกหลายรอบ</p>
-
-  <h2><span class="h2-ic"><svg viewBox="0 0 24 24"><path d="M12.89 1.45l8 4A2 2 0 0 1 22 7.24v9.53a2 2 0 0 1-1.11 1.79l-8 4a2 2 0 0 1-1.79 0l-8-4a2 2 0 0 1-1.1-1.8V7.24a2 2 0 0 1 1.11-1.79l8-4a2 2 0 0 1 1.78 0z"/><polyline points="2.32 6.16 12 11 21.68 6.16"/><line x1="12" y1="22.76" x2="12" y2="11"/></svg></span>Cost Traceability: เห็นทั้งเส้นทางในหน้าเดียว</h2>
-  <p>Cost Traceability เป็นหน้าจอหนึ่งใน JWIC Localization พอเลือกรายการในหน้า Item Ledger Entries แล้วกดปุ่ม Cost Traceability ระบบก็วาดเส้นทางของต้นทุนให้ดูทันที รายการที่เลือกอยู่ซ้ายสุด ยิ่งไปทางขวาก็ยิ่งย้อนลึกลงไปทีละขั้น จนถึงใบรับสินค้าต้นทาง</p>
-  <ul>
-    <li>แต่ละรายการในแผนภาพบอกจำนวน ต้นทุนต่อหน่วย และค่าใช้จ่ายที่บวกเข้ามา เช่น ค่าขนส่งหรืออากรที่ลงเป็น Item Charge</li>
-    <li>ใช้ได้กับ Costing Method แบบ FIFO, Average, Standard และ Specific</li>
-    <li>รายการของสินค้าที่ใช้ Average มีต้นทุนเฉลี่ยของงวดแสดงอยู่ในกล่องเดียวกัน ตัวเลขตรงกับหน้า Average Cost Calc. Overview แล้วไล่ต่อได้ว่าค่าเฉลี่ยนี้มาจากยอดยกมากับของที่รับเข้าในงวดเท่าไร</li>
-    <li>เห็น Lot No. และ Serial No. ของทุกรายการตลอดเส้นทาง</li>
-    <li>ไล่ผ่านใบสั่งผลิตหลายขั้นได้ จนถึงวัตถุดิบที่ซื้อเข้ามา</li>
-    <li>กดที่รายการเพื่อเปิดหน้ามาตรฐานของ Business Central ที่อยู่เบื้องหลังตัวเลขนั้นได้ หรือจะบันทึกทั้งแผนภาพเป็นรูปส่งให้ผู้บริหารก็ได้</li>
-  </ul>
-  <p>หน้าจอนี้อ่านข้อมูลอย่างเดียว ไม่คำนวณต้นทุนใหม่และไม่แตะรายการที่ Post แล้ว ตัวเลขทุกตัวคือยอดที่ Business Central บันทึกไว้เอง เปิดหน้ามาตรฐานมาเทียบก็ตรงกัน</p>
-  <p>ก่อนปิดงวด ยังมีหน้า Cost Traceability Check ไว้ตรวจรายการที่ต้นทุนยังไม่นิ่งด้วย เช่น ของที่รับเข้าคลังแล้วแต่ผู้ขายยังไม่ส่งใบแจ้งหนี้ หรือรายการที่ยังไม่ได้รัน Adjust Cost – Item Entries (เหตุผลที่ต้นทุนขยับหลังปิดงวด อ่านต่อได้ในบทความ<a href="/articles/fixed-asset-register-stock-card.html">ทะเบียนทรัพย์สินและ Stock Card</a>)</p>
-  <p>ถ้าอยากเห็นหน้าตาก่อน ลองเล่นตัวอย่างถุงมือชุดนี้ได้ที่<a href="/#cost-trace">ส่วนนำเสนอบนหน้าแรก</a></p>
+  <p>ก่อนไล่ตัวเลข ให้รัน <strong>Adjust Cost - Item Entries</strong> ก่อน ไม่งั้นต้นทุนที่เห็นอาจยังไม่ใช่ยอดสุดท้าย เหตุผลที่ต้นทุนขยับหลังปิดงวด อ่านต่อได้ในบทความ<a href="/articles/fixed-asset-register-stock-card.html">ทะเบียนทรัพย์สินและ Stock Card</a></p>
 
   <div class="note">
     <b>ค่าขนส่งกับอากรต้องลงเป็น Item Charge</b>
-    <p>ถ้าบันทึกค่าขนส่งหรืออากรขาเข้าเป็นค่าใช้จ่ายเข้าบัญชีตรง ๆ ยอดนั้นจะไม่ไปอยู่ในต้นทุนสินค้า ทั้งในมูลค่าสินค้าคงเหลือและในเส้นทางของ Cost Traceability ตอนบันทึกใบแจ้งหนี้ค่าขนส่ง ควรผูกกับใบรับสินค้าล็อตนั้นผ่าน Item Charge ตั้งแต่แรก</p>
+    <p>ถ้าบันทึกค่าขนส่งหรืออากรขาเข้าเป็นค่าใช้จ่ายเข้าบัญชีตรง ๆ ยอดนั้นจะไม่ไปอยู่ในต้นทุนสินค้า ทั้งในมูลค่าสินค้าคงเหลือและในต้นทุนขาย ตอนบันทึกใบแจ้งหนี้ค่าขนส่ง ควรผูกกับใบรับสินค้าล็อตนั้นผ่าน Item Charge ตั้งแต่แรก</p>
   </div>
 
   <p class="source-note">อ้างอิง (Microsoft Learn): <a href="https://learn.microsoft.com/dynamics365/business-central/payables-how-assign-item-charges">Use item charges to account for extra trade costs</a> · <a href="https://learn.microsoft.com/dynamics365/business-central/design-details-average-cost">Design details: Average cost</a> · <a href="https://learn.microsoft.com/dynamics365/business-central/design-details-costing-methods">Design details: Costing methods</a></p>

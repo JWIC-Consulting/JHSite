@@ -1,0 +1,89 @@
+<section id="cost-trace" class="alt">
+  <div class="wrap">
+    <p class="section-kicker">Highlight Feature 4</p>
+    <h2>Cost Traceability</h2>
+    <!-- นิยามย่อ ใช้กล่อง .tip ชุดเดียวกับ VAT Service — รายการ ✓ ต้องเป็น <span> เท่านั้น เพราะพ่อเป็น <p> -->
+    <div class="tip has-clip reveal">
+      <b data-ct="tipTitle">💡 Cost Traceability คืออะไร?</b>
+      <p data-ct="tipBody">ความสามารถตรวจสอบย้อนหลังได้ว่าต้นทุนสินค้ามีที่มาจากอะไร ตั้งแต่การซื้อ การขนส่ง การนำเข้า ไปจนถึงกระบวนการผลิต เพื่อให้เห็นที่มาของต้นทุนได้อย่างชัดเจน<span class="ct-chips"><span class="ct-chip"><svg class="ct-ic"><use href="#cti-tick"/></svg>ตรวจสอบต้นทุนย้อนหลัง</span><span class="ct-chip"><svg class="ct-ic"><use href="#cti-tick"/></svg>ดูต้นทุนแยกตาม Lot และ Serial No.</span><span class="ct-chip"><svg class="ct-ic"><use href="#cti-tick"/></svg>ติดตามต้นทุนผ่านกระบวนการผลิตหลายขั้นตอน</span><span class="ct-chip"><svg class="ct-ic"><use href="#cti-tick"/></svg>รองรับทั้ง FIFO, Average และ Standard Cost</span><span class="ct-chip"><svg class="ct-ic"><use href="#cti-tick"/></svg>ตรวจสอบรายการที่ผ่านการ Post แล้วได้ โดยไม่ต้องแก้ไขข้อมูลเดิมในระบบ</span></span></p>
+      <!-- คลิปจากหน้าจอจริง — ชุดเดียวกับ #vat-service -->
+      <div class="clip" data-clip="cost-trace">
+        <video muted loop playsinline preload="none" width="1280" height="720" data-poster="video/hl-cost.webp" aria-hidden="true">
+          <source src="video/hl-cost.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <!-- ไอคอนของส่วนนี้เก็บเป็น symbol เพราะ JS วาดปุ่มใหม่ทุกครั้งที่กด -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+      <symbol id="cti-tick" viewBox="0 0 24 24"><polyline points="4.5 12.5 9.5 17.5 19.5 6.5"/></symbol>
+      <symbol id="cti-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+      <symbol id="cti-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+      <!-- ภาพประจำขั้นของปุ่มขั้น (วาดเอง): ส่งขาย · บรรจุกล่อง · ไลน์บรรจุ · pool ลัง · ถุงมือ · น้ำยางกับสารเคมี · เรือนำเข้า -->
+      <symbol id="cti-truck" viewBox="0 0 24 24"><rect x="2.5" y="6" width="11" height="9.5" rx="1"/><path d="M13.5 9.5h4l3 3.5v2.5h-7"/><circle cx="6.5" cy="17.8" r="1.8"/><circle cx="17" cy="17.8" r="1.8"/></symbol>
+      <symbol id="cti-box" viewBox="0 0 24 24"><path d="M12 3.5 20 7.5v9L12 20.5 4 16.5v-9z"/><path d="M4 7.5 12 11.5 20 7.5M12 11.5v9"/></symbol>
+      <symbol id="cti-line" viewBox="0 0 24 24"><rect x="2.5" y="14.5" width="19" height="4.5" rx="2.25"/><circle cx="6.75" cy="16.75" r=".6"/><circle cx="17.25" cy="16.75" r=".6"/><rect x="5" y="8" width="5.5" height="6.5" rx=".8"/><rect x="13.5" y="9.5" width="5" height="5" rx=".8"/></symbol>
+      <symbol id="cti-pool" viewBox="0 0 24 24"><path d="M4 11h16v4.5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M7.5 15h9"/><path d="M9 3v5M7 6l2 2 2-2M15 3v5M13 6l2 2 2-2"/></symbol>
+      <symbol id="cti-glove" viewBox="0 0 24 24"><path d="M8.5 13V5.5a1.5 1.5 0 0 1 3 0V11M11.5 11V4.5a1.5 1.5 0 0 1 3 0V11M14.5 11V5.5a1.5 1.5 0 0 1 3 0V11M17.5 11V7.5a1.5 1.5 0 0 1 3 0v6.5a6 6 0 0 1-3 5.2V21M8.5 13 6.7 11.2a1.5 1.5 0 0 0-2.3 1.9L7 17v4M7 18.5h11"/></symbol>
+      <symbol id="cti-drum" viewBox="0 0 24 24"><ellipse cx="8.5" cy="6" rx="5" ry="2"/><path d="M3.5 6v12c0 1.1 2.2 2 5 2s5-.9 5-2V6M3.5 12c0 1.1 2.2 2 5 2s5-.9 5-2"/><path d="M17 10v3l-2.5 5a1.3 1.3 0 0 0 1.2 2h4.6a1.3 1.3 0 0 0 1.2-2L19 13v-3M16.3 10h3.4"/></symbol>
+      <symbol id="cti-ship" viewBox="0 0 24 24"><path d="M2.5 14.5h19l-2.3 4.2a1.5 1.5 0 0 1-1.3.8H6.1a1.5 1.5 0 0 1-1.3-.8z"/><rect x="5.5" y="10" width="4.5" height="4.5"/><rect x="10" y="10" width="4.5" height="4.5"/><path d="M7.75 10V6.5h4.5V10M16.5 14.5V8h2.5v6.5"/></symbol>
+      <symbol id="cti-table" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1"/><path d="M1.5 6h13M6 6v7.5M10.5 6v7.5"/></symbol>
+      <symbol id="cti-graph" viewBox="0 0 16 16"><rect x="1" y="2.5" width="5" height="4" rx=".8"/><rect x="10" y="2.5" width="5" height="4" rx=".8"/><rect x="10" y="9.5" width="5" height="4" rx=".8"/><path d="M6 4.5h4M8 4.5v7h2"/></symbol>
+      <symbol id="cti-expand" viewBox="0 0 16 16"><path d="M3.5 3.5 8 8l4.5-4.5M3.5 8.5 8 13l4.5-4.5"/></symbol>
+      <symbol id="cti-collapse" viewBox="0 0 16 16"><path d="M3.5 12.5 8 8l4.5 4.5M3.5 7.5 8 3l4.5 4.5"/></symbol>
+      <symbol id="cti-back" viewBox="0 0 16 16"><path d="M13 8H3.5M7.5 4 3.5 8l4 4"/></symbol>
+      <!-- ปุ่มขยาย: มุม [ ] ชี้ออก = ขยาย · ชี้เข้า = ย่อกลับ -->
+      <symbol id="cti-full" viewBox="0 0 16 16"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></symbol>
+      <symbol id="cti-exit" viewBox="0 0 16 16"><path d="M6 2.5V6H2.5M10 2.5V6h3.5M13.5 10H10v3.5M2.5 10H6v3.5"/></symbol>
+      <symbol id="cti-minus" viewBox="0 0 16 16"><path d="M3.5 8h9"/></symbol>
+      <symbol id="cti-plus" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></symbol>
+    </defs></svg>
+
+    <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="ct-demo" hidden><span class="dt-open">ดูการนำเสนอ</span><span class="dt-close">ซ่อนการนำเสนอ</span></button>
+    <div class="demo-body" id="ct-demo">
+    <div class="ct reveal">
+      <div class="ct-top">
+        <div class="ct-head">
+          <div>
+            <h3 data-ct="demoTitle">สินค้า <span class="nb">1,200 กล่อง</span> ส่งถึงลูกค้าด้วยต้นทุนเท่าไร?</h3>
+            <div class="ct-hint" data-ct="demoHint"><p>สินค้า Lot นี้ผ่านหลายขั้นตอน ตั้งแต่การบรรจุกล่อง การเบิกจ่ายวัตถุดิบ การผลิต การเบิกใช้บรรจุภัณฑ์ ไปจนถึงการนำเข้าสินค้าบางรายการ ทำให้ต้นทุนเกิดขึ้นจากหลายส่วน</p><p>Cost Traceability ช่วยให้คุณไล่ดูต้นทุนย้อนหลังได้ทีละขั้นตอน ตั้งแต่รายการส่งขายกลับไปจนถึงรายการต้นทาง พร้อมตรวจสอบรายละเอียดของแต่ละรายการได้ทันที</p></div>
+          </div>
+          <button class="ct-play" type="button" id="ct-play"><svg class="ct-ic"><use href="#cti-play"/></svg><span>เล่นทีละขั้น</span></button>
+        </div>
+        <ol class="ct-steps" id="ct-steps" aria-label="ขั้นการย้อนต้นทุน"></ol>
+      </div>
+      <div class="ct-narr" id="ct-narr"><div class="ct-narr-now" id="ct-narr-now" aria-live="polite"></div></div>
+      <div class="ct-bc" role="group" aria-label="Cost Traceability">
+        <!-- หัวเพจแบบ BC: ลูกศรย้อนกลับเป็นภาพประกอบ (aria-hidden) · ไม่มีปุ่มในหัวเพจ
+             ไอคอนแก้ไข/แชร์/เพิ่ม/ลบ กับ open in new window เอาออกแล้ว — แอปจริงไม่มี/กดไม่ได้
+             แถวคำสั่ง: Export Image เอาออก · ปุ่มขยาย [ ] ชิดขวาสุด (ผู้ใช้ขอ 4 ต.ค. 2026) -->
+        <div class="ct-hdr">
+          <span class="ct-back" aria-hidden="true"><svg class="ct-ic"><use href="#cti-back"/></svg></span>
+          <div class="ct-hdr-t">
+            <p class="ct-crumb">Cost Traceability | Work Date: 30/09/2026</p>
+            <p class="ct-page">Sale SS-0912</p>
+          </div>
+        </div>
+        <div class="ct-acts">
+          <button class="ct-act" id="ct-view" type="button"><svg class="ct-ic"><use href="#cti-table"/></svg><span>Table View</span></button>
+          <button class="ct-act" id="ct-expand" type="button"><svg class="ct-ic"><use href="#cti-expand"/></svg><span>Expand All</span></button>
+          <button class="ct-act" id="ct-collapse" type="button"><svg class="ct-ic"><use href="#cti-collapse"/></svg><span>Collapse All</span></button>
+          <button class="ct-act ct-full" id="ct-full" type="button" aria-label="Full screen" title="Full screen"><svg class="ct-ic"><use href="#cti-full"/></svg></button>
+        </div>
+        <p class="ct-sr" id="ct-graph-desc" data-ct="graphSr">กราฟย้อนต้นทุน คอลัมน์ซ้ายสุดคือรายการที่เริ่มตรวจ ยิ่งไปทางขวาก็ยิ่งย้อนลึกลงไปทีละระดับ ปุ่มตัวเลขใช้กางหรือพับต้นทางของกล่องนั้น</p>
+        <div class="ct-zoom" id="ct-zoom">
+          <button class="ct-zb" id="ct-zout" type="button" aria-label="Zoom out"><svg class="ct-ic"><use href="#cti-minus"/></svg></button>
+          <input class="ct-zr" id="ct-zr" type="range" min="20" max="180" step="10" value="100" aria-label="Zoom">
+          <button class="ct-zb" id="ct-zin" type="button" aria-label="Zoom in"><svg class="ct-ic"><use href="#cti-plus"/></svg></button>
+          <output class="ct-zp" id="ct-zp" for="ct-zr">100%</output>
+          <button class="ct-zb ct-zfit" id="ct-zfit" type="button">Fit</button>
+        </div>
+        <div class="ct-scroll" id="ct-graph" aria-describedby="ct-graph-desc"><div class="ct-sizer" id="ct-sizer"><div class="ct-canvas" id="ct-canvas"></div></div></div>
+        <div class="ct-table-wrap" id="ct-table" hidden></div>
+      </div>
+      <!-- กล่องขยาย: สคริปต์ย้ายหน้าต่าง .ct-bc เข้ามาตอนเปิด แล้วย้ายกลับที่เดิมตอนปิด -->
+      <dialog class="ct-dlg" id="ct-dlg" aria-label="Cost Traceability"></dialog>
+    </div>
+    </div>
+  </div>
+</section>

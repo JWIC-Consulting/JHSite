@@ -1,0 +1,273 @@
+/* Cut from index.html @ 8cd8ddc, the block between the #pp36 rules and the .vs- rules at 900px.
+   Also restore .ct-play, .ct-chip in the Anuphan font list (body :is(...)):
+  .plan-price-prefix, .plan-currency, .plan-price-unit, .ct-play, .ct-chip, .vs-chip, .vs-lbl, .p36-play, .p36-step,
+   and #cost-trace in the @media print hide list:
+    #pp36, #billing-flow, #vat-service, #cost-trace, #faq, #about, #articles,
+*/
+  /* ── #cost-trace (Highlight Feature 3) — JHEnhance Cost Trace ─────────────
+     ยกโครงจาก showcase ใน repo JHEnhance (docs/Site/cost-trace-showcase.html) แล้วแต่งตัวใหม่ตาม DESIGN.md
+     การ์ด .ct ใบเดียวคุมทั้งเดโมแบบ .vs · ปุ่มในส่วนนี้เป็น teal ทั้งหมด ไม่แย่งความดังจาก CTA เบอร์กันดีของหน้า
+     หน้าต่าง .ct-bc = ภาพของ BC web client: เทาของ Fluent อยู่ในหน้าต่างนี้เท่านั้น
+     น้ำเงินของ BC (--bc-blue) ก็เช่นกัน · --ct-thread ทองแดงใช้นอกหน้าต่างเท่านั้น (ดูข้างล่าง)
+     ชื่อขึ้นต้น ct- ทุกตัว กันชนกับ class ของส่วนอื่นในไฟล์เดียวกัน */
+  /* --ct-thread = ขั้นปัจจุบันของ stepper กับเส้นข้างคำบรรยาย ไม่ใช่พื้น ไม่ใช่ปุ่ม — ในหน้าต่าง BC ทางเดินของต้นทุนกับกล่องที่เลือกใช้ --bc-blue แบบแอปจริง
+     6.17 บนขาว · 5.78 บน --ui-page (ทองแดงเดิมของ showcase #B9561A ได้แค่ 4.47) */
+  #cost-trace { --ct-thread: #9C4A16; }
+  #cost-trace > .wrap > .section-kicker,
+  #cost-trace > .wrap > h2 {
+    text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;
+  }
+  /* ไม่มี .sub ใต้หัวข้อ — เว้นก่อนกล่อง tip เท่าที่ .sub เว้นใน section อื่น (44px) */
+  #cost-trace > .wrap > h2 { margin-bottom: 44px; }
+  .ct-ic { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .ct-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* นิยาม Cost Traceability: รายการ ✓ แนวตั้ง บรรทัดละข้อ — ข้อยาวขึ้นบรรทัดใหม่ได้โดยไม่กลายเป็นแคปซูลสูง ๆ */
+  #cost-trace .tip { align-items: flex-start; }
+  /* หัวกล่องยาวกว่าของ VAT Service — ตอนกล่องเรียงแนวตั้ง (≤720px) ให้ขึ้นบรรทัดใหม่ได้ ไม่ล้นขอบที่จอ 320px */
+  @media (max-width: 720px) { #cost-trace .tip b { white-space: normal; } }
+  .ct-chips { display: grid; gap: 6px; margin: 10px 0 0; }
+  .ct-chip { display: flex; align-items: flex-start; gap: 8px; font-size: .92rem; font-weight: 600; line-height: 1.5; color: var(--brand-teal); }
+  .ct-chip .ct-ic { width: 15px; height: 15px; margin-top: .25em; stroke-width: 2.6; color: var(--brand-jade); }
+
+  .ct {
+    background: #fff; border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius-card); box-shadow: var(--ui-shadow); overflow: hidden;
+  }
+  /* แถบบน: หัวเดโม + ปุ่มเล่น แล้วต่อด้วย 6 ขั้น — พื้น --bg-soft แบบ .vs-bar */
+  .ct-top { background: var(--bg-soft); border-bottom: 1px solid var(--ui-line); padding: 20px 24px; }
+  .ct-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-bottom: 16px; }
+  .ct-head h3 { margin: 0 0 4px; font-size: 1.08rem; line-height: 1.4; }
+  .ct-head p { margin: 0; max-width: 49.2em; font-size: .92rem; line-height: 1.6; color: var(--ui-muted); }
+  .ct-hint p + p { margin-top: 6px; }
+  .ct-play {
+    display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto;
+    font: inherit; font-size: .95rem; font-weight: 500; color: #fff; background: var(--brand-teal);
+    border: 1px solid var(--brand-teal); border-radius: var(--ui-radius-btn);
+    padding: 0 20px; min-height: 44px; cursor: pointer;
+    transition: background .125s ease, border-color .125s ease;
+  }
+  .ct-play:hover { background: var(--brand-deep); border-color: var(--brand-deep); }
+  .ct-play .ct-ic { width: 14px; height: 14px; fill: currentColor; stroke: none; }
+
+  .ct-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .ct-step {
+    position: relative; display: grid; align-content: start; gap: 2px; width: 100%; height: 100%; text-align: left;
+    font: inherit; color: var(--brand-teal); background: #fff;
+    border: 1px solid var(--brand-pale); border-radius: var(--ui-radius-btn);
+    padding: 9px 11px 11px; cursor: pointer;
+    transition: background .125s ease, border-color .125s ease;
+  }
+  .ct-step:hover { border-color: var(--brand-jade); background: var(--bg-soft); }
+  .ct-lv, .ct-narr-lv {
+    font-family: "Anuphan", sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-muted);
+  }
+  .ct-nm { font-family: "Anuphan", sans-serif; font-size: .88rem; font-weight: 600; line-height: 1.35; }
+  /* ขั้นปัจจุบัน = ขอบกับเส้นใต้ปุ่มสีทองแดง · ขั้นที่ผ่านแล้วจางลง */
+  .ct-step::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; background: transparent; }
+  .ct-step.on { border-color: var(--ct-thread); }
+  .ct-step.on::after { background: var(--ct-thread); }
+  .ct-step.on .ct-lv { color: var(--ct-thread); }
+  .ct-step.done .ct-nm { color: var(--ui-muted); }
+  .ct-step.done::after { background: var(--brand-pale); }
+  /* ภาพประจำขั้น: ไอคอนเส้นชุดเดียวกับ .ct-ic สี jade · ขั้นที่เล่นอยู่เป็นทองแดงตามขอบกับเส้นใต้ · ขั้นที่ผ่านแล้วจางลง */
+  .ct-pic { width: 28px; height: 28px; margin-bottom: 4px; stroke-width: 1.6; color: var(--brand-jade); }
+  .ct-step.on .ct-pic { color: var(--ct-thread); }
+  .ct-step.done .ct-pic { color: var(--ui-muted); }
+
+  /* คำบรรยายทุกบทวางซ้อนในช่องเดียว (บทที่ไม่ได้แสดงซ่อนแบบ visibility) ช่องจึงสูงเท่าบทที่ยาวสุดเสมอ
+     หน้าต่างข้างล่างไม่กระโดดตอนเล่นอัตโนมัติ ทุกความกว้างและทุกภาษา */
+  .ct-narr { display: grid; margin: 20px 24px; padding-left: 16px; border-left: 3px solid var(--ct-thread); }
+  .ct-narr > * { grid-area: 1 / 1; display: grid; grid-template-columns: 7.4em minmax(0, 1fr); column-gap: 14px; align-content: start; }
+  .ct-narr-size { visibility: hidden; }
+  .ct-narr-lv { grid-row: span 2; padding-top: .45em; color: var(--ct-thread); }
+  /* รูปใหญ่ของขั้นที่กำลังเล่า สีทองแดงตามป้าย LEVEL กับเส้นซ้าย · เส้นบางลงตามขนาดที่ใหญ่ขึ้น */
+  .ct-narr-pic { display: block; width: 64px; height: 64px; margin-top: 12px; stroke-width: 1.25; }
+  .ct-narr-t { font-family: "Anuphan", sans-serif; font-size: 1.02rem; font-weight: 600; line-height: 1.5; }
+  .ct-narr-x { max-width: 59.3em; font-size: .95rem; line-height: 1.65; color: var(--ui-muted); }
+
+  /* หน้าต่าง BC — ยกหน้าตาจากหน้า Cost Traceability ของจริงใน BC: หัวเพจ แถบคำสั่ง แถบซูม สีน้ำเงินของ BC ฟอนต์ Segoe UI
+     สีทั้งหมดประกาศบนตัวหน้าต่าง (แบบ --bfj-* ของ #billing-flow) ไม่ขึ้น :root และไม่หลุดออกนอกหน้าต่างนี้ */
+  .ct-bc {
+    --bc-text: #242424; --bc-item: #424242; --bc-sub: #616161; --bc-rule: #E0E0E0;
+    --bc-canvas: #F3F2F1; --bc-field: #EBEBEB; --bc-link: #8A8886; --bc-formula: #605E5C;
+    /* บล็อกในกล่องแบบแอปจริง: Production Order สีเขียวอมฟ้า · Average Cost Pool สีม่วง (ป้ายบนเส้นของต้นทางใช้ชุดเดียวกัน) */
+    --bc-ord: #E9F4F4; --bc-ord-ink: #0B6A6A; --bc-ord-edge: #6FA8A8;
+    --bc-avg: #F5EFFA; --bc-avg-ink: #5C2E91; --bc-avg-edge: #A58BC9;
+    --bc-blue: #0F6CBD; --bc-blue-soft: #EBF3FC; --bc-ok: #0E700E; --bc-ok-bg: #F1FAF1;
+    --bc-depth: 0 1.6px 3.6px rgba(0,0,0,.13), 0 .3px .9px rgba(0,0,0,.11);
+    margin: 0 24px 24px; overflow: hidden;
+    background: #fff; color: var(--bc-text); border: 1px solid var(--bc-rule); border-radius: var(--ui-radius-card);
+    font: 400 13px/1.4 "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", "Anuphan", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  /* หัวเพจ: ลูกศรย้อนกลับ · breadcrumb + ชื่อรายการ — ไม่มีปุ่มที่กดได้ (ปุ่มขยายอยู่แถวคำสั่งข้างล่าง) */
+  .ct-hdr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 18px; padding: 12px 14px 10px 12px; }
+  .ct-back { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--bc-item); background: rgba(15,108,189,.08); }
+  .ct-back .ct-ic { width: 18px; height: 18px; }
+  .ct-crumb, .ct-page { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ct-crumb { font-size: 12px; color: var(--bc-sub); }
+  .ct-page { margin-top: 2px; font-size: 26px; font-weight: 300; line-height: 1.25; }
+  .ct-acts { display: flex; flex-wrap: wrap; gap: 2px 4px; padding: 6px 12px; border-top: 1px solid var(--bc-rule); border-bottom: 1px solid var(--bc-rule); }
+  .ct-act {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 8px;
+    font: inherit; font-size: 14px; color: var(--bc-text); background: none; border: 0;
+    border-radius: var(--ui-radius-btn); cursor: pointer; transition: background .125s ease;
+  }
+  .ct-act:hover { background: var(--bc-field); }
+  .ct-act .ct-ic { width: 16px; height: 16px; stroke-width: 1.6; color: var(--bc-blue); }
+  /* ปุ่มขยาย [ ]: แถวเดียวกับ Expand All / Collapse All แต่ชิดขวา — แยกปุ่มที่ทำกับหน้าต่างออกจากปุ่มที่ทำกับกราฟ
+     และตรงแนวกับปุ่ม Fit ข้างล่าง · เปิดหน้าต่างเป็นกล่องใหญ่เหนือหน้า แล้วย่อกราฟให้เห็นทั้งรูป */
+  .ct-full { margin-left: auto; width: 32px; padding: 0; justify-content: center; }
+
+  /* แถบซูมมุมขวาบนของพื้นกราฟ แบบแอปจริง: −  แถบเลื่อน  +  เปอร์เซ็นต์  Fit */
+  .ct-zoom { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 10px 12px 0; background: var(--bc-canvas); }
+  .ct-zoom[hidden] { display: none; }
+  .ct-zb, .ct-zp {
+    display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px;
+    font: inherit; font-size: 12px; color: var(--bc-text); background: #fff;
+    border: 1px solid #C8C6C4; border-radius: var(--ui-radius-btn);
+  }
+  .ct-zb { cursor: pointer; }
+  .ct-zb:hover { background: var(--bc-field); }
+  .ct-zb .ct-ic { width: 12px; height: 12px; stroke-width: 1.8; }
+  .ct-zp { min-width: 48px; }
+  .ct-zr { width: 110px; margin: 0; accent-color: var(--bc-blue); }
+
+  /* กราฟ: คอลัมน์ละหนึ่งระดับ ตำแหน่งกล่องวัดจาก DOM ในสคริปต์ · ซูม = scale ที่ .ct-canvas ส่วน .ct-sizer กันพื้นที่เลื่อนให้เท่าขนาดหลังซูม */
+  .ct-scroll, .ct-table-wrap {
+    overflow: auto; max-height: min(660px, 70vh); scrollbar-width: thin; scrollbar-color: #C8C6C4 transparent;
+  }
+  .ct-scroll { position: relative; background: var(--bc-canvas); scroll-behavior: smooth; }
+  .ct-scroll[hidden], .ct-table-wrap[hidden] { display: none; }
+  .ct-sizer { position: relative; overflow: hidden; }
+  .ct-canvas { position: relative; transform-origin: 0 0; }
+  .ct-lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .ct-lines path { fill: none; stroke: var(--bc-link); stroke-width: 1.2; transition: stroke .25s ease; }
+  .ct-lines path.arw { fill: var(--bc-link); stroke: none; }
+  .ct-lines path.on { stroke: var(--bc-blue); stroke-width: 2.5; }
+  .ct-lines path.arw.on { fill: var(--bc-blue); stroke: none; }
+  .ct-colhead {
+    position: absolute; top: 12px; height: 34px; display: flex; align-items: center; justify-content: center;
+    background: var(--bc-field);
+  }
+  .ct-colhead.first { background: var(--bc-blue); color: #fff; }
+  .ct-card {
+    position: absolute; width: 280px; padding: 8px 11px 9px;
+    background: #fff; border-radius: var(--ui-radius-btn); box-shadow: var(--bc-depth);
+  }
+  .ct-card.root { border-left: 3px solid var(--bc-blue); }
+  /* เข้าใหม่เฉพาะกล่องที่เพิ่งโผล่ (กางกิ่ง/เดินขั้น) ไม่ใช่ทุกกล่องทุกครั้งที่วาด */
+  .ct-card.ct-new { animation: ctRise .35s cubic-bezier(.2,.75,.2,1) both; }
+  @keyframes ctRise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  /* กล่องที่เลือก = วงน้ำเงินด้านใน — ต่างจากวง focus ของปุ่ม (outline 3px ด้านนอก)
+     กล่องตั้งต้นมีแถบน้ำเงินซ้ายอยู่แล้ว ไม่ใส่วงซ้ำ (หน้าจริงของ BC ไม่มีวง) */
+  .ct-card.sel { box-shadow: inset 0 0 0 2px var(--bc-blue), var(--bc-depth); }
+  .ct-card.root.sel { box-shadow: var(--bc-depth); }
+  /* ทุกกล่องพื้นขาวเหมือนกันแบบแอปจริง — สีแยกประเภทอยู่ที่บล็อก Production Order / Average Cost Pool ในกล่อง */
+  .ct-open { display: block; width: 100%; padding: 0; text-align: left; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  .ct-open:hover .ct-title { text-decoration: underline; text-underline-offset: 3px; }
+  .ct-title, .ct-item, .ct-detail { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ct-title { font-size: 14px; font-weight: 600; }
+  .ct-item { margin-top: 1px; color: var(--bc-item); }
+  .ct-detail { margin-top: 1px; color: var(--bc-sub); }
+  /* minmax(0, 1fr): ให้คอลัมน์หดได้ ป้ายยาวจึงตัดเป็น … แทนการดันตัวเลขล้นขอบกล่อง
+     (ฟอนต์ที่กว้างกว่า Segoe UI เช่นบน Mac/มือถือ เคยล้น 9–39px) */
+  .ct-box { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin-top: 7px; padding-top: 5px; border-top: 1px solid var(--bc-rule); }
+  .ct-ln { display: flex; gap: 8px; }
+  .ct-ln > span:first-child { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--bc-sub); }
+  /* ชื่อกล่องกับ Costing Method แถวเดียวกัน — ชื่อหดเป็น … ได้ ส่วน Method ไม่หด */
+  .ct-trow { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .ct-trow .ct-title { flex: 0 1 auto; min-width: 0; }
+  .ct-meth { flex: none; font-size: 11.5px; color: var(--bc-sub); }
+  .ct-blk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin-top: 7px; padding: 5px 7px 6px; border-radius: var(--ui-radius-btn); }
+  .ct-blk.ord { background: var(--bc-ord); }
+  .ct-blk.avg { background: var(--bc-avg); }
+  .ct-blk-cap { font-weight: 600; }
+  .ct-blk.ord .ct-blk-cap { color: var(--bc-ord-ink); }
+  .ct-blk.avg .ct-blk-cap { color: var(--bc-avg-ink); }
+  .ct-blk .ct-detail { margin: 0 0 2px; }
+  /* ค่าเฉลี่ยของ pool / Opening value บอกที่มาของ Unit Cost เป็นการหารด้วยตัวเลขของ BC เอง วางเหนือบรรทัดล่าง */
+  .ct-avg { margin-top: 7px; color: var(--bc-formula); }
+  .ct-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; }
+  .ct-avg + .ct-foot { margin-top: 2px; }
+  .ct-unit { color: var(--bc-sub); }
+  .ct-adj { display: inline-block; margin-top: 7px; padding: 1px 9px; border-radius: 999px; font-size: 11.5px; color: var(--bc-ok); background: var(--bc-ok-bg); }
+  .ct-badge {
+    position: absolute; left: calc(100% + 10px); top: 12px; min-width: 32px; height: 28px; padding: 0 8px;
+    font: inherit; color: var(--bc-blue); background: var(--bc-blue-soft);
+    border: 1px solid var(--bc-blue); border-radius: var(--ui-radius-btn); cursor: pointer;
+  }
+  .ct-badge::after { content: ""; position: absolute; inset: -8px; }
+  .ct-badge[aria-expanded="false"] { background: #fff; }
+  .ct-badge.prev { white-space: nowrap; }
+  .ct-flow {
+    position: absolute; right: calc(100% + 6px); top: 12px; height: 28px; display: flex; align-items: center;
+    padding: 0 10px; border-radius: 999px; background: #fff; border: 1px solid var(--bc-link);
+    font-size: 12px; white-space: nowrap; transition: border-color .25s ease, color .25s ease;
+  }
+  .ct-flow.tord { background: var(--bc-ord); border-color: var(--bc-ord-edge); color: var(--bc-ord-ink); }
+  .ct-flow.tavg { background: var(--bc-avg); border-color: var(--bc-avg-edge); color: var(--bc-avg-ink); }
+  .ct-flow.on { border-color: var(--bc-blue); color: var(--bc-blue); font-weight: 600; }
+
+  /* กล่องขยาย: <dialog> เด้งขึ้นเหนือหน้า เว้นขอบให้รู้ว่ายังอยู่หน้าเดิม · มือถือเต็มจอ
+     ขนาดอิง inset ของ dialog เอง ไม่ใช้ 100vw (100vw นับแถบเลื่อนของหน้าด้วย จอที่มีแถบเลื่อนจะล้นขวา) */
+  .ct-dlg {
+    position: fixed; inset: 24px; width: auto; height: auto; max-width: none; max-height: none;
+    margin: 0; padding: 0; overflow: hidden;
+    background: #fff; border: 0; border-radius: var(--ui-radius-card); box-shadow: var(--ui-shadow);
+  }
+  .ct-dlg::backdrop { background: rgba(1,47,42,.45); }
+  .ct-dlg .ct-bc { display: flex; flex-direction: column; height: 100%; margin: 0; border: 0; border-radius: 0; }
+  .ct-dlg .ct-scroll, .ct-dlg .ct-table-wrap { flex: 1 1 auto; min-height: 0; max-height: none; }
+  html.ct-locked { overflow: hidden; }
+
+  .ct-table-wrap { background: #fff; }
+  .ct-tbl { width: 100%; min-width: 860px; border-collapse: collapse; }
+  .ct-tbl th {
+    position: sticky; top: 0; z-index: 1; padding: 9px 12px; text-align: left; white-space: nowrap;
+    font-weight: 400; color: var(--bc-sub); background: #fff; border-bottom: 1px solid var(--bc-rule);
+  }
+  .ct-tbl td { padding: 7px 12px; white-space: nowrap; border-bottom: 1px solid var(--bc-rule); }
+  .ct-tbl tbody tr { cursor: pointer; }
+  .ct-tbl tbody tr:hover td { background: var(--bc-canvas); }
+  .ct-tbl tr.sel td { background: var(--bc-blue-soft); }
+  .ct-tbl .num { text-align: right; }
+  .ct-tree { display: inline-block; width: 14px; }
+  .ct-tree.has::before {
+    content: ""; display: inline-block; width: 6px; height: 6px; transform: translateY(-3px) rotate(45deg);
+    border-right: 1.5px solid var(--bc-link); border-bottom: 1.5px solid var(--bc-link);
+  }
+  .ct-tlink { min-height: 24px; padding: 3px 0; text-align: left; font: inherit; color: var(--bc-blue); background: none; border: 0; cursor: pointer; }
+  .ct-tlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+  /* Cost From ยาว — ตัดเป็น … แล้วดูเต็มที่ tooltip */
+  .ct-cf { display: block; max-width: 24em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  @media (max-width: 900px) {
+    .ct-top { padding: 18px; }
+    .ct-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ct-narr { margin-left: 18px; margin-right: 18px; }
+    .ct-bc { margin: 0 18px 18px; }
+  }
+  @media (max-width: 600px) {
+    .ct-head { margin-bottom: 14px; }
+    .ct-play { width: 100%; justify-content: center; }
+    .ct-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ct-pic { width: 24px; height: 24px; }
+    .ct-narr > * { grid-template-columns: minmax(0, 1fr); }
+    /* จอแคบไม่มีคอลัมน์ซ้าย: รูปไปอยู่หน้าป้าย LEVEL ในแถวเดียวกัน */
+    .ct-narr-lv { grid-row: auto; padding-top: 0; display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .ct-narr-pic { order: -1; width: 44px; height: 44px; margin: 0; stroke-width: 1.4; }
+    .ct-bc { margin: 0 12px 12px; }
+    .ct-hdr { gap: 0 10px; padding: 10px 8px 8px 10px; }
+    .ct-page { font-size: 21px; }
+    .ct-zr { width: 64px; }
+    .ct-dlg { inset: 0; border-radius: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ct-card.ct-new { animation: none; }
+    .ct-scroll { scroll-behavior: auto; }
+    .ct-play, .ct-step, .ct-act, .ct-lines path, .ct-flow { transition: none; }
+  }
