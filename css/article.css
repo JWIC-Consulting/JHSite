@@ -52,8 +52,9 @@ article h2, article h3, .article-cta a, .more a, .note b, th { font-family: "Anu
   display: flex; align-items: center; gap: 14px; min-height: 68px;
 }
 .topnav .brand { flex-shrink: 0; }
-/* โลโก้ชื่อเต็มแบบกลับสี ชุดทางการ 07-full-name ไฟล์เดียวกับท้ายหน้าแรก · ตัวอักษร JWIC ต้องสูงอย่างน้อย 20px = รูปสูง 31px */
-.topnav .brand img { display: block; width: auto; height: 36px; margin-left: -1.4px; }
+/* โลโก้ชื่อเต็มแบบกลับสี ไฟล์ขนาดเล็ก (-small) รูปเดียวกับท้ายหน้าแรก · 42px = ขอบตัวอักษร JWIC ตรงพิกเซล
+   ตัวอักษร JWIC ต้องสูงอย่างน้อย 20px = รูปสูง 31px · margin เป็นพิกเซลเต็มเพื่อไม่ให้ขอบฟุ้ง */
+.topnav .brand img { display: block; width: auto; height: 42px; margin-left: -1px; }
 .topnav .back {
   white-space: nowrap;
   margin-left: auto; color: #cfe6e4; text-decoration: none; font-size: .92rem;
