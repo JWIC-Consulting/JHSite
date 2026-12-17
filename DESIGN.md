@@ -270,7 +270,7 @@ The hero contributes the system's one piece of geometry: a `200px` bottom-left r
 | Light ground: home page bar | `jwic-full-horizontal-color-small.svg`, the small-size cut (below) |
 | Dark ground: bar of the articles and the four app pages, footer of the home page (the same drawing, inline) | `jwic-full-horizontal-reverse.svg` |
 | No room for the full name at its smallest size: home page bar below 340px | `jwic-primary-color.svg`, icon and JWIC |
-| Square slots: favicon, touch icon, profile pictures | `favicon.svg`, `apple-touch-icon.png`, `jwic-icon.png` |
+| Square slots: favicon, touch icon, profile pictures | `favicon.svg` (drawn for a 16px tab: bigger mark, wider gap, heavier staple) with the same icon in `/favicon.ico`, `apple-touch-icon.png`, `jwic-icon.png` |
 
 - **Size:** the JWIC letters stand at least 20px high, which makes the image 31px. The home page bar shows it at 42px, 36px from 700px down and 31px from 600px down; the article bars at 36px, 31px from 600px down; the footer at 36px. At 42px the small cut's JWIC letters start and end on whole pixels, so another desktop height blurs their edges on a 100% screen. CONSULTING is about 7px high at 31px, so there is nothing left to shrink: swap to the short logo instead
 - **The small-size cut** (17 December 2026): the official drawing with the pale stripe moved 2 units down and right, and CONSULTING thickened by a 2.4-unit stroke. At 36px the official gap under the triangle was 0.6px and CONSULTING's strokes 1.7px, so both blurred. Use it on a light ground under about 60px high; larger and in print, use the official file
