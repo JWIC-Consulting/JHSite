@@ -26,6 +26,7 @@ Key facts:
 - [งบวางระบบ Business Central ในไทยมีอะไรบ้าง](https://www.jwicconsulting.com/articles/business-central-cost-thailand.html)
 - [ต้นทุนสินค้า 1 กล่องมาจากไหน: ไล่ย้อนใน Business Central ได้ทีละขั้น](https://www.jwicconsulting.com/articles/cost-traceability.html)
 - [อัปเกรด Dynamics NAV เป็น Business Central: ต้องผ่านกี่ขั้น และงานภาษีไทยใน NAV ไปต่ออย่างไร](https://www.jwicconsulting.com/articles/nav-to-business-central.html)
+- [กระทบยอดธนาคารด้วย Copilot ใน Business Central: ช่วยจับคู่อะไรได้บ้าง](https://www.jwicconsulting.com/articles/bank-reconciliation-copilot.html)
 
 ## Contact
 
