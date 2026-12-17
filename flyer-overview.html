@@ -2,269 +2,42 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>JWIC Consulting — ใบปลิวแนะนำ Business Central + Thai Localization</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  /* ใบปลิว A4 แนะนำระบบ (ไม่มีรูปหน้าจอ) — คู่กับ flyer-implementation.html ที่เน้นขอบเขตงาน/ใบเสนอราคา
-     ตัวนี้ตอบ "ระบบทำอะไรได้" ด้วยการ์ดไอคอน + เช็คลิสต์ภาษีไทย */
-  @page { size: A4; margin: 0; }
-  :root {
-    --teal-1: #0D5257; --teal-2: #1F7A87; --teal-3: #35AF9E;
-    --wine: #7D2440; --wine-2: #A63A56; --plum: #8B5697;
-    --ink: #122e33; --muted: #0f4a52; --ivory: #fbf6ea; --line: #d8e6e2;
-    --h1: #072d30; --h3: #10535f;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 210mm; height: 297mm; }
-  body {
-    font-family: "Kanit", "Segoe UI", sans-serif;
-    color: var(--ink); background: #fff; font-size: 10.5px; line-height: 1.55;
-    display: flex; flex-direction: column;
-  }
-  .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* ---------- HERO ---------- */
-  .hero {
-    padding: 18px 34px 17px; color: #fff;
-    background:
-      radial-gradient(circle at 88% 20%, rgba(166,58,86,.16), transparent 32%),
-      linear-gradient(125deg, var(--h1) 0%, #0a3e41 48%, var(--h3) 100%);
-    position: relative;
-  }
-  .brand-row { margin-bottom: 15px; }
-  .logo { display: block; width: auto; height: 32px; }
-  .hero .bc { position: absolute; top: 15px; right: 34px; width: 50px; height: 50px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
-  .hero h1 { font-size: 27px; line-height: 1.16; letter-spacing: -.015em; max-width: 140mm; }
-  .hero h1 em { font-style: normal; color: #7FE3D0; }
-  .hero .sub { color: #d5eae8; font-size: 11px; margin-top: 8px; max-width: 128mm; }
-  .stats { display: flex; gap: 20px; margin-top: 15px; }
-  .stat { display: flex; align-items: center; gap: 7px; }
-  .stat + .stat { padding-left: 20px; border-left: 1px solid rgba(255,255,255,.2); }
-  .stat b { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
-  .stat span { font-size: 8px; line-height: 1.35; color: #cfe6e4; font-weight: 600; }
-
-  h2.sec { font-size: 15px; color: var(--h1); }
-  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 9px; }
-  .sec-head span { font-size: 9.5px; color: var(--muted); }
-
-  /* ---------- MODULE CARDS ---------- */
-  .mods { padding: 16px 34px 0; }
-  .mod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
-  .mod {
-    border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px;
-    background: linear-gradient(180deg, #fbfdfd, #fff 60%);
-  }
-  .mod .ic { width: 19px; height: 19px; margin-bottom: 6px; color: var(--teal-2); }
-  .mod:nth-child(2) .ic, .mod:nth-child(5) .ic { color: var(--plum); }
-  .mod:nth-child(3) .ic, .mod:nth-child(6) .ic { color: var(--wine-2); }
-  .mod b { display: block; font-size: 12px; color: var(--ink); line-height: 1.3; margin-bottom: 2px; }
-  .mod p { font-size: 9.5px; color: var(--muted); line-height: 1.45; }
-
-  /* ---------- THAI LOCALIZATION CHECKLIST ---------- */
-  .loc { margin: 15px 34px 0; padding: 16px 18px 17px; border-radius: 14px; background: var(--ivory); border-top: 3px solid var(--wine-2); }
-  .loc .badge {
-    display: inline-block; margin-bottom: 6px; padding: 3px 9px; border-radius: 6px;
-    background: var(--wine); color: #fff; font-size: 8.5px; font-weight: 700; letter-spacing: .1em;
-  }
-  .loc h2 { font-size: 15px; color: var(--wine); margin-bottom: 2px; }
-  .loc .lead { font-size: 10px; color: var(--muted); margin-bottom: 9px; }
-  .loc ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 22px; }
-  .loc li { display: flex; gap: 9px; align-items: flex-start; font-size: 10.5px; color: var(--ink); line-height: 1.45; }
-  .loc li .ic { flex-shrink: 0; width: 14px; height: 14px; margin-top: 2px; color: var(--wine-2); }
-
-  /* ---------- STEPS ---------- */
-  .steps { margin: 15px 34px 0; flex: 1; }
-  .steps h2 { font-size: 13px; color: var(--h1); margin-bottom: 9px; }
-  .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
-  .step { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; }
-  .step .n {
-    flex-shrink: 0; width: 22px; height: 22px; border-radius: 8px; margin-top: 1px;
-    display: flex; align-items: center; justify-content: center;
-    color: #fff; font-size: 11.5px; font-weight: 800;
-  }
-  .step:nth-child(1) .n { background: var(--teal-2); }
-  .step:nth-child(2) .n { background: var(--plum); }
-  .step:nth-child(3) .n { background: var(--wine-2); }
-  .step b { display: block; font-size: 11px; color: var(--ink); line-height: 1.3; }
-  .step p { font-size: 9px; color: var(--muted); line-height: 1.4; }
-
-  /* ---------- CREDENTIALS ---------- */
-  .creds { margin: 15px 34px 0; }
-  .cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .cred { border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
-  .cred:nth-child(1) { border-top: 3px solid var(--teal-2); }
-  .cred:nth-child(2) { border-top: 3px solid var(--plum); }
-  .cred:nth-child(3) { border-top: 3px solid var(--wine-2); }
-  .cred b { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--ink); margin-bottom: 2px; }
-  .cred .ic { flex-shrink: 0; width: 15px; height: 15px; }
-  .cred:nth-child(1) .ic { color: var(--teal-2); }
-  .cred:nth-child(2) .ic { color: var(--plum); }
-  .cred:nth-child(3) .ic { color: var(--wine-2); }
-  .cred p { color: var(--muted); font-size: 9.5px; line-height: 1.45; }
-
-  /* ---------- FOOTER ---------- */
-  .foot {
-    margin-top: 15px; padding: 14px 34px 11px; color: #fff;
-    background: linear-gradient(115deg, var(--h1) 0%, #0a3e41 55%, var(--h3) 100%);
-  }
-  .foot-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .foot h2 { font-size: 14.5px; line-height: 1.35; }
-  .foot .who { color: #cfe6e4; font-size: 10px; margin-top: 3px; }
-  .foot .partner { margin-top: 2px; color: #9dc6c4; font-size: 9.5px; font-weight: 500; }
-  .cta {
-    flex-shrink: 0; padding: 10px 20px; border-radius: 11px; color: #fff; font-weight: 800; font-size: 11.5px;
-    background: linear-gradient(135deg, var(--wine-2), var(--wine));
-    box-shadow: 0 10px 20px -10px rgba(0,0,0,.5); text-decoration: none;
-  }
-  .qr { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  .qr .box { width: 52px; height: 52px; background: #fff; border-radius: 8px; padding: 4px; }
-  .qr .box svg { width: 100%; height: 100%; display: block; }
-  .qr span { font-size: 7.5px; font-weight: 700; color: #cfe6e4; letter-spacing: .04em; }
-  .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 10px; }
-  .contact a {
-    display: flex; align-items: center; gap: 10px; text-decoration: none;
-    padding: 8px 13px; border-radius: 12px;
-    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16);
-  }
-  .contact .ic-box { flex-shrink: 0; width: 20px; height: 20px; color: #7FE3D0; }
-  .contact .ic-box svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .contact .lbl { display: block; font-size: 7.5px; font-weight: 700; letter-spacing: .14em; color: #9dc6c4; text-transform: uppercase; }
-  .contact .val { display: block; font-size: 11px; font-weight: 700; color: #fff; }
-  .legal { margin-top: 9px; font-size: 8px; color: #9dc6c4; }
-</style>
+<title>JWIC Consulting: ใบปลิวแนะนำ Business Central และ JWIC Thai Localization</title>
+<link rel="stylesheet" href="css/flyer.css">
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="15" y1="15" x2="9" y2="15"/></symbol>
-  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
-  <symbol id="i-archive" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></symbol>
-  <symbol id="i-package" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
-  <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
-  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></symbol>
-  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
-</defs></svg>
-
-<!-- ===== HERO ===== -->
-<div class="hero">
-  <svg class="bc" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Business Central">
-    <path d="M34 33.9998C41.732 41.7317 54.268 41.7318 62 33.9999C69.732 26.2679 69.732 13.7318 62 5.99986C54.268 -1.73209 41.732 -1.73214 34 5.99979C26.268 13.7318 26.2681 26.2678 34 33.9998Z" fill="url(#bc0)"/>
-    <path d="M62 62.0002C54.268 54.2683 41.732 54.2682 34 62.0001C26.268 69.7321 26.268 82.2682 34 90.0001C41.732 97.7321 54.268 97.7321 62 90.0002C69.732 82.2682 69.7319 69.7322 62 62.0002Z" fill="url(#bc3)"/>
-    <path d="M34 62C41.732 69.732 54.268 69.732 62 62C69.732 54.268 69.732 41.732 62 34C54.268 26.268 41.732 26.268 34 34C26.268 41.732 26.268 54.268 34 62Z" fill="url(#bc6)"/>
-    <path d="M6.00002 34L34 5.99998C26.2681 13.732 26.268 26.2681 34 34.0001C41.732 41.7321 41.732 54.2681 34 62.0001C26.268 69.732 13.732 69.732 6.00004 62C-1.73195 54.268 -1.73198 41.732 6.00002 34Z" fill="url(#bc9)"/>
-    <path d="M90 62L62 90C69.7319 82.268 69.732 69.7319 62 61.9999C54.268 54.2679 54.268 41.7319 62 33.9999C69.732 26.268 82.268 26.268 90 34C97.732 41.732 97.732 54.268 90 62Z" fill="url(#bc11)"/>
-    <defs>
-      <linearGradient id="bc0" x1="30" y1="9.5" x2="67" y2="25" gradientUnits="userSpaceOnUse"><stop stop-color="#0C74A1"/><stop offset=".468" stop-color="#1384B1"/><stop offset="1" stop-color="#16BBDA"/></linearGradient>
-      <linearGradient id="bc3" x1="68.5" y1="79.5" x2="29" y2="71" gradientUnits="userSpaceOnUse"><stop stop-color="#06517B"/><stop offset=".508" stop-color="#09638E"/><stop offset="1" stop-color="#0C74A1"/></linearGradient>
-      <linearGradient id="bc6" x1="44.5" y1="29.5" x2="45" y2="68.5" gradientUnits="userSpaceOnUse"><stop stop-color="#43E5CA"/><stop offset=".371" stop-color="#26CFE8"/><stop offset="1" stop-color="#1384B1"/></linearGradient>
-      <linearGradient id="bc9" x1="14.5" y1="26" x2="43.5" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#B6F6C7"/><stop offset=".277" stop-color="#43E5CA"/><stop offset="1" stop-color="#26CFE8"/></linearGradient>
-      <linearGradient id="bc11" x1="63" y1="30" x2="92.5" y2="59.5" gradientUnits="userSpaceOnUse"><stop stop-color="#9FF2E4"/><stop offset=".266" stop-color="#2BDABE"/><stop offset=".620" stop-color="#16BBDA"/><stop offset="1" stop-color="#1384B1"/></linearGradient>
-    </defs>
-  </svg>
-  <div class="brand-row">
-    <img class="logo" src="img/brand/jwic-full-horizontal-reverse.svg" alt="JWIC Consulting" width="175" height="32">
-  </div>
-  <h1>ระบบเดียวจบ ตั้งแต่จัดซื้อ จนถึง<em>ยื่นภาษีไทย</em></h1>
-  <p class="sub">Microsoft Dynamics 365 Business Central พร้อม JWIC Thai Localization — จัดซื้อ นำเข้า สต๊อก ขาย บัญชี และงานภาษีไทย อยู่บนฐานข้อมูลเดียว ไม่ต้องทำงานซ้ำนอกระบบ</p>
-  <div class="stats">
-    <div class="stat"><b>20+</b><span>ฟอร์มเอกสารไทย<br>พร้อมติดตั้ง</span></div>
-    <div class="stat"><b>5</b><span>Microsoft Certifications<br>ตรวจสอบได้บน Microsoft Learn</span></div>
-    <div class="stat"><b>1</b><span>ที่ปรึกษาดูแลตรง<br>ตลอดทั้งโครงการ</span></div>
-  </div>
+<div class="top">
+  <img src="img/brand/jwic-full-horizontal-reverse.svg" alt="JWIC Consulting">
+  <h1>ออก ภ.พ.30 ภ.ง.ด.53 และ 50 ทวิ<br>จาก Business Central</h1>
+  <p>Business Central คือระบบ ERP ของ Microsoft ที่รวมงานจัดซื้อ คลังสินค้า ขาย และบัญชีไว้<span class="nb">ในฐานข้อมูลเดียว</span> JWIC Thai Localization เพิ่มแบบภาษีและเอกสารไทยให้ระบบนี้</p>
 </div>
-
-<!-- ===== MODULES ===== -->
-<div class="mods">
-  <div class="sec-head">
-    <h2 class="sec">ครอบคลุมงานหลักทั้งบริษัท บนฐานข้อมูลเดียว</h2>
-    <span>ข้อมูลไหลถึงกันทุกแผนก ไม่ต้องคีย์ซ้ำ</span>
-  </div>
-  <div class="mod-grid">
-    <div class="mod"><svg class="ic"><use href="#i-cart"/></svg><b>จัดซื้อและนำเข้า</b><p>ใบสั่งซื้อ อนุมัติ ผูกต้นทุนนำเข้า ค่าขนส่ง ภาษี เข้าต้นทุนสินค้า</p></div>
-    <div class="mod"><svg class="ic"><use href="#i-package"/></svg><b>สินค้าคงคลัง</b><p>คุม Lot / Serial หลายคลัง หลาย Location พร้อม Stock Card</p></div>
-    <div class="mod"><svg class="ic"><use href="#i-grid"/></svg><b>ขายและลูกหนี้</b><p>ใบเสนอราคา เครดิตเทอม ติดตามยอดค้างรับตามรอบวางบิล</p></div>
-    <div class="mod"><svg class="ic"><use href="#i-wallet"/></svg><b>บัญชี–การเงิน</b><p>ผังบัญชี ปิดงวด งบการเงิน กระทบยอดธนาคาร</p></div>
-    <div class="mod"><svg class="ic"><use href="#i-percent"/></svg><b>ภาษีไทย</b><p>ภ.พ.30 หัก ณ ที่จ่าย ภ.ง.ด. ครบวงจร ออกจากระบบได้เลย</p></div>
-    <div class="mod"><svg class="ic"><use href="#i-trend"/></svg><b>รายงานและวิเคราะห์</b><p>ต่อ Excel และ Power BI ดึงข้อมูลวิเคราะห์เองได้ ไม่ต้องรอรายงาน</p></div>
-  </div>
+<div class="docs">
+  <div><div class="form"><img src="img/flyer/pp30.jpg" alt="แบบ ภ.พ.30"></div><span class="cap">แบบ ภ.พ.30</span></div>
+  <div><div class="form"><img style="width:110%;margin-left:-5%" src="img/flyer/pnd53.jpg" alt="แบบ ภ.ง.ด.53"></div><span class="cap">แบบ ภ.ง.ด.53</span></div>
+  <div><div class="form"><img src="img/flyer/wht-cert.jpg" alt="หนังสือรับรอง 50 ทวิ"></div><span class="cap">หนังสือรับรอง 50 ทวิ</span></div>
 </div>
-
-<!-- ===== THAI LOCALIZATION ===== -->
-<div class="loc">
-  <span class="badge">พัฒนาเสร็จแล้ว พร้อมติดตั้ง</span>
-  <h2>JWIC Thai Localization</h2>
-  <p class="lead">งานภาษีและเอกสารไทยที่ Business Central มาตรฐานไม่มี — ชุดนี้เติมให้ครบ</p>
-  <ul>
-    <li><svg class="ic"><use href="#i-percent"/></svg><span>รายงานภาษีซื้อ–ขาย ภ.พ.30 และใบแนบ รองรับสำนักงานใหญ่และสาขา</span></li>
-    <li><svg class="ic"><use href="#i-file"/></svg><span>หนังสือรับรอง 50 ทวิ และ ภ.ง.ด.2, 3, 53, 54 พร้อม Text File สำหรับ RD Prep</span></li>
-    <li><svg class="ic"><use href="#i-receipt"/></svg><span>ระบบใบวางบิล กำหนดวันวางบิล และใบเสร็จรับเงิน</span></li>
-    <li><svg class="ic"><use href="#i-check"/></svg><span>ฟอร์มเอกสารไทยกว่า 20 ชุด — ใบกำกับภาษี ใบลดหนี้ ใบแจ้งหนี้</span></li>
-    <li><svg class="ic"><use href="#i-archive"/></svg><span>ทะเบียนทรัพย์สินรูปแบบไทย และ Stock Card</span></li>
-    <li><svg class="ic"><use href="#i-search"/></svg><span>ค้นเลขประจำตัวผู้เสียภาษีจาก VAT Service กรมสรรพากร</span></li>
-    <li><svg class="ic"><use href="#i-refresh"/></svg><span>อัตราแลกเปลี่ยนและวันหยุดธนาคารอัตโนมัติจาก BOT API</span></li>
-  </ul>
+<div class="main">
+  <h2>สิ่งที่ JWIC Thai Localization เพิ่มให้ Business Central</h2>
+  <table>
+    <tr><th>ภาษีมูลค่าเพิ่ม</th><td>รายงานภาษีซื้อ รายงานภาษีขาย และ ภ.พ.30 พร้อมใบแนบ <span class="nb">รองรับสำนักงานใหญ่และสาขา</span></td></tr>
+    <tr><th>ภาษีหัก ณ ที่จ่าย</th><td>หนังสือรับรอง 50 ทวิ, ภ.ง.ด.2, 3, 53, 54 และ Text File สำหรับ RD Prep</td></tr>
+    <tr><th>การวางบิลและรับเงิน</th><td>กำหนดวันวางบิล สร้างใบวางบิลและใบเสร็จรับเงิน</td></tr>
+    <tr><th>เอกสารขาย</th><td>ใบกำกับภาษี ใบแจ้งหนี้ และใบลดหนี้ ในชุดฟอร์มไทยกว่า 20 แบบ</td></tr>
+    <tr><th>สินค้าและทรัพย์สิน</th><td>Stock Card และทะเบียนทรัพย์สินรูปแบบไทย</td></tr>
+    <tr><th>ข้อมูลจากภายนอก</th><td>ข้อมูลผู้เสียภาษีจาก VAT Service ของกรมสรรพากร <span class="nb">อัตราแลกเปลี่ยนและวันหยุดธนาคารจากธนาคารแห่งประเทศไทย</span></td></tr>
+  </table>
+  <p class="more">และฟังก์ชันอื่น ๆ</p>
 </div>
-
-<!-- ===== STEPS ===== -->
-<div class="steps">
-  <h2>เริ่มต้นยังไง — 3 ขั้น ไม่ผูกมัด</h2>
-  <div class="step-grid">
-    <div class="step"><span class="n">1</span><span><b>นัดคุยฟรี</b><p>เล่ากระบวนการทำงานปัจจุบัน และปัญหาที่อยากแก้</p></span></div>
-    <div class="step"><span class="n">2</span><span><b>ดู Demo กับงานจริงของบริษัท</b><p>เห็นระบบทำงานกับเอกสารและกระบวนการแบบเดียวกับที่ใช้อยู่</p></span></div>
-    <div class="step"><span class="n">3</span><span><b>รับขอบเขตงานและราคา</b><p>สรุปเป็นใบเสนอราคา ตัดสินใจได้จากข้อมูลครบ</p></span></div>
+<div class="who">
+  <div>
+    <div class="name">จิรภัทร วิชญพงศ์ (ซัน)</div>
+    <p>ที่ปรึกษาและผู้พัฒนา Business Central<br>Microsoft Certified</p>
+    <div class="tel"><a href="tel:0841487480">084-148-7480</a><a class="mail" href="mailto:jirapat@jwicconsulting.com">jirapat@jwicconsulting.com</a></div>
   </div>
+  <a class="line" href="https://line.me/ti/p/~0841487480"><img class="qr" src="img/line-qr.svg" alt="LINE 0841487480"><span class="qrcap">LINE</span></a>
 </div>
-
-<!-- ===== CREDENTIALS ===== -->
-<div class="creds">
-  <div class="cred-grid">
-    <div class="cred"><b><svg class="ic"><use href="#i-award"/></svg>Certified by Microsoft</b><p>Supply Chain Management Expert, Business Central, Finance, Supply Chain Associate, AI Business Professional</p></div>
-    <div class="cred"><b><svg class="ic"><use href="#i-cap"/></svg>พื้นฐานบัญชีการเงินจริง</b><p>บัญชีบัณฑิต และ MBA (Business Innovation) — ที่ปรึกษาที่ Develop เองได้</p></div>
-    <div class="cred"><b><svg class="ic"><use href="#i-layers"/></svg>ทำงานตามกรอบ Microsoft</b><p>Success by Design และ Fast Implementation กำหนดแผนและเวลาชัดเจนตั้งแต่ต้น</p></div>
-  </div>
-</div>
-
-<!-- ===== FOOTER ===== -->
-<div class="foot">
-  <div class="foot-row">
-    <div>
-      <h2>อยากเห็นระบบทำงานกับกระบวนการของบริษัทจริง นัดคุยได้เลย</h2>
-      <p class="who">จิรภัทร วิชญพงศ์ (ซัน) · Business Central Functional Consultant &amp; AL Developer</p>
-      <p class="partner">Member of the Microsoft AI Cloud Partner Program, Partner&nbsp;ID&nbsp;7195914</p>
-    </div>
-    <div class="qr">
-      <span class="box"><svg viewBox="3 3 35 35" aria-label="QR LINE 0841487480"><path fill="#ffffff" d="M0 0h41v41H0z"/><path stroke="#000000" d="M4 4.5h7m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h2m1 0h7M4 5.5h1m5 0h1m1 0h1m1 0h1m3 0h2m1 0h6m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h3m3 0h2m1 0h5m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m5 0h1m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m6 0h8m3 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m2 0h3m1 0h2m3 0h1m2 0h1M6 12.5h3m1 0h1m1 0h2m1 0h3m1 0h1m2 0h5m1 0h4m2 0h3M4 13.5h1m1 0h2m4 0h1m1 0h1m1 0h2m1 0h6m1 0h5m5 0h1M5 14.5h3m1 0h2m3 0h2m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3M4 15.5h1m1 0h4m3 0h1m1 0h1m1 0h1m5 0h1m4 0h2m4 0h1M6 16.5h1m1 0h7m4 0h1m1 0h6m1 0h1m2 0h1m3 0h2M5 17.5h1m1 0h2m5 0h1m1 0h9m2 0h1m2 0h1m1 0h2m2 0h1M4 18.5h1m3 0h3m2 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h4m2 0h1M4 19.5h3m1 0h2m2 0h1m1 0h1m3 0h1m1 0h1m2 0h4m2 0h2m1 0h2m2 0h1M4 20.5h3m1 0h1m1 0h1m3 0h5m1 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h2M7 21.5h1m1 0h1m3 0h1m1 0h1m2 0h6m3 0h5m4 0h1M4 22.5h1m5 0h2m3 0h3m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m2 0h1M5 23.5h4m3 0h3m2 0h3m2 0h8m1 0h1m1 0h3M4 24.5h4m2 0h1m1 0h2m1 0h3m1 0h2m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1M4 25.5h1m1 0h2m3 0h2m1 0h4m1 0h1m1 0h2m1 0h3m2 0h1m6 0h1M4 26.5h1m1 0h1m1 0h4m1 0h3m1 0h2m5 0h5m2 0h5M4 27.5h1m2 0h2m3 0h1m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m4 0h3M4 28.5h1m1 0h2m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m5 0h6m2 0h1M12 29.5h1m1 0h1m1 0h1m5 0h1m1 0h2m1 0h2m3 0h2m2 0h1M4 30.5h7m2 0h3m1 0h1m1 0h3m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1M4 31.5h1m5 0h1m6 0h6m2 0h2m1 0h1m3 0h5M4 32.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h2m2 0h6m1 0h2M4 33.5h1m1 0h3m1 0h1m1 0h1m3 0h1m8 0h2m2 0h1m2 0h1m1 0h2M4 34.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h5m1 0h3m1 0h2m3 0h1M4 35.5h1m5 0h1m2 0h1m3 0h1m2 0h2m4 0h1m2 0h3m2 0h1M4 36.5h7m3 0h2m1 0h4m1 0h2m1 0h1m1 0h2m1 0h1m3 0h2"/></svg></span>
-      <span>สแกนแอด LINE</span>
-    </div>
-    <a class="cta" href="tel:0841487480">นัดคุยฟรี ไม่มีค่าใช้จ่าย</a>
-  </div>
-  <div class="contact">
-    <a href="tel:0841487480">
-      <span class="ic-box"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-      <span><span class="lbl">โทร / Phone</span><span class="val">084-148-7480</span></span>
-    </a>
-    <a href="https://line.me/ti/p/~0841487480">
-      <span class="ic-box"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-      <span><span class="lbl">LINE ID</span><span class="val">0841487480</span></span>
-    </a>
-    <a href="mailto:jirapat@jwicconsulting.com">
-      <span class="ic-box"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-      <span><span class="lbl">Email</span><span class="val">jirapat@jwicconsulting.com</span></span>
-    </a>
-  </div>
-  <div class="legal">JWIC Consulting — Microsoft Dynamics 365 Business Central · Thai Localization Specialist · jwicconsulting.com · เลขทะเบียนพาณิชย์ 1101700150933</div>
-</div>
-
+<div class="legal">ดูตัวอย่างเอกสารจากระบบได้ที่ <a href="https://www.jwicconsulting.com/">www.jwicconsulting.com</a>, LINE ID 0841487480<br>JWIC Consulting เลขทะเบียนพาณิชย์ 1101700150933, Member of the Microsoft AI Cloud Partner Program, Partner ID 7195914</div>
 </body>
 </html>
