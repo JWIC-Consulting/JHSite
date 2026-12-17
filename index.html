@@ -812,7 +812,10 @@
   .topnav .brand { flex-shrink: 0; }
   /* โลโก้หลัก = ชื่อเต็มแนวนอน ชุดทางการ 07-full-name · ตัวอักษร JWIC ต้องสูงอย่างน้อย 20px = รูปสูง 31px
      จอแคบกว่า 340px วางไม่พอ <picture> จึงสลับเป็นตัวสั้น 01-primary ที่ความสูงเดียวกัน */
-  .topnav .brand img { display: block; width: auto; height: 36px; }
+  /* ไฟล์ -small = ตัวเดียวกัน ถ่างช่องใต้สามเหลี่ยมและทำ CONSULTING หนาขึ้น · ที่ 42px ขอบบนล่างของ JWIC ตรงพิกเซลพอดี
+     เปลี่ยนความสูงบนจอคอมเป็นค่าอื่นแล้วขอบตัวอักษรจะฟุ้งบนจอ 100% · ต่ำกว่า 700px วาง 42px แล้วแถบตกเป็นสองแถว */
+  .topnav .brand img { display: block; width: auto; height: 42px; }
+  @media (max-width: 700px) { .topnav .brand img { height: 36px; } }
   @media (max-width: 600px) { .topnav .brand img { height: 31px; } }
   .topnav .brand .wordmark { font-size: 1.08rem; letter-spacing: -.025em; }
   .topnav .links { gap: 2px; flex-wrap: nowrap; }
@@ -3336,7 +3339,7 @@
     <a class="brand" href="#top">
       <picture>
         <source media="(max-width: 339px)" srcset="img/brand/jwic-primary-color.svg" width="89" height="31">
-        <img src="img/brand/jwic-full-horizontal-color.svg" width="197" height="36" alt="JWIC Consulting">
+        <img src="img/brand/jwic-full-horizontal-color-small.svg" width="233" height="42" alt="JWIC Consulting">
       </picture>
     </a>
     <a class="dbd" href="https://dbdregistered.dbd.go.th/api/public/shopinfo?param=E016A0310699BBD7D37CE6CA584AAEF5EAF18008E27AC61CC81688A586F819CC" target="_blank" rel="noopener" aria-label="DBD Registered — เครื่องหมายรับรองการจดทะเบียนพาณิชย์อิเล็กทรอนิกส์ กรมพัฒนาธุรกิจการค้า">

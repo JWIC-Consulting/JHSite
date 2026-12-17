@@ -267,13 +267,14 @@ The hero contributes the system's one piece of geometry: a `200px` bottom-left r
 
 | Where | File in `img/brand/` |
 |---|---|
-| Light ground: home page bar | `jwic-full-horizontal-color.svg` |
+| Light ground: home page bar | `jwic-full-horizontal-color-small.svg`, the small-size cut (below) |
 | Dark ground: bar of the articles and the four app pages, footer of the home page (the same drawing, inline) | `jwic-full-horizontal-reverse.svg` |
 | No room for the full name at its smallest size: home page bar below 340px | `jwic-primary-color.svg`, icon and JWIC |
 | Square slots: favicon, touch icon, profile pictures | `favicon.svg`, `apple-touch-icon.png`, `jwic-icon.png` |
 
-- **Size:** the JWIC letters stand at least 20px high, which makes the image 31px. The bars show it at 36px, and at 31px from 600px down. CONSULTING is then about 7 to 9px high, so there is nothing left to shrink: swap to the short logo instead
-- **The files are outlines,** taken unchanged from the official set. Their greens (`#1C4A3C`, `#4BA389`, `#B9E0D1`) belong to the logo and are not page tokens
+- **Size:** the JWIC letters stand at least 20px high, which makes the image 31px. The home page bar shows it at 42px, 36px from 700px down and 31px from 600px down; the article bars at 36px, 31px from 600px down; the footer at 36px. At 42px the small cut's JWIC letters start and end on whole pixels, so another desktop height blurs their edges on a 100% screen. CONSULTING is about 7px high at 31px, so there is nothing left to shrink: swap to the short logo instead
+- **The small-size cut** (17 December 2026): the official drawing with the pale stripe moved 2 units down and right, and CONSULTING thickened by a 2.4-unit stroke. At 36px the official gap under the triangle was 0.6px and CONSULTING's strokes 1.7px, so both blurred. Use it on a light ground under about 60px high; larger and in print, use the official file
+- **The files are outlines,** taken unchanged from the official set, the small-size cut aside. Their greens (`#1C4A3C`, `#4BA389`, `#B9E0D1`) belong to the logo and are not page tokens
 - **Not on the site:** the compact, stacked, monogram (JW) and document versions, and the icon with the name typed beside it, which the articles carried until December 2026
 
 ### Navigation
