@@ -42,7 +42,7 @@
   bar.setAttribute('role', 'region');
   bar.setAttribute('aria-label', 'การใช้คุกกี้');
   bar.hidden = true;
-  bar.innerHTML = '<p>เราขอใช้คุกกี้วิเคราะห์และวัดผลโฆษณา (Google Analytics, Google Ads) เพื่อปรับปรุงเว็บไซต์ ปฏิเสธได้โดยไม่กระทบการอ่าน</p>'
+  bar.innerHTML = '<p>เราขอใช้คุกกี้ Google Analytics และ Google Ads เพื่อปรับปรุงเว็บไซต์ วัดผลโฆษณา และแสดงโฆษณาที่ตรงกับความสนใจของคุณ ปฏิเสธได้โดยไม่กระทบการอ่าน</p>'
     + '<div class="cookie-actions"><button type="button" class="accept">ยอมรับ</button><button type="button" class="decline">ปฏิเสธ</button></div>';
   document.body.appendChild(bar);
 

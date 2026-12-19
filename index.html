@@ -4471,7 +4471,7 @@
 </footer>
 
 <div class="cookie-bar" id="cookie-bar" hidden role="dialog" aria-label="การใช้คุกกี้">
-  <p>เราขอใช้คุกกี้วิเคราะห์และวัดผลโฆษณา (Google Analytics, Google Ads) เพื่อปรับปรุงเว็บไซต์ ปฏิเสธได้โดยไม่กระทบการใช้งาน</p>
+  <p>เราขอใช้คุกกี้ Google Analytics และ Google Ads เพื่อปรับปรุงเว็บไซต์ วัดผลโฆษณา และแสดงโฆษณาที่ตรงกับความสนใจของคุณ ปฏิเสธได้โดยไม่กระทบการใช้งาน</p>
   <div class="cookie-actions">
     <button type="button" class="accept" id="cookie-accept">ยอมรับ</button>
     <button type="button" id="cookie-decline">ปฏิเสธ</button>
@@ -4970,7 +4970,9 @@
     else if (/flyer-[\w-]+\.html$/.test(href)) trackSeoEvent('flyer_open', { flyer: href.replace(/\.html$/, ''), location: whereOf(a) });
   });
   document.querySelectorAll('.feature-tab').forEach(t => t.addEventListener('click', () => trackSeoEvent('feature_tab', { tab: t.id.replace('feature-tab-', '') })));
-  document.querySelectorAll('#faq details').forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) trackSeoEvent('faq_open', { question: i + 1 }); }));
+  // นับที่การกด summary ไม่ใช่ event toggle: ข้อแรกมี open ในมาร์กอัป toggle จึงยิงเองตอนโหลดหน้าทุกครั้ง
+  // click มาก่อน toggle ค่า d.open ตรงนี้จึงยังเป็นสถานะก่อนกด
+  document.querySelectorAll('#faq details').forEach((d, i) => d.querySelector('summary').addEventListener('click', () => { if (!d.open) trackSeoEvent('faq_open', { question: i + 1 }); }));
   // บทความ: แต่ละกลุ่มโชว์ไม่เกิน data-cap แถว ที่เหลือพับไว้หลังปุ่ม ดูอีก N บทความ
   // ไม่มี JS ก็เห็นครบทุกแถว · เพิ่มบทความ = เพิ่ม <li> อย่างเดียว ปุ่มโผล่เองเมื่อเกิน
   const articleCap = Number(document.querySelector('.article-groups')?.dataset.cap) || 4;
@@ -5978,7 +5980,7 @@
     ['#faq details:nth-of-type(4) > p', 'Yes — the service covers migration from legacy systems: master data such as customers, vendors, items, and chart of accounts, plus opening balances, reconciled before go-live.'],
     ['#faq details:nth-of-type(5) summary', 'Is there support after go-live?'],
     ['#faq details:nth-of-type(5) > p', 'Absolutely — we provide continuous care after go-live: user support, fixing issues, and keeping up with new Microsoft releases.'],
-    ['#cookie-bar p', 'May we use Google Analytics and Google Ads cookies to improve this site and measure our ads? It works the same either way.', 'เราขอใช้คุกกี้วิเคราะห์และวัดผลโฆษณา (Google Analytics, Google Ads) เพื่อปรับปรุงเว็บไซต์ ปฏิเสธได้โดยไม่กระทบการใช้งาน'],
+    ['#cookie-bar p', 'May we use Google Analytics and Google Ads cookies to improve this site, measure our ads and show you ads based on your interests? It works the same either way.', 'เราขอใช้คุกกี้ Google Analytics และ Google Ads เพื่อปรับปรุงเว็บไซต์ วัดผลโฆษณา และแสดงโฆษณาที่ตรงกับความสนใจของคุณ ปฏิเสธได้โดยไม่กระทบการใช้งาน'],
     ['#cookie-accept', 'Accept', 'ยอมรับ'],
     ['#cookie-decline', 'Reject', 'ปฏิเสธ'],
     ['#cookie-manage', 'Cookie settings', 'จัดการคุกกี้'],
