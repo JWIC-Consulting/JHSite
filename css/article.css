@@ -105,7 +105,7 @@ article > h2:nth-of-type(2) .h2-ic { background: linear-gradient(145deg, #2F5468
 article > h2:nth-of-type(3) .h2-ic { background: linear-gradient(145deg, #5C4B72, var(--plum)); }
 article > h2:nth-of-type(4) .h2-ic { background: linear-gradient(145deg, #7C3960, var(--wine-2)); }
 article > h2:nth-of-type(5) .h2-ic { background: linear-gradient(145deg, var(--wine), var(--wine-2)); }
-.h2-ic svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.h2-ic svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 600px) {
   article > h2 { gap: 10px; }
   .h2-ic { width: 32px; height: 32px; border-radius: 9px; }
