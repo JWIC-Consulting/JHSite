@@ -975,6 +975,23 @@
   .feature-link { font-size: .9rem; font-weight: 700; text-decoration: none; }
   .feature-link span { margin-left: 4px; transition: transform .2s ease; }
   .feature-link:hover span { transform: translateX(5px); }
+  /* การ์ดแอปบน Microsoft Marketplace: ทั้งใบกดได้ (ลิงก์ยืด ::after) */
+  .market-card {
+    position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; margin-top: 16px; padding: 18px 24px; text-align: left;
+    background: #fff; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-card); box-shadow: var(--ui-shadow);
+    font-family: "Anuphan", sans-serif;
+  }
+  .market-card:hover { box-shadow: var(--ui-shadow-hover); }
+  .market-head { display: flex; align-items: center; gap: 16px; }
+  .market-icon { flex: 0 0 auto; padding: 7px; border: 1px solid var(--ui-line); border-radius: var(--ui-radius-card); }
+  .market-icon img { display: block; border-radius: var(--ui-radius-btn); }
+  .market-publisher { margin: 0; color: var(--brand-ocean); font-size: .8rem; font-weight: 600; line-height: 1.4; }
+  .market-card h3 { margin: 2px 0 0; color: var(--ui-ink); font-size: 1.15rem; line-height: 1.35; }
+  .market-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 28px; }
+  .market-meta { margin: 0; color: var(--ui-muted); font-size: .76rem; font-weight: 600; }
+  .market-link { display: inline-block; padding: 2px 0; color: var(--brand-teal); font-size: .86rem; font-weight: 600; text-decoration: none; }
+  .market-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--ui-radius-card); }
+  @media (max-width: 599px) { .market-card, .market-foot { flex-direction: column; align-items: flex-start; } }
   .feature-visual {
     position: relative; align-self: stretch; min-height: 336px; margin: -36px -36px -36px 10px;
     display: grid; place-items: center; overflow: hidden; border-left: 1px solid rgba(53,175,158,.12);
@@ -2404,14 +2421,14 @@
     grid-template-columns: 1fr auto; justify-items: start;
     padding-top: 22px; border-top: 1px solid rgba(255,255,255,.12);
   }
-  .footer-bottom #cookie-manage { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .footer-bottom #cookie-manage { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
   /* ทะเบียนพาณิชย์ — DBD บังคับให้ผู้ประกอบพาณิชยกิจอิเล็กทรอนิกส์แสดงเลขทะเบียนไว้บนหน้าเว็บ */
   /* fine print น้ำหนักเดียว สีเดียวกับ tagline (--brand-mint 5.55:1 ผ่าน AA)
      ที่อยู่ย้ายไปใต้ tagline ให้เต็มที่ว่างใต้โลโก้ ตัดบรรทัดด้วย <br> ที่หลังแขวง ไม่ปล่อยให้ตัดกลางชื่อเขต
      ใต้เส้นเหลือเลขทะเบียนกับ Partner ID สองบรรทัด สูงพอดีกับปุ่มคุกกี้ */
   .footer-brand .footer-legal { margin-top: 10px; }
-  .footer-reg, .footer-partner { grid-column: 1; }
-  .footer-legal, .footer-reg, .footer-partner {
+  .footer-reg, .footer-partner, .footer-tm { grid-column: 1; }
+  .footer-legal, .footer-reg, .footer-partner, .footer-tm {
     margin: 0;
     color: var(--brand-mint); font-size: .8rem; line-height: 1.5;
     font-variant-numeric: tabular-nums;
@@ -3358,7 +3375,7 @@
     footer .footer-main { display: flex; flex-wrap: wrap; gap: 6px 24px; }
     footer .footer-reach { display: flex; flex-wrap: wrap; gap: 0 16px; align-items: baseline; }
     footer .footer-reach a { min-height: 0; }
-    .footer-legal, .footer-reg, .footer-partner { font-size: 10px; }
+    .footer-legal, .footer-reg, .footer-partner, .footer-tm { font-size: 10px; }
     footer .footer-bottom::after { content: "jwicconsulting.com"; display: block; margin-top: 6px; font-weight: 600; }
   }
 </style>
@@ -3706,6 +3723,20 @@
           </div>
           <div class="feature-visual" aria-hidden="true"><img class="feature-photo" src="img/feat-api.webp" srcset="img/feat-api-900.webp 900w, img/feat-api.webp 1400w" sizes="(max-width: 760px) calc(100vw - 36px), 740px" width="1400" height="1050" alt="นักพัฒนากำลังเขียนโปรแกรมเชื่อมต่อ API ในออฟฟิศ" loading="lazy" decoding="async"></div>
         </article>
+      </div>
+    </div>
+    <!-- การ์ดทรงเดียวกับ Apps and add-ons ในหน้า Business Central ของ Microsoft (ผู้ใช้เลือก ธ.ค. 2026) · ไม่มีดาวจนกว่า listing จะมีรีวิวจริง -->
+    <div class="market-card reveal">
+      <div class="market-head">
+        <span class="market-icon"><img src="img/brand/jwic-icon.svg" width="48" height="48" alt=""></span>
+        <div>
+          <p class="market-publisher">JWIC Consulting</p>
+          <h3>JWIC Thai Localization</h3>
+        </div>
+      </div>
+      <div class="market-foot">
+        <p class="market-meta">สำหรับ Business Central online</p>
+        <a class="market-link" href="https://marketplace.microsoft.com/en-us/product/PUBID.jwicconsulting%7CAID.jwic-thai-localization%7CPAPPID.5731b4e9-907a-43c7-a1cd-82e1cf98b4a3?ocid=jwicsite&amp;utm_source=jwicconsulting&amp;utm_medium=website&amp;utm_campaign=features_card" target="_blank" rel="noopener">ดูบน Microsoft Marketplace <span aria-hidden="true">›</span></a>
       </div>
     </div>
   </div>
@@ -4498,6 +4529,7 @@
     <div class="footer-bottom">
       <p class="footer-reg">เลขทะเบียนพาณิชย์ 1101700150933</p>
       <p class="footer-partner" lang="en">Member of the Microsoft AI Cloud Partner Program (Partner&nbsp;ID&nbsp;7195914)</p>
+      <p class="footer-tm" lang="en">Microsoft and Dynamics 365 are trademarks of the Microsoft group of companies.</p>
       <button type="button" id="cookie-manage">จัดการคุกกี้</button>
     </div>
   </div>
@@ -5898,6 +5930,8 @@
     ['.tip p', 'Adapting a standard system to support the laws, language, documents, and working practices that differ from country to country.'],
     ['#features > .wrap > h2', 'JWIC Thai Localization for Business Central'],
     ['#features > .wrap > .sub', 'An extension built specifically for Thai business — covering the tax, documents, and accounting work you use every day.'],
+    ['.market-meta', 'For Business Central online'],
+    ['.market-link', 'View on Microsoft Marketplace <span aria-hidden="true">›</span>'],
     ['#feature-tab-vat', 'VAT'],
     ['#feature-tab-wht', 'WHT'],
     ['#feature-tab-billing', 'Billing'],

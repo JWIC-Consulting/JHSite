@@ -307,7 +307,7 @@ Deep Teal ground (`#01211D`), Mist and `#CBDCD8` text, one hairline rule.
 
 The grid rules are written as `footer .wrap > .footer-main` and `footer .wrap > .footer-bottom`: an older `footer .wrap > div` rule (specificity 0,1,2) sets a 12px gap and baseline alignment, and any weaker selector loses to it.
 
-**Below the rule:** the commercial registration number and the Microsoft partner line, one fact per line, Mint at .8rem, with the Cookie settings button at the right (below them on phones). The address breaks with a `<br>` after แขวงบางนา ("Road," in English) so the district name never splits. No middle dot joins two facts on one line, and there is no copyright line.
+**Below the rule:** the commercial registration number, the Microsoft partner line and the Microsoft trademark notice, one fact per line, Mint at .8rem, with the Cookie settings button at the right (below them on phones). The address breaks with a `<br>` after แขวงบางนา ("Road," in English) so the district name never splits. No middle dot joins two facts on one line, and there is no copyright line.
 
 Column headings are `<p class="footer-head">` styled as Labels (13px) rather than real headings, so the footer adds nothing to the document outline; the menu is a `<nav>` with its own `aria-label`. Link labels reuse the strings of the top nav and `#contact`. `I18N` pairs: the menu links, the two Thai column headings, `.footer-en`, the four app links, `.footer-legal` (the address, `<br>` included) and `.footer-reg`.
 
