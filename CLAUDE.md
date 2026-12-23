@@ -4,10 +4,11 @@ Landing page selling Microsoft Dynamics 365 Business Central localization for Th
 
 - **Live: https://www.jwicconsulting.com/** — GitHub Pages deploys on every push to `main` (repo JWIC-Consulting/JHSite, **public**). Never delete `CNAME` at the root, or the custom domain breaks.
 - One file: `index.html` — all HTML + CSS inline, no build step, no dependencies (`poster.html` = A4 poster, printed to PDF).
-- Run / screenshot / test: skill `/run-promote-site` (not `python -m http.server` — python on this machine is a Store stub).
+- Run / screenshot / test: skill `/run-promote-site`.
 - Contact: phone/LINE 084-148-7480 (Jirapat Wichayapong — Sun) · e-mail **`jirapat@jwicconsulting.com`** (domain mailbox on Microsoft 365, replaced `jirapat.wi@outlook.co.th` on 20 Nov 2026) in every file of this repo (page, JSON-LD, articles, print pages, llms.txt, PRODUCT.md), never mixed with the old Outlook addresses — schema and Google Business Profile should match. The LINE QR code in `#contact` (`img/line-qr.svg`) is an image of the button's link, so grep cannot find it: a new LINE ID means remaking it with `D:\Riposte\qr.cjs`.
 - Microsoft AI Cloud Partner Program member, Partner ID 7195914: shown in the hero (`.hero-partner`), `#about` (`.partner-program`) and the footer legal line. Text only — no Microsoft logo unless the official member badge is downloaded from Partner Center.
-- Style: read DESIGN.md before editing. All design tokens live in **one** `:root` block at the top of `<style>` (merged from 6 blocks on 23 Sep 2026, every value unchanged); add new tokens there, never open a second `:root`. `--ui-muted: #516661` and `--brand-pink-soft: #EFA9BB` came from the WCAG AA pass — don't roll them back. Legacy names (`--navy` `--accent` `--muted` …) are still used by early rules and now point at the brand.
+- Read PRODUCT.md before changing prices, feature claims, proof or credentials, page copy or the CSP: it holds what may be claimed and what needs the owner's approval.
+- Style: before changing layout, CSS or a component, read DESIGN.md's Do's and Don'ts and the section for that component (the whole file is 61 KB). All design tokens live in **one** `:root` block at the top of `<style>` (merged from 6 blocks on 23 Sep 2026, every value unchanged); add new tokens there, never open a second `:root`. `--ui-muted: #516661` and `--brand-pink-soft: #EFA9BB` came from the WCAG AA pass — don't roll them back. Legacy names (`--navy` `--accent` `--muted` …) are still used by early rules and now point at the brand.
 - Bilingual: the `I18N` dictionary (selector → EN/TH) sits at the end of `<script>` in index.html — adding, moving or editing page copy means updating its pair too, nth-child selectors above all; `#articles` is untranslated on purpose. Thai `aria-label` / `alt` / `title` need a pair in `I18N_ATTR` (it takes the first `querySelector` match only, so the selector must be unique), except buttons whose label changes with state: they switch language in their own script. CI checks this.
 
 ## File layout — where a new file goes
@@ -27,8 +28,10 @@ Every committed file is served as a real URL on jwicconsulting.com, except folde
 | Home page share image (og:image) 1200×630 | `img/og/home.png` — rendered from `.claude/skills/run-promote-site/og-home.html` (command in its header); og.mjs leaves it alone · `img/jh-poster.png` is no longer the share image but must not be deleted (old links still point at it) |
 | Pages + Pages system files (`index.html` `404.html` `CNAME` `_config.yml` `robots.txt` `sitemap.xml` `llms.txt` `favicon.ico` `style.css`, and the print pages `poster.html` `banner.html` `flyer-overview.html` `flyer-implementation.html`) | root — only these; no new root file unless it is a real page |
 | Internal notes at the root (`CLAUDE.md` `DESIGN.md` `PRODUCT.md` `JH-Site.code-workspace`) | listed under `exclude` in `_config.yml` (21 Oct 2026) — without it Pages served them as files and rendered the Markdown ones as `/CLAUDE.html` `/PRODUCT.html` `/DESIGN.html`. A new internal file at the root goes on that list too |
-| Presales (PowerPoint decks + scripts) | **not in this repo any more** — moved to `D:\BC\Project\JHCore\docs\Presentation` (9 Oct 2026) |
-| Plans and site reviews (not published) | `_plans/` — the `_` prefix keeps Jekyll from serving it (see the `.nojekyll` section below); latest `_plans/2026-09-improvement-plan.md` |
+| Presales (PowerPoint decks + scripts) | **not in this repo any more** — moved to JWIC, see "Folders starting with `_`" below |
+| Plans and site reviews (not published) | `_plans/` — the `_` prefix keeps Jekyll from serving it (see the `.nojekyll` section below) |
+| Web films and posters | `video/` — raw captures (`video/raw/`) and the Remotion project (`_video/`) are gitignored, never commit them |
+| Help, support, privacy and licence pages of the BC app (English, linked from its Marketplace listing) | `thai-localization/` — neither CI workflow checks it |
 | Temporary screenshot/test output | `output/`, `.playwright-cli/` — gitignored, always safe to delete |
 
 ## Photo credits
@@ -57,7 +60,7 @@ Every file went through `ffmpeg -vf "eq=brightness=..:saturation=1.18.."` to bri
 
 **GitHub Pages' Jekyll does not serve folders starting with `_`**, so nothing in `_plans/` becomes a public URL.
 ⚠ **Never add `.nojekyll` at the root**: it turns Jekyll off entirely, and every `_` folder (and every file `_config.yml` excludes) becomes loadable from jwicconsulting.com at once.
-Presales (the former `_presales/`) moved to `D:\BC\Project\JHCore\docs\Presentation` (9 Oct 2026). Its scripts still read images from this repo's `img/` (`imgRoot` in `build/deck-core.json`): moving or renaming an image in `img/` means fixing it there too.
+Presales (the former `_presales/`) lives in `D:\BC\Project\JWIC\docs\JWIC\Presentation`. Its scripts still read images from this repo's `img/` (`imgRoot` in `build/deck-core.json`): moving or renaming an image in `img/` means fixing it there too.
 
 ## worker/ — proxy to the Revenue Department VAT Service (Cloudflare Worker `jwic-vat`)
 
@@ -69,4 +72,4 @@ Presales (the former `_presales/`) moved to `D:\BC\Project\JHCore\docs\Presentat
 ## CI
 
 - `links.yml` — internal links/images don't 404 (lychee offline) · a new `/#section` link in an article needs that section name added to `--exclude`.
-- `page-checks.yml` — html-validate (rules in `.github/htmlvalidate.json`) + the page opened in real Chrome by `.github/scripts/page-checks.mjs`: console/CSP errors, horizontal scroll, nav bar wrapping to two rows, dead I18N selectors, Thai text or Thai aria-label/alt left in EN mode, `#pricing` copy overflowing or needing `.wrap-rescue`, buttons under 24px, mobile page length, CTA/other articles in every article, printed page count — run locally: `npm i --no-save --prefix .github/scripts playwright-core && node .github/scripts/page-checks.mjs`
+- `page-checks.yml` — html-validate (rules in `.github/htmlvalidate.json`) + the page opened in real Chrome by `.github/scripts/page-checks.mjs`: console/CSP errors, horizontal scroll, nav bar wrapping to two rows, dead I18N selectors, Thai text or Thai aria-label/alt left in EN mode, `#pricing` copy overflowing or needing `.wrap-rescue`, buttons under 24px, mobile page length, CTA/other articles in every article, printed page count — run locally: `npm i --no-save --prefix .github/scripts playwright-core && node .github/scripts/page-checks.mjs`. CI does not gate the deploy: Pages publishes `main` even when a check is red, so run this before a push to `main`.

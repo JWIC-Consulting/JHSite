@@ -1,6 +1,6 @@
 ---
 name: run-promote-site
-description: Run, serve, screenshot, or drive the JWIC Consulting landing page (index.html) headlessly — take screenshots, click the cookie banner, inspect DOM/localStorage. Use for "run the site", "screenshot the page", "test the cookie consent".
+description: Screenshot, drive or print any page of jwicconsulting.com headlessly, render its share images (og:image) and encode its web videos. Use to run or screenshot the site or an article, test the cookie consent, export a page to PDF, make a share image, or encode a film for `video/`.
 ---
 
 # Run promote-site
@@ -28,9 +28,11 @@ node .claude/skills/run-promote-site/driver.mjs shot.png --eval "document.getEle
 # evaluate + print an expression (runs after --eval, before the shot)
 node .claude/skills/run-promote-site/driver.mjs shot.png --print "document.title"
 
-# full-page screenshot (~7900px tall, ~3MB)
+# full-page screenshot
 node .claude/skills/run-promote-site/driver.mjs full.png --full
 ```
+
+Other flags: `--url articles/x.html`, `--width 390 --height 844`, `--dpr 1`; an output name ending in `.pdf` prints A4.
 
 Screenshot lands at the path you gave (absolute path recommended — e.g. into
 the scratchpad dir). Exit is clean; nothing keeps running.
@@ -94,15 +96,8 @@ The owner keeps the web files near their old size rather than taking the recipe'
 `video/month.mp4` = `-cq 33 -maxrate 1.4M -bufsize 2.8M` (15.1 MB, SSIM 0.9918; the recipe gave 25.4 MB) and
 `video/localization.mp4` = `-cq 32 -maxrate 2M -bufsize 4M` (18.6 MB, SSIM 0.9976, the old file's 0.9974).
 
-## Run (human path)
-
-Open `index.html` directly in a browser — it's fully self-contained.
-
 ## Gotchas
 
-- **`python -m http.server` does NOT work here** despite CLAUDE.md suggesting
-  it: `python`/`python3` on this machine are Microsoft Store stubs (exit 49,
-  "Python was not found"). The driver ships its own Node static server instead.
 - The driver serves over **http, not `file://`** — the CSP meta tag uses
   `'self'`, which is unreliable on `file://` origins.
 - Every run uses a **fresh browser profile**, so the cookie banner always
@@ -123,4 +118,5 @@ Open `index.html` directly in a browser — it's fully self-contained.
 
 ## Test
 
-No test suite — the consent check above is the smoke test.
+Before a push: `.github/scripts/page-checks.mjs` (command in CLAUDE.md, CI). The consent check above covers only the
+cookie bar.

@@ -93,10 +93,10 @@ web
 - ใบรับรอง Microsoft 5 ใบ ตรวจสอบได้บน Microsoft Learn — ไฟล์ PDF ตัวจริงอยู่ที่ `credentials/` และ badge ที่ `img/credentials/`: Supply Chain Management Functional Consultant **Expert**, Business Central Functional Consultant Associate, Finance Functional Consultant Associate, Supply Chain Management Functional Consultant Associate, AI Business Professional
 - วุฒิการศึกษา: MBA (Business Innovation) มหาวิทยาลัยธรรมศาสตร์ · บัญชีบัณฑิต คณะพาณิชยศาสตร์และการบัญชี ธรรมศาสตร์
 - ภาพหน้าจอ Business Central จริงและตัวอย่างรายงาน/เอกสารไทยในส่วน `#reports` และ `#business-central`
-- บทความไทย 6 ชิ้นใน `articles/` (localization ไทย, ใบวางบิล/วันวางบิล, 50 ทวิ + RD Prep, BOT API, Success by Design, ย้ายจากโปรแกรมบัญชีไป ERP)
+- บทความไทยใน `articles/`
 - LinkedIn profile ของผู้ให้บริการ
 
-**สิ่งที่ยังไม่มี — ห้ามสร้างขึ้นมาเอง:** ไม่มี testimonial จากลูกค้า ไม่มีชื่อลูกค้าอ้างอิง ไม่มี case study ที่เปิดเผยได้ ไม่มีตัวเลข ROI หรือ benchmark ใด ๆ ไม่มีสถานะ Microsoft Partner ระดับองค์กร งานออกแบบต้องสร้างความน่าเชื่อถือจากหลักฐานที่มีจริงข้างบนเท่านั้น
+**สิ่งที่ยังไม่มี — ห้ามสร้างขึ้นมาเอง:** ไม่มี testimonial จากลูกค้า ไม่มีชื่อลูกค้าอ้างอิง ไม่มี case study ที่เปิดเผยได้ ไม่มีตัวเลข ROI หรือ benchmark ใด ๆ ไม่มี Solutions Partner designation (JWIC เป็นสมาชิก Microsoft AI Cloud Partner Program, Partner ID 7195914 ซึ่งกล่าวถึงได้) งานออกแบบต้องสร้างความน่าเชื่อถือจากหลักฐานที่มีจริงข้างบนเท่านั้น
 
 ## Product Principles
 
@@ -109,5 +109,5 @@ web
 ## Accessibility & Inclusion
 
 - ทุกหน้าต้องอ่านออกและใช้งานได้บนมือถือ — ผู้ซื้อไทยเปิดลิงก์จาก LINE บนมือถือเป็นหลัก
-- ข้อความไทยต้องรักษาน้ำหนักและขนาดที่อ่านยาวได้ (ปัจจุบันตั้งไว้ 18px/500 โดยตั้งใจ เพราะฟอนต์ไทยน้ำหนัก 400 บางเกินไป) — การลดขนาดหรือน้ำหนักลงเพื่อความสวยถือเป็นการถอยหลัง
+- ข้อความไทยต้องรักษาน้ำหนักและขนาดที่อ่านยาวได้ (ขนาดและน้ำหนักดู Thai Weight Floor Rule ใน DESIGN.md) — การลดขนาดหรือน้ำหนักลงเพื่อความสวยถือเป็นการถอยหลัง
 - ค่า contrast ถูกปรับมาแล้วหลายรอบโดยตั้งใจ — งานปรับสีต้องไม่ทำให้ต่ำกว่า WCAG AA. สีทุกตัวอยู่ใน `:root` บล็อกเดียวต้น `<style>` ของ index.html (รวมจาก 6 บล็อกเมื่อ 23 ก.ย. 2026) ค่าอ้างอิงอยู่ที่ DESIGN.md · `--ui-muted: #516661` กับ `--brand-pink-soft: #EFA9BB` มาจากรอบไล่ WCAG AA ห้ามย้อน

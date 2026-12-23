@@ -1,7 +1,7 @@
 name: page-checks
 on: [push, pull_request]
 
-# ตรวจหน้าเว็บจริงในเบราว์เซอร์ก่อน deploy — แต่ละข้อที่ตรวจและเหตุผลดูหัวไฟล์ .github/scripts/page-checks.mjs
+# ตรวจหน้าเว็บจริงในเบราว์เซอร์ทุกครั้งที่ push (ไม่ได้กั้น deploy) — แต่ละข้อที่ตรวจและเหตุผลดูหัวไฟล์ .github/scripts/page-checks.mjs
 # ไม่มี dependency ของหน้าเว็บ: ใช้ Google Chrome ที่ติดมากับ runner ของ GitHub + playwright-core ตัวเดียว
 jobs:
   html:

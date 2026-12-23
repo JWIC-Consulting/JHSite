@@ -20,7 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const ROOT = path.resolve(import.meta.dirname, '../..');
 const MOBILE_LENGTH_BUDGET = 21000; // px at 390×844, TH, demos collapsed (Sep 2026: ~18,700)
 const PRINT_PAGE_BUDGET = 5;        // A4 pages (Sep 2026: 4)
 const MIN_TARGET = 24;              // WCAG 2.5.8
@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}`;
 
-const browser = await chromium.launch(process.env.CI ? { channel: 'chrome' } : {});
+const browser = await chromium.launch({ channel: 'chrome' });
 const failures = [];
 const fail = (where, msg) => { failures.push(`${where}: ${msg}`); };
 
