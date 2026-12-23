@@ -30,8 +30,8 @@
     <tr><th>ทะเบียนและข้อมูล</th><td>Stock Card ทะเบียนทรัพย์สิน ข้อมูลผู้เสียภาษีจาก VAT Service<br>อัตราแลกเปลี่ยนและวันหยุดธนาคารจากธนาคารแห่งประเทศไทย</td></tr>
   </table>
   <p class="more">และฟังก์ชันอื่น ๆ ตามรายละเอียดแพ็กเกจ</p>
-  <h2>ขอบเขตและราคา</h2>
-  <table>
+  <h2 class="quote">ขอบเขตและราคา</h2>
+  <table class="quote">
     <tr><th>ก่อนเริ่มงาน</th><td>หลังวิเคราะห์ Fit-Gap JWIC Consulting จะสรุปขอบเขตงานและราคา<span class="nb">ให้ยืนยันอีกครั้ง</span></td></tr>
     <tr><th>งานนอกขอบเขต</th><td>JWIC Consulting จะแจ้งผลต่อเวลาและค่าใช้จ่าย <span class="nb">และขออนุมัติก่อนเริ่มทุกครั้ง</span></td></tr>
     <tr><th>ราคาไม่รวม</th><td>Microsoft License ค่าบริการดูแลรายปี <span class="nb">และ Customization นอกขอบเขตที่ตกลงกัน</span></td></tr>
@@ -47,5 +47,13 @@
   <a class="line" href="https://line.me/ti/p/~0841487480"><img class="qr" src="img/line-qr.svg" alt="LINE 0841487480"><span class="qrcap">LINE</span></a>
 </div>
 <div class="legal">ดูตัวอย่างเอกสารจากระบบได้ที่ <a href="https://www.jwicconsulting.com/">www.jwicconsulting.com</a>, LINE ID 0841487480<br>JWIC Consulting เลขทะเบียนพาณิชย์ 1101700150933, Member of the Microsoft AI Cloud Partner Program, Partner ID 7195914</div>
+<script>
+// flyer-implementation.html?intro prints JWIC-BC-Implementation-Guide.pdf, the copy for the introduction mail: no quotation tag, no price section
+if (location.search === '?intro') {
+  document.body.classList.add('intro')
+  document.querySelector('.tag').textContent = 'แนวทางการวางระบบ'
+  document.querySelectorAll('.quote').forEach(e => e.remove())
+}
+</script>
 </body>
 </html>
