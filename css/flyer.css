@@ -51,3 +51,7 @@ th small { display: block; font-size: 9.5pt; font-weight: 500; color: #3c5a58; l
 table + h2, .more + h2 { margin-top: 3.8mm; }
 .line { display: block; }
 .plain .top p { max-width: none; }
+/* ?intro has no price section: the rows take up its space */
+.intro th, .intro td { padding: 2.6mm 0; }
+.intro .main { padding-top: 7mm; }
+.intro .more + h2, .intro table + h2 { margin-top: 9mm; }
