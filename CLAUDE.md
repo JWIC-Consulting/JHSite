@@ -23,6 +23,7 @@ Every committed file is served as a real URL on jwicconsulting.com, except folde
 | Original certificate PDFs | `credentials/` |
 | CSS shared by several pages | `css/` |
 | Fonts (self-hosted woff2 + `OFL.txt`) | `css/fonts/` — the same set Google Fonts serves; `@font-face` declared at the top of index.html's `<style>` and of `css/article.css` |
+| Full-hero festival scenes (HTML fragments that `index.html` fetches on the festival's dates, see `SEASONS`) | `season/<id>.html`, their pictures in `img/season/` · `robots.txt` keeps `season/` out of search · the lion in `img/season/` is under the Lottie Simple License: the comment with the licence text stays in the file |
 | JS shared by several pages (only `js/article.js` today = cookie bar + GA for articles) | `js/` |
 | Article share image (og:image) 1200×630 | `img/og/` — made with `node .claude/skills/run-promote-site/og.mjs` |
 | Home page share image (og:image) 1200×630 | `img/og/home.png` — rendered from `.claude/skills/run-promote-site/og-home.html` (command in its header); og.mjs leaves it alone · `img/jh-poster.png` is no longer the share image but must not be deleted (old links still point at it) |

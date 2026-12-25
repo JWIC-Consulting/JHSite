@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /season/
 
 Sitemap: https://www.jwicconsulting.com/sitemap.xml
