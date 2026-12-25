@@ -35,8 +35,8 @@ const server = http.createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 // e.g. --url articles/foo.html — no leading slash needed (Git Bash mangles "/x" into a Windows path)
 let urlPath = argAfter("--url") ?? "/";
-if (/^[A-Za-z]:[\\/]/.test(urlPath)) urlPath = "/" + urlPath.replace(/^.*[\\/]/, ""); // Git Bash mangled it
-else if (!urlPath.startsWith("/")) urlPath = "/" + urlPath;
+urlPath = urlPath.replace(/^[A-Za-z]:[\\/].*?[\\/]Git[\\/]/i, "/"); // Git Bash mangled it
+if (!urlPath.startsWith("/")) urlPath = "/" + urlPath;
 const url = `http://127.0.0.1:${server.address().port}${urlPath}`;
 
 const CHROME = [process.env.CHROME_PATH,
