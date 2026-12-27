@@ -388,6 +388,7 @@ Small moments (27 Dec 2026, both pages; ideas from the open repo `guanmo-ai/ui-m
 - **Arrows at the end of a link** move 4 to 5px towards where the link goes: → and › sideways, ↓ down
 - **The cookie bar slides** up from the bottom edge (320ms) and back down (250ms), in CSS alone (`@starting-style`), the same on the articles.
 - All of it is written inside `prefers-reduced-motion: no-preference` or checks the setting in script. Switches, dials and jelly from the same repo stay out: the site has no control they would belong to.
+- **Measure first, then move.** A script reads every position and width in one pass before it starts an animation; reading between writes makes the browser lay the page out again each time. Measured against the live site on 27 Dec 2026 (390px, 4× CPU, Slow 4G, headless Chrome): LCP unchanged at 1.57 s, CLS unchanged, 13 KB more HTML after gzip, and a tap answers within 80 to 160ms (60 to 130ms before). TH/EN takes about 0.35 s there, as it did before
 - **One text, two files.** The script from `── ui กลาง` to `── จบ ui กลาง ──` is the same letter for letter on the homepage and the Dynamics 365 Sales page, and page-checks fails when it is not.
 
 Reveal zoom: as its `.reveal` comes in, the first `.bc-shot` screenshot settles from 1.08 to 1, and the `#about` photo from 1.53 to its 1.42 crop, over 1.1s on the system curve. It is written inside `prefers-reduced-motion: no-preference`, as are the floating nav and the growing seal bars, so there is nothing to undo under reduce.

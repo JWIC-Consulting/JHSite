@@ -1935,7 +1935,7 @@
     const cut = (s) => s.match(/^(\D*)([\d.,]*)(.*)$/s), num = (s) => parseFloat(s.replace(/,/g, '')) || 0;
     const [, pre, b, post] = cut(text), a = cut(from)[2];
     if (a === b || !b || reducePageMotion.matches) { el.textContent = text; return; }
-    const n = Math.max(a.length, b.length), A = a.padStart(n), B = b.padStart(n), up = num(b) >= num(a), at = [];
+    const n = Math.max(a.length, b.length), A = a.padStart(n), B = b.padStart(n), up = num(b) >= num(a), at = [], boxes = [];
     const opt = { duration: ms, delay: wait, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'both' };
     const od = document.createElement('span');
     od.className = 'od'; od.setAttribute('aria-hidden', 'true'); od.append(pre);
@@ -1950,8 +1950,13 @@
       const spot = (v) => ({ transform: 'translateY(' + (lo - v) / cells * 100 + '%)' });
       at[n - i] = [x, y, box];
       run = box.lastChild.animate([spot(x), spot(y)], opt);
+      boxes.push([box, had, A[i] === ' ', c === ' ']);
+    });
+    // วัดความกว้างรวดเดียวหลังวางครบทุกหลัก วัดสลับกับวางทำให้เบราว์เซอร์จัดหน้าใหม่ทุกหลัก
+    const wide = boxes.map(([box]) => box.getBoundingClientRect().width);
+    boxes.forEach(([box, had, born, gone], i) => {
       // หลักที่เพิ่มหรือหายไปไม่กลิ้ง ค่อย ๆ กว้างขึ้นหรือแคบลง ข้อความข้าง ๆ จึงเลื่อนตามไม่กระโดด
-      const full = box.getBoundingClientRect().width, w0 = had ?? (A[i] === ' ' ? 0 : full), w1 = c === ' ' ? 0 : full;
+      const full = wide[i], w0 = had ?? (born ? 0 : full), w1 = gone ? 0 : full;
       if (Math.abs(w1 - w0) > .5) {
         // ช่องเปิดก่อน ตัวเลขโผล่ตอนช่องเกือบเต็ม ไม่งั้น 96 ไป 104 จะอ่านเป็น 192 กลางทาง
         const rim = full * .87, mid = (rim - w0) / (w1 - w0);
@@ -2036,8 +2041,8 @@
   document.addEventListener('pointerdown', (e) => {
     const b = e.button === 0 && e.target.closest('button, .cta, .pricing-cta, .sb');
     if (!b || b.draggable && b.matches('.bf-chip') || reducePageMotion.matches) return;
-    const down = b.animate([{ scale: 1 }, { scale: Math.max(.92, 1 - 6 / b.offsetWidth) }], { duration: 90, easing: 'ease-out', fill: 'forwards' }), off = new AbortController();
-    const up = () => { off.abort(); const scale = getComputedStyle(b).scale; down.cancel(); b.animate([{ scale }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.75,.2,1)' }); };
+    const k = Math.max(.92, 1 - 6 / b.offsetWidth), down = b.animate([{ scale: 1 }, { scale: k }], { duration: 90, easing: 'ease-out', fill: 'forwards' }), off = new AbortController();
+    const up = () => { off.abort(); const scale = 1 + (k - 1) * (down.effect.getComputedTiming().progress ?? 1); down.cancel(); b.animate([{ scale }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.75,.2,1)' }); };
     ['pointerup', 'pointercancel', 'dragstart'].forEach((t) => window.addEventListener(t, up, { signal: off.signal }));
   });
   // ── จบ ui กลาง ──

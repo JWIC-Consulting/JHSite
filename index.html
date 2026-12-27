@@ -5060,7 +5060,7 @@
     const cut = (s) => s.match(/^(\D*)([\d.,]*)(.*)$/s), num = (s) => parseFloat(s.replace(/,/g, '')) || 0;
     const [, pre, b, post] = cut(text), a = cut(from)[2];
     if (a === b || !b || reducePageMotion.matches) { el.textContent = text; return; }
-    const n = Math.max(a.length, b.length), A = a.padStart(n), B = b.padStart(n), up = num(b) >= num(a), at = [];
+    const n = Math.max(a.length, b.length), A = a.padStart(n), B = b.padStart(n), up = num(b) >= num(a), at = [], boxes = [];
     const opt = { duration: ms, delay: wait, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'both' };
     const od = document.createElement('span');
     od.className = 'od'; od.setAttribute('aria-hidden', 'true'); od.append(pre);
@@ -5075,8 +5075,13 @@
       const spot = (v) => ({ transform: 'translateY(' + (lo - v) / cells * 100 + '%)' });
       at[n - i] = [x, y, box];
       run = box.lastChild.animate([spot(x), spot(y)], opt);
+      boxes.push([box, had, A[i] === ' ', c === ' ']);
+    });
+    // วัดความกว้างรวดเดียวหลังวางครบทุกหลัก วัดสลับกับวางทำให้เบราว์เซอร์จัดหน้าใหม่ทุกหลัก
+    const wide = boxes.map(([box]) => box.getBoundingClientRect().width);
+    boxes.forEach(([box, had, born, gone], i) => {
       // หลักที่เพิ่มหรือหายไปไม่กลิ้ง ค่อย ๆ กว้างขึ้นหรือแคบลง ข้อความข้าง ๆ จึงเลื่อนตามไม่กระโดด
-      const full = box.getBoundingClientRect().width, w0 = had ?? (A[i] === ' ' ? 0 : full), w1 = c === ' ' ? 0 : full;
+      const full = wide[i], w0 = had ?? (born ? 0 : full), w1 = gone ? 0 : full;
       if (Math.abs(w1 - w0) > .5) {
         // ช่องเปิดก่อน ตัวเลขโผล่ตอนช่องเกือบเต็ม ไม่งั้น 96 ไป 104 จะอ่านเป็น 192 กลางทาง
         const rim = full * .87, mid = (rim - w0) / (w1 - w0);
@@ -5161,8 +5166,8 @@
   document.addEventListener('pointerdown', (e) => {
     const b = e.button === 0 && e.target.closest('button, .cta, .pricing-cta, .sb');
     if (!b || b.draggable && b.matches('.bf-chip') || reducePageMotion.matches) return;
-    const down = b.animate([{ scale: 1 }, { scale: Math.max(.92, 1 - 6 / b.offsetWidth) }], { duration: 90, easing: 'ease-out', fill: 'forwards' }), off = new AbortController();
-    const up = () => { off.abort(); const scale = getComputedStyle(b).scale; down.cancel(); b.animate([{ scale }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.75,.2,1)' }); };
+    const k = Math.max(.92, 1 - 6 / b.offsetWidth), down = b.animate([{ scale: 1 }, { scale: k }], { duration: 90, easing: 'ease-out', fill: 'forwards' }), off = new AbortController();
+    const up = () => { off.abort(); const scale = 1 + (k - 1) * (down.effect.getComputedTiming().progress ?? 1); down.cancel(); b.animate([{ scale }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.75,.2,1)' }); };
     ['pointerup', 'pointercancel', 'dragstart'].forEach((t) => window.addEventListener(t, up, { signal: off.signal }));
   });
   // ── จบ ui กลาง ──
@@ -6267,7 +6272,7 @@
       if (reducePageMotion.matches) return;
       const mid = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
       const [x, y] = mid(cal.querySelector('[data-id="' + id + '"]')), css = getComputedStyle(cal), lit = { backgroundColor: css.getPropertyValue('--cal-tint').trim(), borderColor: css.getPropertyValue('--cal-blue').trim(), offset: .25 };
-      cal.querySelectorAll('.bf-day:not(.blank)').forEach((c) => { const [a, b] = mid(c); c.animate([{}, lit, {}], { duration: 520, delay: Math.hypot(a - x, b - y) * .55, easing: 'ease' }); });
+      [...cal.querySelectorAll('.bf-day:not(.blank)')].map((c) => [c, ...mid(c)]).forEach(([c, a, b]) => { c.animate([{}, lit, {}], { duration: 520, delay: Math.hypot(a - x, b - y) * .55, easing: 'ease' }); });
     }
 
     function drawDoc() {
@@ -6386,7 +6391,7 @@
         picked = picked === chip.dataset.id ? null : chip.dataset.id;
         cur = chip.dataset.id;
         hold('[data-id="' + cur + '"]', () => { drawCal(); say(picked ? T.chose[lang] : T.cleared[lang]); });
-        if (picked) wave(picked);
+        if (picked) requestAnimationFrame(() => setTimeout(wave, 0, picked));   // หลังวาดกลุ่มที่เลือกแล้ว กดจึงตอบทันที
         return;
       }
       const c = e.target.closest('.bf-day.pick');
@@ -6611,7 +6616,7 @@
     const goal = (doc) => { const h = MOVES[doc].hop; return amt(doc === 'form' ? 0 : h[h.length - 1][1]); };
     let flight = [], arm = () => {};
     function land() { flight.forEach((x) => x.cancel ? x.cancel() : x.remove()); flight = []; arm = () => {}; }
-    // ระหว่างรอหน้าเลื่อนเข้าที่ ซ่อนยอดที่กำลังจะเดินทางไว้ก่อน ไม่งั้นเห็นแล้วหายไป
+    // ระหว่างรอปลายทางเข้าจอ ซ่อนยอดที่กำลังจะเดินทางไว้ก่อน ไม่งั้นเห็นแล้วหายไป · ออกเดินทางหรือครบเวลา = เลิกซ่อน
     function veil(duration) {
       const m = MOVES[STEPS[cur].doc];
       [...m.hop.map((h) => amt(h[1])).map((el) => el.closest('.p36-ln') || el), ...m.then.map((q) => scene.querySelector(q))].forEach((el) => flight.push(el.animate([{ opacity: 0 }, { opacity: 0 }], { duration })));
@@ -6621,11 +6626,16 @@
       const text = (el) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return { left: b.left, width: b.width, top: b.top - (doc.contains(el) ? rise : 0) }; };
       const later = (el, delay) => flight.push(el.animate([{ opacity: 0 }, { opacity: 0, offset: delay / (delay + 300) }, { opacity: 1 }], { duration: delay + 300 }));
       let t = 350;
-      MOVES[name].hop.forEach(([from, to]) => {
-        const f = document.createElement('span'), end = amt(to), a = text(amt(from)), b = text(end), line = end.closest('.p36-ln');
-        f.className = 'p36-num p36-fly'; f.setAttribute('aria-hidden', 'true'); f.textContent = end.textContent; f.style.fontSize = getComputedStyle(end).fontSize;
+      // วัดทุกจุดให้เสร็จก่อนค่อยสั่งเคลื่อนไหว
+      const hops = MOVES[name].hop.map(([from, to]) => { const end = amt(to); return { end, a: text(amt(from)), b: text(end), size: getComputedStyle(end).fontSize }; });
+      hops.forEach((h) => {
+        const f = h.f = document.createElement('span');
+        f.className = 'p36-num p36-fly'; f.setAttribute('aria-hidden', 'true'); f.textContent = h.end.textContent; f.style.fontSize = h.size;
         scene.append(f);
-        const own = text(f), put = (r, k) => 'translate(' + (r.left - own.left) + 'px,' + (r.top - own.top) + 'px) scale(' + k + ')';
+      });
+      hops.forEach((h) => { h.own = text(h.f); });
+      hops.forEach(({ f, end, a, b, own }) => {
+        const line = end.closest('.p36-ln'), put = (r, k) => 'translate(' + (r.left - own.left) + 'px,' + (r.top - own.top) + 'px) scale(' + k + ')';
         flight.push(f, f.animate([{ opacity: 1, transform: put(a, a.width / own.width) }, { opacity: 1, transform: put(b, b.width / own.width) }], { delay: t, duration: each, easing: 'cubic-bezier(.2,.75,.2,1)' }),
           end.animate([{ opacity: 0 }, { opacity: 0 }], { duration: t + each }),
           (end.closest('.p36-form-b') || end).animate([{ backgroundColor: '#FDF4E0', offset: 0 }], { delay: t + each, duration: 600, easing: 'ease' }));
@@ -6663,9 +6673,10 @@
       ink(now.querySelector('.p36-narr-pic'), 120);
       scene.querySelector('.p36-doc.on').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], come);
       // ยอดออกเดินทางเมื่อปลายทางอยู่ในจอ มือถือจึงไม่เล่นจบไปนอกจอ
-      const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { land(); fly(s.doc); } }, { rootMargin: '0px 0px -28px' });
+      const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { const go = setTimeout(() => { land(); fly(s.doc); }); flight.push({ cancel: () => clearTimeout(go) }); } }, { rootMargin: '0px 0px -28px' });
       flight = [{ cancel: () => seen.disconnect() }];
       arm = () => seen.observe(goal(s.doc));
+      veil(4000);
     }
     // ระหว่างเล่น: แถบใต้ขั้นเดินตามเวลาของขั้น และพาหน้าเลื่อนตามเฉพาะตอนที่ฉากไม่พอดีจอ (มือถือ) เริ่มที่ขั้นกับคำบรรยาย แล้วลงไปหายอด
     // ผู้ใช้แตะ เลื่อน หรือกดแป้นเอง = เลิกพา จนกว่าจะกดเล่นใหม่
@@ -6680,7 +6691,7 @@
       const top = stepsEl.getBoundingClientRect().top - document.querySelector('.topnav').getBoundingClientRect().bottom - 12;
       // เลื่อนกลับขึ้นมาให้เสร็จก่อน ยอดจึงไม่ออกเดินทางตอนกำลังพ้นจอ
       const go = Math.abs(top) > 1 && (top < 0 || scene.getBoundingClientRect().bottom > innerHeight);
-      if (go) { scrollPageTo(window.scrollY + top); veil(700); }
+      if (go) scrollPageTo(window.scrollY + top);
       const armed = arm; setTimeout(() => armed === arm && arm(), go ? 560 : 0);
       walk = setTimeout(() => {
         if (guided && goal(STEPS[cur].doc).getBoundingClientRect().bottom > innerHeight - 12) scrollPageTo(window.scrollY + scene.getBoundingClientRect().bottom - innerHeight + 16);
