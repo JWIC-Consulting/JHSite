@@ -601,7 +601,13 @@
     white-space: nowrap; cursor: pointer; transition: background-color .125s ease, color .125s ease;
   }
   .bc-pill:hover { background: var(--brand-pale); }
-  .bc-pill[aria-selected="true"] { background: var(--brand-deep); color: #fff; }
+  .bc-pill[aria-selected="true"] { color: #fff; }
+  /* พื้นของแท็บที่เลือกอยู่บน ::before แล้วเลื่อนจากแท็บเดิมไปหาแท็บใหม่ (slideTab ในสคริปต์) ใช้กับ .feature-tab ด้วย */
+  :is(.bc-pill, .feature-tab)[aria-selected="true"] { position: relative; z-index: 1; }
+  :is(.bc-pill, .feature-tab)[aria-selected="true"]::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--brand-deep); }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.bc-pill, .feature-tab)[aria-selected="true"] { transition: color .12s ease .1s; }
+  }
   .bc-arrow {
     position: absolute; top: 50%; z-index: 1; display: none; place-items: center; width: 40px; height: 40px; margin-top: -20px;
     border: 1.5px solid var(--brand-deep); border-radius: 50%; background: #fff; cursor: pointer; transition: background-color .125s ease;
@@ -1896,7 +1902,7 @@
   .faq-list summary {
     display: flex; align-items: center; gap: 12px;
     cursor: pointer; font-weight: 700; padding: 15px 0;
-    list-style: none; transition: color .2s ease;
+    list-style: none; transition: color .2s ease, margin-bottom .32s ease;
   }
   .faq-list summary::-webkit-details-marker { display: none; }
   /* ป้ายเลขข้อ — นับจาก counter ไม่ต้องพิมพ์เลขใน HTML เพิ่ม/สลับข้อแล้วเลขไล่เอง */
@@ -2234,6 +2240,11 @@
     font-family: "Anuphan", sans-serif;
     font-size: .76rem; font-weight: 700; color: var(--ui-ink);
   }
+  .od { white-space: nowrap; }
+  .od > span { position: relative; display: inline-block; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+  .od > span > :first-child { visibility: hidden; }
+  .od > span > :last-child { position: absolute; left: 0; top: 0; }
+  .od > span > :last-child > span { display: block; }
   .bf-day.over { background: var(--cal-tint); border-color: var(--cal-blue); }
   .bf-day.pick { border-style: dashed; border-color: var(--cal-line); cursor: pointer; }
   .bf-day.pick:hover { background: var(--cal-tint); border-color: var(--cal-blue); }
@@ -2427,10 +2438,10 @@
   /* แท็บฟังก์ชัน: เดิมเป็นแคปซูล 999px + gradient ฟ้า–เขียว + ยกตัว
      → segmented control แบบ Fluent เหลี่ยม แบน สีสถาบันสีเดียว */
   .feature-tablist { padding: 4px; border-color: var(--ui-line); background: #fff; }
-  .feature-tab { font-weight: 500; transition: color .125s ease, background .125s ease; }
+  .feature-tab { overflow: visible; font-weight: 500; transition: color .125s ease, background .125s ease; }
   .feature-tab:hover { color: var(--ui-ink); background: rgba(1,47,42,.06); }
   .feature-tab[aria-selected="true"] {
-    color: #fff; background: var(--brand-deep); background-image: none;
+    color: #fff; background: none;
     box-shadow: none; transform: none;
   }
   .feature-tab[aria-selected="true"]::after { display: none; }
@@ -4010,7 +4021,7 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
       <symbol id="p36i-play" viewBox="0 0 24 24"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></symbol>
       <symbol id="p36i-stop" viewBox="0 0 24 24"><path d="M17 4h-10a3 3 0 0 0 -3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3 -3v-10a3 3 0 0 0 -3 -3z"/></symbol>
-      <symbol id="p36i-tick" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+      <symbol id="p36i-tick" viewBox="0 0 24 24"><path pathLength="1" d="M5 12l5 5l10 -10"/></symbol>
       <!-- ภาพประจำขั้นจาก Tabler: invoice = file-invoice, pay = cash-banknote-move, form = checklist, rd = building-bank, remit = receipt -->
       <symbol id="p36i-invoice" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 7l1 0"/><path d="M9 13l6 0"/><path d="M13 17l2 0"/></symbol>
       <symbol id="p36i-pay" viewBox="0 0 24 24"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M12 18h-7a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v4.5"/><path d="M18 12h.01"/><path d="M6 12h.01"/><path d="M16 19h6"/><path d="M19 16l3 3l-3 3"/></symbol>
@@ -4115,10 +4126,10 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
       <symbol id="vsi-search" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></symbol>
       <symbol id="vsi-warn" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/><path d="M12 16h.01"/></symbol>
-      <symbol id="vsi-check" viewBox="0 0 24 24"><path d="M5 7.2a2.2 2.2 0 0 1 2.2 -2.2h1a2.2 2.2 0 0 0 1.55 -.64l.7 -.7a2.2 2.2 0 0 1 3.12 0l.7 .7c.412 .41 .97 .64 1.55 .64h1a2.2 2.2 0 0 1 2.2 2.2v1c0 .58 .23 1.138 .64 1.55l.7 .7a2.2 2.2 0 0 1 0 3.12l-.7 .7a2.2 2.2 0 0 0 -.64 1.55v1a2.2 2.2 0 0 1 -2.2 2.2h-1a2.2 2.2 0 0 0 -1.55 .64l-.7 .7a2.2 2.2 0 0 1 -3.12 0l-.7 -.7a2.2 2.2 0 0 0 -1.55 -.64h-1a2.2 2.2 0 0 1 -2.2 -2.2v-1a2.2 2.2 0 0 0 -.64 -1.55l-.7 -.7a2.2 2.2 0 0 1 0 -3.12l.7 -.7a2.2 2.2 0 0 0 .64 -1.55v-1"/><path d="M9 12l2 2l4 -4"/></symbol>
+      <symbol id="vsi-check" viewBox="0 0 24 24"><path pathLength="1" d="M5 7.2a2.2 2.2 0 0 1 2.2 -2.2h1a2.2 2.2 0 0 0 1.55 -.64l.7 -.7a2.2 2.2 0 0 1 3.12 0l.7 .7c.412 .41 .97 .64 1.55 .64h1a2.2 2.2 0 0 1 2.2 2.2v1c0 .58 .23 1.138 .64 1.55l.7 .7a2.2 2.2 0 0 1 0 3.12l-.7 .7a2.2 2.2 0 0 0 -.64 1.55v1a2.2 2.2 0 0 1 -2.2 2.2h-1a2.2 2.2 0 0 0 -1.55 .64l-.7 .7a2.2 2.2 0 0 1 -3.12 0l-.7 -.7a2.2 2.2 0 0 0 -1.55 -.64h-1a2.2 2.2 0 0 1 -2.2 -2.2v-1a2.2 2.2 0 0 0 -.64 -1.55l-.7 -.7a2.2 2.2 0 0 1 0 -3.12l.7 -.7a2.2 2.2 0 0 0 .64 -1.55v-1"/><path pathLength="1" d="M9 12l2 2l4 -4"/></symbol>
       <symbol id="vsi-arrow" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/></symbol>
       <symbol id="vsi-copy" viewBox="0 0 24 24"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></symbol>
-      <symbol id="vsi-tick" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+      <symbol id="vsi-tick" viewBox="0 0 24 24"><path pathLength="1" d="M5 12l5 5l10 -10"/></symbol>
       <symbol id="vsi-branch" viewBox="0 0 24 24"><path d="M3 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"/><path d="M15 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></symbol>
     </defs></svg>
 
@@ -4887,6 +4898,62 @@
   // เลื่อนหน้าแบบควบคุมระยะเวลา ไม่ให้ CSS smooth ซ้อนกับ requestAnimationFrame
   const reducePageMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pageScrollFrame = 0;
+
+  // พื้นของแท็บที่เลือกเลื่อนจากแท็บเดิมไปแท็บใหม่ กดซ้ำระหว่างทาง = เลื่อนต่อจากจุดที่เห็นอยู่
+  const slideTab = (from, to, change) => {
+    const s = getComputedStyle(from, '::before'), left = from.offsetLeft + parseFloat(s.left), right = left + parseFloat(s.width);
+    change();
+    if (from === to || !(right > left) || reducePageMotion.matches) return;
+    to.animate([{ left: left - to.offsetLeft + 'px', right: to.offsetLeft + to.offsetWidth - right + 'px' }, { left: '0px', right: '0px' }],
+      { duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)', pseudoElement: '::before' });
+  };
+  // เครื่องหมายถูกลากเส้นเอง (เส้นใน <symbol> ต้องมี pathLength="1")
+  const ink = (svg, wait = 0) => {
+    if (!svg || reducePageMotion.matches) return;
+    const at = (o, opacity, offset) => ({ opacity, offset, strokeDasharray: '1 1', strokeDashoffset: o });
+    svg.animate([at('1', 0, 0), at('.94', 1, .06), at('0', 1, 1)], { duration: 450, delay: wait, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'backwards' });
+  };
+  // ตัวเลขแบบมาตรวัด: หลักที่เปลี่ยนกลิ้งไปหาเลขใหม่ ค่าเพิ่ม = กลิ้งขึ้น ค่าลด = กลิ้งลง จบแล้วเหลือข้อความธรรมดา
+  // เปลี่ยนอีกครั้งก่อนจบ = กลิ้งต่อจากเลขที่เห็นอยู่ · โค้ดชุดเดียวกันอยู่ทั้งหน้าแรกและหน้า Dynamics 365 Sales
+  const reels = new Map();
+  const roll = (el, text, from, wait = 0, ms = 900) => {
+    const was = reels.get(el), seen = from === undefined && was ? was.run.effect.getComputedTiming().progress ?? 1 : 1;
+    if (from === undefined && was?.text === text) return;
+    const old = from === undefined && was ? was.at.map(([x, y, box]) => [x + (y - x) * seen, box.getBoundingClientRect().width]) : [];
+    from ??= was?.text ?? el.textContent;
+    reels.delete(el);
+    const cut = (s) => s.match(/^(\D*)([\d.,]*)(.*)$/s), num = (s) => parseFloat(s.replace(/,/g, '')) || 0;
+    const [, pre, b, post] = cut(text), a = cut(from)[2];
+    if (a === b || !b || reducePageMotion.matches) { el.textContent = text; return; }
+    const n = Math.max(a.length, b.length), A = a.padStart(n), B = b.padStart(n), up = num(b) >= num(a), at = [];
+    const opt = { duration: ms, delay: wait, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'both' };
+    const od = document.createElement('span');
+    od.className = 'od'; od.setAttribute('aria-hidden', 'true'); od.append(pre);
+    el.replaceChildren(od);
+    let run;
+    [...B].forEach((c, i) => {
+      const d = c === ' ' ? A[i] : c;
+      if (!/\d/.test(d)) { if (c !== ' ') od.append(c); return; }
+      const to = +(c === ' ' ? A[i] : c), [x, had] = old[n - i] ?? [A[i] === ' ' ? to : +A[i] || 0], gap = (((up ? to - x : x - to) % 10) + 10) % 10, far = gap > 9.5 ? gap - 10 : gap, y = up ? x + far : x - far;
+      const lo = Math.floor(Math.min(x, y)), cells = Math.ceil(Math.max(x, y)) - lo + 1, box = od.appendChild(document.createElement('span'));
+      box.innerHTML = '<span>' + d + '</span><span>' + Array.from({ length: cells }, (_, k) => '<span>' + (((lo + k) % 10) + 10) % 10 + '</span>').join('') + '</span>';
+      const spot = (v) => ({ transform: 'translateY(' + (lo - v) / cells * 100 + '%)' });
+      at[n - i] = [x, y, box];
+      run = box.lastChild.animate([spot(x), spot(y)], opt);
+      // หลักที่เพิ่มหรือหายไปไม่กลิ้ง ค่อย ๆ กว้างขึ้นหรือแคบลง ข้อความข้าง ๆ จึงเลื่อนตามไม่กระโดด
+      const full = box.getBoundingClientRect().width, w0 = had ?? (A[i] === ' ' ? 0 : full), w1 = c === ' ' ? 0 : full;
+      if (Math.abs(w1 - w0) > .5) {
+        // ช่องเปิดก่อน ตัวเลขโผล่ตอนช่องเกือบเต็ม ไม่งั้น 96 ไป 104 จะอ่านเป็น 192 กลางทาง
+        const rim = full * .87, mid = (rim - w0) / (w1 - w0);
+        box.animate([[0, w0], ...(mid > 0 && mid < 1 ? [[mid, rim]] : []), [1, w1]].map(([offset, w]) => ({ offset, width: w + 'px', opacity: Math.max(0, (w - rim) / (full - rim)) })), opt);
+      }
+    });
+    od.append(post);
+    const me = { text, at, run };
+    reels.set(el, me);
+    run.onfinish = () => { if (reels.get(el) === me) { reels.delete(el); el.textContent = text; } };
+  };
+
   function stopPageScroll() {
     if (pageScrollFrame) cancelAnimationFrame(pageScrollFrame);
     pageScrollFrame = 0;
@@ -4946,11 +5013,11 @@
       return;
     }
     const targetId = tab.getAttribute('aria-controls');
-    featureTabs.forEach(item => {
+    slideTab(featureTabs.find(item => item.getAttribute('aria-selected') === 'true'), tab, () => featureTabs.forEach(item => {
       const active = item === tab;
       item.setAttribute('aria-selected', String(active));
       item.tabIndex = active ? 0 : -1;
-    });
+    }));
     featurePanels.forEach(panel => {
       const active = panel.id === targetId;
       panel.classList.toggle('is-active', active);
@@ -4981,12 +5048,12 @@
     const bar = strip.parentElement;
     const pills = Array.from(strip.querySelectorAll('.bc-pill'));
     const selectPill = (pill) => {
-      pills.forEach(p => {
+      slideTab(pills.find(p => p.tabIndex === 0), pill, () => pills.forEach(p => {
         const on = p === pill;
         p.setAttribute('aria-selected', String(on));
         p.tabIndex = on ? 0 : -1;
         document.getElementById(p.getAttribute('aria-controls')).hidden = !on;
-      });
+      }));
       // เลื่อนแถบแท็บในแนวนอนอย่างเดียว — scrollIntoView จะพาทั้งหน้าเลื่อนขึ้นลงด้วย
       strip.scrollTo({ left: pill.offsetLeft - (strip.clientWidth - pill.offsetWidth) / 2 });
     };
@@ -5508,6 +5575,8 @@
     const byId = (id) => document.getElementById(id);
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const ico = (id) => '<svg class="vs-ic"><use href="#' + id + '"/></svg>';
+    // ข้อมูลที่ VAT Service เติมให้มาแล้ว: ลากเครื่องหมายถูกที่ผลค้นและที่หัวช่อง
+    const inkFill = (mark) => { ink(mark); if (byId('vs-rd').querySelector('.fill')) ink(document.querySelector('.vs-side.rd h3 .vs-ic'), mark ? 150 : 0); };
     const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let vsLang = 'th', cur = CASES[0], picked = 0, live = null;
     const typed = {};   /* เลขที่ผู้ใช้พิมพ์เอง แยกตามสถานการณ์ */
@@ -5590,6 +5659,7 @@
         byId('vs-rd').innerHTML = rows(cur.rd, null, !slow);
       }
       byId('vs-cost').textContent = cur.cost ? cur.cost[vsLang] : '';
+      inkFill(picked >= 0 && res.querySelector('.vs-row[aria-pressed="true"] .vs-ic'));
     }
 
     /* ── โหมดค้นจริง ────────────────────────────────────────────────
@@ -5639,6 +5709,7 @@
       rd.innerHTML = rows([d.name, d.line1, d.line2, d.province, d.post,
         d.branchNumber === '00000' ? T.liveHq[vsLang] : T.liveBranch[vsLang] + ' ' + d.branchNumber], null, !slow);
       byId('vs-cost').textContent = T.liveCost[vsLang];
+      inkFill(res.querySelector('.vs-ic'));
     }
 
     async function lookup(tin, branch) {
@@ -5806,6 +5877,7 @@
     let groups = SEED.map((g) => ({ ...g }));
     let picked = null;
     let cur = 'g1';
+    let totals;   // ยอดของแต่ละวันที่วาดไว้ล่าสุด
     // ตัวจัดรูปแบบตัวเดียวใช้ซ้ำ — toLocaleString('en-US') สร้างใหม่ทุกครั้งที่เรียก
     const fmt0 = new Intl.NumberFormat('en-US'), fmt2 = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const baht = (n) => '฿' + fmt0.format(n);
@@ -5876,6 +5948,14 @@
       /* บนมือถือปฏิทินยุบเหลือเฉพาะวันที่มีกลุ่ม — คลี่ครบ 30 วันเฉพาะตอนกำลังย้าย
          ไม่งั้นเดือนทั้งเดือนต้องเลื่อนแนวนอนบนจอ 430px แล้วมองไม่เห็นภาพรวม */
       cal.classList.toggle('moving', !!picked);
+      // ย้ายกลุ่มแล้ว ยอดของวันที่เปลี่ยนกลิ้งจากยอดเดิม
+      const now = {};
+      groups.forEach((g) => { now[g.d] = (now[g.d] || 0) + g.amt; });
+      for (const d in totals && now) if (now[d] !== totals[d]) {
+        const el = cal.querySelector('[data-day="' + d + '"] .bf-tot');
+        roll(el, el.textContent, totals[d] ? baht(totals[d]) : el.textContent.replace(/\d/g, '0'), 0, 450);   // ตัวเล็ก กลิ้งนานแล้วอ่านไม่ทัน
+      }
+      totals = now;
       drawDoc();
     }
 
@@ -6135,7 +6215,11 @@
       byId('p36-narr-now').innerHTML = narrHTML(i);
       const s = STEPS[i];
       const scene = byId('p36-scene');
-      scene.querySelectorAll('.p36-doc').forEach((el) => el.classList.toggle('on', el.dataset.doc === (s ? s.doc : 'inv')));
+      scene.querySelectorAll('.p36-doc').forEach((el) => {
+        const on = el.dataset.doc === (s ? s.doc : 'inv');
+        if (on && !el.classList.contains('on')) el.querySelectorAll('.p36-form-t .p36-ic').forEach((t, k) => ink(t, 300 + k * 160));
+        el.classList.toggle('on', on);
+      });
       const led = scene.querySelector('.p36-led');
       led.querySelectorAll('.p36-grp[data-from]').forEach((g) => g.classList.toggle('pend', i < +g.dataset.from));
       led.querySelectorAll('[data-k]').forEach((el) => el.classList.toggle('hi', !!s && s.hi.includes(el.dataset.k)));
