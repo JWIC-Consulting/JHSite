@@ -822,6 +822,9 @@
     --brand-burgundy: var(--sales-navy); --brand-burgundy-dark: var(--sales-ink); --brand-mint: #93A9C8; --sales-on-ink: #C9D7EA;
     --ui-radius-btn: 999px; --ui-radius-card: 16px; --sales-r-stage: 28px; --sales-r-shot: 14px;
     --sec: 104px;
+    /* chart colours, one meaning each: green is closed, pale green expected to close, navy this one deal, then one per stage of the pipeline.
+       Neighbours were measured apart (OKLab, normal and colour-blind sight); amber stays the alert's own */
+    --won: #23985A; --sure: #A4DCB4; --st1: #A6C8F7; --st2: #4386E4; --st3: #35B6B4; --st4: #0F7078;
     --mat: 14px; --lift: 0 2px 6px rgba(11,27,51,.08), 0 28px 56px -18px rgba(11,27,51,.38); --ease: cubic-bezier(.2,.75,.2,1);
   }
   ::selection { color: var(--sales-ink); background: var(--sales-navy-light); }
@@ -885,7 +888,8 @@
   .kpi { position: absolute; right: -14px; top: -46px; display: flex; align-items: center; gap: 16px; padding: 14px 24px 14px 14px; border-radius: 18px; background: #fff; box-shadow: var(--lift); text-align: left; }
   .kpi svg { width: 74px; height: 74px; fill: none; stroke-width: 9; transform: rotate(-90deg); }
   .kpi circle { stroke: var(--sales-navy-pale); }
-  .kpi circle + circle { stroke: var(--sales-navy-mid); stroke-linecap: round; stroke-dasharray: 78 100; }
+  .kpi circle + circle { stroke: var(--sure); stroke-linecap: round; stroke-dasharray: 78 100; }
+  .kpi circle:last-child { stroke: var(--won); stroke-dasharray: 55 100; } /* closed so far: 6.67 of the 12.2 million target */
   .kpi p { line-height: 1.45; font-size: .95rem; color: var(--ui-muted); }
   .kpi b { display: block; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--sales-ink); font-variant-numeric: tabular-nums; }
   .sum { margin: 0; font-variant-numeric: tabular-nums; color: var(--sales-ink); }
@@ -1141,7 +1145,7 @@
     .rv-on :is(.mat, .acc).rv { opacity: 1; }
   }
   /* ---- one deal down the page, the dashboard beside it ---- */
-  #sales-follow { --deal: var(--sales-navy); --won: var(--sales-blue); --sure: #B7D3F0; --rest: #B4CDE8; background: var(--sales-ice); --ui-line: #CBDAEA; }
+  #sales-follow { --deal: var(--sales-navy); background: var(--sales-ice); --ui-line: #CBDAEA; }
   #sales-thailand { background: #fff; }
   .ff-key { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 4px; background: var(--sales-navy); }
   .sp .ff-this { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 1.15rem; font-weight: 500; color: var(--sales-ink); }
@@ -1173,7 +1177,12 @@
   .pc-lead span { display: block; color: var(--ui-muted); font-size: 1.05rem; line-height: 1.5; }
   /* the sales board: four lanes, white blocks for the other deals, this deal as the one navy card */
   .pc-lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .pc-lanes > div { padding: 10px 8px 14px; background: #D9E6F4; }
+  .pc-lanes > div { padding: 14px 8px 14px; background: #D9E6F4 linear-gradient(var(--st), var(--st)) 0 0 / 100% 5px no-repeat; }
+  /* a stage has the same colour on the board and in the chart */
+  :is(.pc-lanes, .ff-plot dl) > :nth-child(1) { --st: var(--st1); }
+  :is(.pc-lanes, .ff-plot dl) > :nth-child(2) { --st: var(--st2); }
+  :is(.pc-lanes, .ff-plot dl) > :nth-child(3) { --st: var(--st3); }
+  :is(.pc-lanes, .ff-plot dl) > :nth-child(4) { --st: var(--st4); }
   .pc-lanes > :first-child { border-radius: 16px 0 0 16px; }
   .pc-lanes > :last-child { border-radius: 0 16px 16px 0; }
   .pc-lanes > div > em { display: block; margin: 0 -6px 8px; text-align: center; white-space: nowrap; font-size: 1.02rem; line-height: 1.5; color: #3B4C63; }
@@ -1237,6 +1246,7 @@
   .f-won { width: calc(6.67% / .14); background: var(--won); }
   .f-sure { width: calc(2.81% / .14); background: var(--sure); }
   .f-deal { width: 0; background: var(--deal); }
+  .f-deal, .f-sure { box-shadow: -2px 0 #fff; } /* a white hair between blocks */
   .ff-bar .f-sure { border-radius: 0 6px 6px 0; }
   .ff-bar em { position: absolute; left: calc(12.2% / .14); top: -6px; bottom: -6px; width: 3px; border-radius: 2px; background: var(--sales-ink); box-shadow: 0 0 0 2px #fff; }
   .ff-bar em::before { content: "เป้า"; position: absolute; left: 50%; bottom: 100%; translate: -50% 0; font-style: normal; font-weight: 600; line-height: 1.5; white-space: nowrap; }
@@ -1257,10 +1267,10 @@
   .ff-plot :is(dt, dd) { margin: 0; line-height: 1; }
   .ff-plot dt { color: var(--ui-muted); }
   .ff-plot dd { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .ff-plot .t { display: block; height: var(--bar); border-radius: 6px; background: var(--rest); }
+  .ff-plot .t { display: block; height: var(--bar); border-radius: 6px; background: var(--st); }
   /* the deal itself: one block that changes rows. The layer has the bars' own width, so its numbers are the chart's (9 M = 100%) */
   .ff-lane { position: absolute; left: 90px; right: 60px; top: 0; bottom: 0; pointer-events: none; }
-  .ff-lane i { position: absolute; left: calc(var(--x) / 9 * 100%); top: calc(var(--row) * var(--pitch) + (var(--pitch) - var(--bar)) / 2); width: calc(3.2 / 9 * 100%); height: var(--bar); border-radius: 6px; background: var(--deal); transition: top .9s var(--ease), left .9s var(--ease), opacity .35s ease; }
+  .ff-lane i { position: absolute; left: calc(var(--x) / 9 * 100%); top: calc(var(--row) * var(--pitch) + (var(--pitch) - var(--bar)) / 2); width: calc(3.2 / 9 * 100%); height: var(--bar); border-radius: 6px; background: var(--deal); box-shadow: 0 0 0 2px #fff; transition: top .9s var(--ease), left .9s var(--ease), opacity .35s ease; }
   .od { white-space: nowrap; }
   .od > span { position: relative; display: inline-block; -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
   .od > span > :first-child { visibility: hidden; }
@@ -1379,7 +1389,7 @@
     .pc-lead > .ic { width: 28px; height: 28px; padding: 12px; }
     .pc-down { margin: 8px 0 8px 15px; }
     .pc-lanes { gap: 4px; }
-    .pc-lanes > div { padding: 8px 5px 10px; }
+    .pc-lanes > div { padding: 11px 5px 10px; }
     .pc-lanes > div > em { margin-inline: -4px; font-size: .9rem; }
     .pc-lanes .from { height: 104px; margin-top: 0; }
     .pc-deal .in { left: -15px; width: 26px; height: 26px; }
@@ -1672,7 +1682,7 @@
     <div class="so-shot">
       <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-forecast-m.webp"><img src="/img/sales-forecast.webp" width="1800" height="1125" alt="หน้า Forecasts ใน Dynamics 365 Sales แสดงเป้าและยอด Forecast ของประเทศไทยและ 3 เขต"></picture>
         <a class="so-film" href="/video/sales.mp4" data-film="film-sales" aria-label="เล่นคลิป ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ (1 นาที 11 วินาที)"><span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span></a></div>
-      <div class="kpi rv" style="--d:.35s"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100"/></svg><p><b>78%</b>ยอดคาดการณ์<br>เทียบเป้าไตรมาสนี้</p></div>
+      <div class="kpi rv" style="--d:.35s"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100"/><circle cx="40" cy="40" r="34" pathLength="100"/></svg><p><b>78%</b>ยอดคาดการณ์<br>เทียบเป้าไตรมาสนี้</p></div>
       <div class="pc-deal so-deal rv" style="--d:.5s" role="img" aria-label="งานขายเฟอร์นิเจอร์สำนักงาน มูลค่า 3.2 ล้านบาท"><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้านบาท</bdi></div>
       <!-- ธีมเทศกาล: สำเนาของหน้าแรก -->
       <div class="season" id="season" aria-hidden="true" hidden></div>
