@@ -447,9 +447,14 @@
     cursor: pointer;
   }
   .menu-toggle svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
-  .menu-toggle .menu-close { display: none; }
-  .menu-toggle[aria-expanded="true"] .menu-open { display: none; }
-  .menu-toggle[aria-expanded="true"] .menu-close { display: block; }
+  /* ☰ กลายเป็น ✕: เส้นบนกับเส้นล่างมาไขว้กัน เส้นกลางจางไป */
+  .menu-toggle path { transform-origin: 12px 12px; }
+  .menu-toggle[aria-expanded="true"] path:nth-child(1) { transform: rotate(45deg) translateY(6px); }
+  .menu-toggle[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] path:nth-child(3) { transform: rotate(-45deg) translateY(-6px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-toggle path { transition: transform .22s cubic-bezier(.2,.75,.2,1), opacity .12s ease; }
+  }
   @media (max-width: 760px) {
     .topnav .links {
       transition: max-height .22s ease, opacity .16s ease, padding .22s ease, border-color .22s ease;
@@ -668,6 +673,13 @@
   .bc-bridge, .bc-sales { margin-top: 30px; font-size: .98rem; color: var(--ui-muted); text-wrap: pretty; }
   .bc-sales { margin-top: 8px; }
   .bc-bridge a, .bc-sales a { color: var(--brand-burgundy); font-weight: 600; text-underline-offset: 3px; }
+  /* ลูกศรท้ายลิงก์ขยับไปทางที่ลิงก์พาไป เหมือน .feature-link */
+  .arr, .market-link span { display: inline-block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .arr, .market-link span { transition: translate .2s ease; }
+    .market-card:hover .market-link span, .bc-sales a:hover .arr { translate: 5px 0; }
+    .bc-bridge a:hover .arr { translate: 0 4px; }
+  }
   .bc-bridge a:hover, .bc-sales a:hover { color: var(--brand-burgundy-dark); }
   @media (max-width: 900px) {
     .bc-panel { grid-template-columns: minmax(0, 1fr); }
@@ -2315,6 +2327,7 @@
     transition: background .125s ease, border-color .125s ease, color .125s ease;
   }
   .bf-chip:hover { border-color: var(--cal-blue); }
+  .bf-chip.lift { opacity: .35; }   /* กำลังลาก: ที่เดิมเหลือเงาไว้ */
   .bf-chip[aria-pressed="true"] { color: #fff; background: var(--cal-blue); border-color: var(--cal-blue); }
   .bf-chip[aria-pressed="true"] .bf-cm { color: rgba(255,255,255,.82); }
   /* ชิปแสดงชื่อไม่มีคำนำหน้านิติบุคคล สูงสุด 2 บรรทัด — ชื่อเต็มอยู่ในใบวางบิลกับ title */
@@ -2374,6 +2387,7 @@
   .bf-chip.late { background: #F4E7EB; border-color: rgba(166,58,86,.4); border-left-color: var(--brand-burgundy); }
   .bf-chip.late .bf-cn { color: var(--brand-burgundy-dark); }
   .bf-chip.due { background: #D3E6F8; border-color: var(--cal-blue); }
+  .bf-chip[aria-pressed="true"].due { background: var(--cal-blue); }   /* ตัวหนังสือขาวบนฟ้าอ่อนอ่านไม่ออก */
   .bf-chip[aria-pressed="true"].late { background: var(--brand-burgundy-dark); border-color: var(--brand-burgundy-dark); }
   .bf-chip[aria-pressed="true"].late .bf-cn { color: #fff; }
   .bf-day.late .bf-dn { color: var(--brand-burgundy-dark); }
@@ -2850,6 +2864,7 @@
   .demo-toggle[hidden] { display: none; }
   .demo-toggle::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
   .demo-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+  @media (prefers-reduced-motion: no-preference) { .demo-toggle::after, .article-more::after { transition: transform .3s cubic-bezier(.2,.75,.2,1); } }
   .demo-toggle:hover { background: rgba(1,47,42,.06); }
   .demo-toggle:focus-visible { outline: 2px solid var(--brand-burgundy); outline-offset: 2px; }
   .demo-toggle[aria-expanded="false"] .dt-close, .demo-toggle[aria-expanded="true"] .dt-open { display: none; }
@@ -3585,6 +3600,12 @@
   .np > button[aria-expanded="true"] svg { transform: rotate(180deg); }
   .np-list { position: absolute; left: 0; top: calc(100% + 10px); z-index: 60; display: grid; gap: 4px; width: 300px; padding: 8px; border: 1px solid var(--ui-line); border-radius: 12px; background: #fff; box-shadow: 0 14px 34px rgba(11,27,51,.14); }
   .np-list[hidden] { display: none; }
+  /* รายการเลื่อนลงมาจากใต้ปุ่ม · เบราว์เซอร์ที่ไม่รู้จัก @starting-style = ขึ้นและหายทันทีเหมือนเดิม */
+  @media (prefers-reduced-motion: no-preference) {
+    .np-list { transition: opacity .18s ease, translate .22s cubic-bezier(.2,.75,.2,1), display .22s allow-discrete; }
+    .np-list[hidden] { opacity: 0; translate: 0 -8px; pointer-events: none; transition-duration: .14s; }
+    @starting-style { .np-list { opacity: 0; translate: 0 -8px; } }
+  }
   .np-list a, .topnav .links .np-fold a, .topnav .links .np-fold a:last-child { display: block; margin: 0; padding: 10px 14px; border-radius: 8px; font-family: "Anuphan", sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.45; text-align: left; text-decoration: none; color: var(--ui-ink); }
   .np-list a:hover, .topnav .links .np-fold a:hover { color: var(--ui-ink); background: rgba(1,47,42,.06); transform: none; }
   .topnav .links .np-fold a::after { display: none; }
@@ -3680,8 +3701,7 @@
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="เปิดเมนู">
-      <svg class="menu-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg>
-      <svg class="menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg>
     </button>
   </div>
 </nav>
@@ -3902,8 +3922,8 @@
           </div>
         </div>
       </div>
-      <p class="bc-bridge">ภาษีและเอกสารไทย เช่น ภ.พ.30, 50 ทวิ และ<span class="nb">ใบวางบิล</span> <a href="#features"><span class="nb">ดูรายละเอียด JWIC Thai Localization ↓</span></a></p>
-      <p class="bc-sales">การติดตามลูกค้าและยอดขายเทียบเป้าของทีมขาย <a href="/dynamics-365-sales/" data-product="sales"><span class="nb">ดูรายละเอียด Dynamics 365 Sales →</span></a></p>
+      <p class="bc-bridge">ภาษีและเอกสารไทย เช่น ภ.พ.30, 50 ทวิ และ<span class="nb">ใบวางบิล</span> <a href="#features"><span class="nb">ดูรายละเอียด JWIC Thai Localization <span class="arr" aria-hidden="true">↓</span></span></a></p>
+      <p class="bc-sales">การติดตามลูกค้าและยอดขายเทียบเป้าของทีมขาย <a href="/dynamics-365-sales/" data-product="sales"><span class="nb">ดูรายละเอียด Dynamics 365 Sales <span class="arr" aria-hidden="true">→</span></span></a></p>
     </div>
   </div>
 </section>
@@ -5137,6 +5157,14 @@
     });
     new MutationObserver(() => all.forEach((paint) => paint(0))).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   };
+  // ปุ่มยุบลงใต้นิ้วด้านละไม่เกิน 3px ปล่อยแล้วคืนตัว · ชิปในปฏิทินวางบิลไม่ยุบ เพราะลากได้
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.button === 0 && e.target.closest('button, .cta, .pricing-cta, .sb');
+    if (!b || b.draggable && b.matches('.bf-chip') || reducePageMotion.matches) return;
+    const down = b.animate([{ scale: 1 }, { scale: Math.max(.92, 1 - 6 / b.offsetWidth) }], { duration: 90, easing: 'ease-out', fill: 'forwards' }), off = new AbortController();
+    const up = () => { off.abort(); const scale = getComputedStyle(b).scale; down.cancel(); b.animate([{ scale }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.75,.2,1)' }); };
+    ['pointerup', 'pointercancel', 'dragstart'].forEach((t) => window.addEventListener(t, up, { signal: off.signal }));
+  });
   // ── จบ ui กลาง ──
 
   // เลื่อนหน้าแบบควบคุมระยะเวลา ไม่ให้ CSS smooth ซ้อนกับ requestAnimationFrame
@@ -5713,8 +5741,13 @@
       btn.textContent = open ? 'ย่อรายการ' : `ดูอีก ${extra.length} บทความ`;
     };
     btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') !== 'true';
+      const open = btn.getAttribute('aria-expanded') !== 'true', was = list.offsetHeight, ease = 'cubic-bezier(.2,.75,.2,1)';
       set(open);
+      // รายการยืดหรือหดให้เห็น แถวที่เพิ่มขึ้นมาทีละแถว
+      if (!reducePageMotion.matches) {
+        list.animate([was, list.offsetHeight].map((h) => ({ height: h + 'px', overflow: 'clip' })), { duration: 400, easing: ease });
+        if (open) extra.forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: i * 60, easing: ease, fill: 'backwards' }));
+      }
       if (open) trackSeoEvent('article_more', { group: group.id });
     });
     set(false);
@@ -5739,6 +5772,7 @@
     const open = btn.getAttribute('aria-expanded') !== 'true';
     btn.setAttribute('aria-expanded', String(open));
     body.hidden = !open;
+    if (open && !reducePageMotion.matches) body.animate([{ opacity: 0, transform: 'translateY(-18px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)' });
     if (open) { window.dispatchEvent(new Event('resize')); trackSeoEvent('demo_open', { demo: btn.closest('section').id }); }
     else btn.closest('section').scrollIntoView({ block: 'start' });
   }));
@@ -6228,6 +6262,14 @@
       chip.animate([{ ...far, zIndex: 3, position: 'relative' }, { transform: 'none', boxShadow: '0 0 0 rgba(1,47,42,0)', zIndex: 3, position: 'relative' }], { duration: 450, easing: 'cubic-bezier(.2,.75,.2,1)' });
     }
 
+    // เลือกหรือเริ่มลากกลุ่ม: สีแล่นจากกลุ่มนั้นออกไปทั่วทุกวันที่วางได้
+    function wave(id) {
+      if (reducePageMotion.matches) return;
+      const mid = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+      const [x, y] = mid(cal.querySelector('[data-id="' + id + '"]')), css = getComputedStyle(cal), lit = { backgroundColor: css.getPropertyValue('--cal-tint').trim(), borderColor: css.getPropertyValue('--cal-blue').trim(), offset: .25 };
+      cal.querySelectorAll('.bf-day:not(.blank)').forEach((c) => { const [a, b] = mid(c); c.animate([{}, lit, {}], { duration: 520, delay: Math.hypot(a - x, b - y) * .55, easing: 'ease' }); });
+    }
+
     function drawDoc() {
       const g = groups.find((x) => x.id === cur);
       const box = byId('bfDoc');
@@ -6317,7 +6359,9 @@
       cur = chip.dataset.id;
       e.dataTransfer.setData('text/plain', chip.dataset.id);
       e.dataTransfer.effectAllowed = 'move';
+      requestAnimationFrame(() => { chip.classList.add('lift'); wave(cur); });   // เฟรมถัดไป ภาพที่ติดเมาส์จึงยังเข้มอยู่
     });
+    cal.addEventListener('dragend', (e) => e.target.classList.remove('lift'));
     cal.addEventListener('dragover', (e) => {
       const c = e.target.closest('.bf-day');
       if (!c || c.classList.contains('blank')) return;
@@ -6342,6 +6386,7 @@
         picked = picked === chip.dataset.id ? null : chip.dataset.id;
         cur = chip.dataset.id;
         hold('[data-id="' + cur + '"]', () => { drawCal(); say(picked ? T.chose[lang] : T.cleared[lang]); });
+        if (picked) wave(picked);
         return;
       }
       const c = e.target.closest('.bf-day.pick');
@@ -6356,6 +6401,7 @@
       if (e.key === 'Escape' && picked) hold('[data-id="' + picked + '"]', () => { picked = null; drawCal(); say(T.cleared[lang]); });
     });
     byId('bfReset').addEventListener('click', () => {
+      const away = groups.filter((g, i) => g.d !== SEED[i].d).map((g) => [g.id, cal.querySelector('[data-id="' + g.id + '"]').getBoundingClientRect()]);
       groups = SEED.map((g) => ({ ...g }));
       picked = null;
       cur = 'g1';
@@ -6364,6 +6410,7 @@
       // กดจากแถบที่เกาะจออยู่กลางเดือน: ปฏิทินสั้นลง กลับไปเริ่มที่ต้นปฏิทิน
       const gap = cal.getBoundingClientRect().top - status.closest('.bf-bar').getBoundingClientRect().bottom;
       if (phone.matches && gap < 0) window.scrollBy({ top: gap - 26, behavior: 'instant' });
+      away.forEach(([id, spot]) => glideChip(id, spot));   // ทุกกลุ่มที่ย้ายไปแล้วเลื่อนกลับวันเดิม
     });
 
     window.renderBillingFlow = (l) => {
@@ -6735,8 +6782,8 @@
     ['.bc-i9 .bc-body p', 'When a new document is created, Power Automate sends the approval request to the manager by email and Teams. They can Approve or Reject from a phone, with no paper changing hands.'],
     ['.bc-i10 .bc-head > span', 'Receivables by age in Excel'],
     ['.bc-i10 .bc-body p', 'Open the Aged Accounts Receivable report in Excel straight from Business Central, build a PivotTable and filter by department or customer group with slicers, without exporting and rearranging columns.'],
-    ['.bc-sales', 'Following up customers and tracking sales against target. <a href="/dynamics-365-sales/" data-product="sales"><span class="nb">See Dynamics 365 Sales →</span></a>'],
-    ['.bc-bridge', 'Thai tax and documents such as PP30, the 50 Tawi certificate and billing notes. <a href="#features"><span class="nb">See JWIC Thai Localization details ↓</span></a>'],
+    ['.bc-sales', 'Following up customers and tracking sales against target. <a href="/dynamics-365-sales/" data-product="sales"><span class="nb">See Dynamics 365 Sales <span class="arr" aria-hidden="true">→</span></span></a>'],
+    ['.bc-bridge', 'Thai tax and documents such as PP30, the 50 Tawi certificate and billing notes. <a href="#features"><span class="nb">See JWIC Thai Localization details <span class="arr" aria-hidden="true">↓</span></span></a>'],
     ['.tip b', '💡 What is Localization?'],
     ['.tip p', 'Adapting a standard system to support the laws, language, documents, and working practices that differ from country to country.'],
     ['#features > .wrap > h2', 'JWIC Thai Localization for Business Central'],

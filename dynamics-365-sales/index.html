@@ -315,9 +315,14 @@
     cursor: pointer;
   }
   .menu-toggle svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
-  .menu-toggle .menu-close { display: none; }
-  .menu-toggle[aria-expanded="true"] .menu-open { display: none; }
-  .menu-toggle[aria-expanded="true"] .menu-close { display: block; }
+  /* ☰ กลายเป็น ✕: เส้นบนกับเส้นล่างมาไขว้กัน เส้นกลางจางไป */
+  .menu-toggle path { transform-origin: 12px 12px; }
+  .menu-toggle[aria-expanded="true"] path:nth-child(1) { transform: rotate(45deg) translateY(6px); }
+  .menu-toggle[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] path:nth-child(3) { transform: rotate(-45deg) translateY(-6px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-toggle path { transition: transform .22s cubic-bezier(.2,.75,.2,1), opacity .12s ease; }
+  }
   @media (max-width: 760px) {
     .topnav .links {
       transition: max-height .22s ease, opacity .16s ease, padding .22s ease, border-color .22s ease;
@@ -759,6 +764,12 @@
   .np > button[aria-expanded="true"] svg { transform: rotate(180deg); }
   .np-list { position: absolute; left: 0; top: calc(100% + 10px); z-index: 60; display: grid; gap: 4px; width: 300px; padding: 8px; border: 1px solid var(--ui-line); border-radius: 12px; background: #fff; box-shadow: 0 14px 34px rgba(11,27,51,.14); }
   .np-list[hidden] { display: none; }
+  /* รายการเลื่อนลงมาจากใต้ปุ่ม · เบราว์เซอร์ที่ไม่รู้จัก @starting-style = ขึ้นและหายทันทีเหมือนเดิม */
+  @media (prefers-reduced-motion: no-preference) {
+    .np-list { transition: opacity .18s ease, translate .22s cubic-bezier(.2,.75,.2,1), display .22s allow-discrete; }
+    .np-list[hidden] { opacity: 0; translate: 0 -8px; pointer-events: none; transition-duration: .14s; }
+    @starting-style { .np-list { opacity: 0; translate: 0 -8px; } }
+  }
   .np-list a, .topnav .links .np-fold a, .topnav .links .np-fold a:last-child { display: block; margin: 0; padding: 10px 14px; border-radius: 8px; font-family: "Anuphan", sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.45; text-align: left; text-decoration: none; color: var(--ui-ink); }
   .np-list a:hover, .topnav .links .np-fold a:hover { color: var(--ui-ink); background: rgba(1,47,42,.06); transform: none; }
   .topnav .links .np-fold a::after { display: none; }
@@ -833,6 +844,8 @@
   .sb:hover { background: var(--sales-navy-mid); }
   .sb i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--sales-ink); }
   .sb .ic { width: 18px; height: 18px; stroke-width: 2; }
+  /* the arrow leans the way it points */
+  @media (prefers-reduced-motion: no-preference) { .sb i .ic { transition: translate .2s ease; } .sb:hover i .ic { translate: 2px -2px; } }
   .sb-light { color: var(--sales-ink); background: #fff; }
   .sb-light:hover { background: var(--sales-navy-light); }
   .sb-light i { background: var(--sales-ink); color: #fff; }
@@ -1641,8 +1654,7 @@
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="เปิดเมนู">
-      <svg class="menu-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg>
-      <svg class="menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg>
     </button>
   </div>
 </nav>
@@ -2020,6 +2032,14 @@
     });
     new MutationObserver(() => all.forEach((paint) => paint(0))).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   };
+  // ปุ่มยุบลงใต้นิ้วด้านละไม่เกิน 3px ปล่อยแล้วคืนตัว · ชิปในปฏิทินวางบิลไม่ยุบ เพราะลากได้
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.button === 0 && e.target.closest('button, .cta, .pricing-cta, .sb');
+    if (!b || b.draggable && b.matches('.bf-chip') || reducePageMotion.matches) return;
+    const down = b.animate([{ scale: 1 }, { scale: Math.max(.92, 1 - 6 / b.offsetWidth) }], { duration: 90, easing: 'ease-out', fill: 'forwards' }), off = new AbortController();
+    const up = () => { off.abort(); const scale = getComputedStyle(b).scale; down.cancel(); b.animate([{ scale }, { scale: 1 }], { duration: 220, easing: 'cubic-bezier(.2,.75,.2,1)' }); };
+    ['pointerup', 'pointercancel', 'dragstart'].forEach((t) => window.addEventListener(t, up, { signal: off.signal }));
+  });
   // ── จบ ui กลาง ──
 
   // คลิป: กดปุ่มเล่นแล้วเปิดซ้อนหน้าและเล่นทันที · ไม่มี JS = ลิงก์เปิดไฟล์คลิปตรง ๆ · ภาพปกโหลดเมื่อกดเท่านั้น
