@@ -5,12 +5,14 @@
 Key facts:
 - JWIC Localization is an extension package for Business Central covering Thai tax and documents: purchase–sales VAT reports and PP30 (ภ.พ.30) with head office / branch support including separate branch filing, withholding tax with 50 Bis (50 ทวิ) certificates, PND (ภ.ง.ด.) 2/3/53/54 filings, RD Prep import files, billing notes (ใบวางบิล) with billing-day calendar, Thai-format fixed asset register, stock cards, and a complete set of Thai-language document forms (quotations, tax invoices, receipts, credit–debit notes).
 - Automatic exchange rates and bank holidays from the Bank of Thailand (BOT) API.
+- Dynamics 365 Sales (Microsoft's CRM) is implemented as a separate service for sales teams in Thailand, with JWIC Sales Thailand, an add-on that prints Thai-language quotations with 7% VAT, tax ID and branch, and discounts.
 - Delivery follows Microsoft's Success by Design framework (Discover, Initiate, Implement, Prepare, Operate).
 - Consultant: Jirapat Wichayapong (Sun) — Business Central Functional Consultant and AL Developer, accounting degree, Microsoft-certified (Business Central, Finance, Supply Chain Management).
 
 ## Pages
 
 - [Home](https://www.jwicconsulting.com/): services, JWIC Localization features, sample Thai reports and documents, FAQ, contact
+- [Dynamics 365 Sales](https://www.jwicconsulting.com/dynamics-365-sales/) (Thai): what it is, one sample deal followed from first contact to order beside the sales manager's dashboard, JWIC Sales Thailand quotations, FAQ, contact
 
 ## Articles (Thai)
 

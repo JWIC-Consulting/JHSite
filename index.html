@@ -134,8 +134,19 @@
       "itemListElement": [
         { "@id": "https://www.jwicconsulting.com/#service-localization" },
         { "@id": "https://www.jwicconsulting.com/#service-implementation" },
-        { "@id": "https://www.jwicconsulting.com/#service-ondemand" }
+        { "@id": "https://www.jwicconsulting.com/#service-ondemand" },
+        { "@id": "https://www.jwicconsulting.com/dynamics-365-sales/#service" }
       ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.jwicconsulting.com/dynamics-365-sales/#service",
+      "name": "วางระบบ Dynamics 365 Sales",
+      "serviceType": "Microsoft Dynamics 365 Sales implementation",
+      "description": "วางระบบ CRM ของ Microsoft ให้ทีมขายใช้ติดตามงานและดูยอดเทียบเป้า พร้อมใบเสนอราคาภาษาไทยจาก JWIC Sales Thailand",
+      "url": "https://www.jwicconsulting.com/dynamics-365-sales/",
+      "provider": { "@id": "https://www.jwicconsulting.com/#organization" },
+      "areaServed": { "@type": "Country", "name": "Thailand" }
     },
     {
       "@type": "Service",
@@ -258,7 +269,7 @@
 </script>
 <!-- เปิดบทความได้ทันที: Chrome/Edge prerender บทความเมื่อชี้ลิงก์ค้าง ~200ms (มือถือ: ลิงก์ที่อยู่ในจอหลังหยุดเลื่อน) · เบราว์เซอร์อื่นข้ามไป -->
 <script type="speculationrules">
-{ "prerender": [{ "where": { "href_matches": "/articles/*" }, "eagerness": "moderate" }] }
+{ "prerender": [{ "where": { "or": [{ "href_matches": "/articles/*" }, { "href_matches": "/dynamics-365-sales/" }] }, "eagerness": "moderate" }] }
 </script>
 <script>
   // มาจากลิงก์ /#pricing, /#contact (บทความ, LINE): ลงที่ section ทันที ไม่ไถยาวจากหัวหน้าตาม scroll-behavior: smooth
@@ -648,9 +659,10 @@
   }
   html[lang="en"] .bc-shot a::after { content: "View full size ↗"; }
   .bc-shot a:hover::after, .bc-shot a:focus-visible::after { opacity: 1; }
-  .bc-bridge { margin-top: 30px; font-size: .98rem; color: var(--ui-muted); text-wrap: pretty; }
-  .bc-bridge a { color: var(--brand-burgundy); font-weight: 600; text-underline-offset: 3px; }
-  .bc-bridge a:hover { color: var(--brand-burgundy-dark); }
+  .bc-bridge, .bc-sales { margin-top: 30px; font-size: .98rem; color: var(--ui-muted); text-wrap: pretty; }
+  .bc-sales { margin-top: 8px; }
+  .bc-bridge a, .bc-sales a { color: var(--brand-burgundy); font-weight: 600; text-underline-offset: 3px; }
+  .bc-bridge a:hover, .bc-sales a:hover { color: var(--brand-burgundy-dark); }
   @media (max-width: 900px) {
     .bc-panel { grid-template-columns: minmax(0, 1fr); }
     .bc-shot { display: none; }
@@ -3454,6 +3466,47 @@
     .footer-legal, .footer-reg, .footer-partner, .footer-tm { font-size: 10px; }
     footer .footer-bottom::after { content: "jwicconsulting.com"; display: block; margin-top: 6px; font-weight: 600; }
   }
+
+  /* เมนู ผลิตภัณฑ์ (ธ.ค. 2026): เปิดรายการหน้าผลิตภัณฑ์ · dynamics-365-sales/index.html ใช้ชุดเดียวกัน แก้ที่นี่ต้องแก้ที่นั่นด้วย
+     แถวเมนูเหลือที่ 60px ที่จอ 1180 และ 11px ที่จอ 1101: จอกว้างจึงไม่มี FAQ กับไอคอนอีเมลบนแถว (FAQ ยังอยู่ในเมนูที่พับและท้ายหน้า) */
+  .np { position: relative; }
+  .np > button { display: inline-flex; align-items: center; gap: 3px; padding: 8px 7px; border: 0; border-radius: 8px; background: none; color: var(--ui-ink); font: inherit; font-family: "Anuphan", sans-serif; font-size: .9rem; line-height: inherit; white-space: nowrap; cursor: pointer; transition: color .18s ease, background .18s ease; }
+  .np > button:hover, .np > button[aria-expanded="true"] { color: var(--ui-primary); background: rgba(1,47,42,.06); }
+  .np > button:focus-visible, .np-list a:focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+  .np svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s ease; }
+  .np > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .np-list { position: absolute; left: 0; top: calc(100% + 10px); z-index: 60; display: grid; gap: 4px; width: 300px; padding: 8px; border: 1px solid var(--ui-line); border-radius: 12px; background: #fff; box-shadow: 0 14px 34px rgba(11,27,51,.14); }
+  .np-list[hidden] { display: none; }
+  .np-list a, .topnav .links .np-fold a, .topnav .links .np-fold a:last-child { display: block; margin: 0; padding: 10px 14px; border-radius: 8px; font-family: "Anuphan", sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.45; text-align: left; text-decoration: none; color: var(--ui-ink); }
+  .np-list a:hover, .topnav .links .np-fold a:hover { color: var(--ui-ink); background: rgba(1,47,42,.06); transform: none; }
+  .topnav .links .np-fold a::after { display: none; }
+  .topnav .links .np-fold a:focus-visible { outline-offset: -2px; }   /* the folded list clips what sticks out */
+  .np-list small { display: block; font-size: .88rem; font-weight: 400; color: var(--ui-muted); }
+  .np-list a[aria-current], .topnav .links .np-fold a[aria-current] { background: var(--np-on, #EEF3F1); }
+  .topnav .wrap > .np { margin-left: 28px; }
+  .np-fold { display: none; }
+  @media (min-width: 1101px) {
+    .topnav .social a[href^="mailto"], .topnav .links a.nav-faq { display: none; }
+    /* เมนูเริ่มจุดเดียวกันทุกหน้าผลิตภัณฑ์ และปุ่ม ติดต่อเรา ปิดท้ายแถว เปลี่ยนหน้าแล้ว ผลิตภัณฑ์ ไม่ขยับ */
+    .topnav .links { flex: 1; margin-left: -12px; }
+    .topnav .links > a:last-child { margin-left: auto; }
+  }
+  @media (min-width: 1101px) and (max-width: 1179px) { .topnav .social { display: none; } .topnav .wrap > .np { margin-left: 18px; } .topnav .links { margin-left: -8px; } .np > button { padding-inline: 6px; } }
+  /* จอที่เมนูพับ ผลิตภัณฑ์ ยังอยู่บนแถบ */
+  @media (max-width: 1100px) {
+    .topnav .links.open { max-height: min(640px, calc(100vh - 80px)); overflow-y: auto; }
+    .topnav .links > a:last-child { margin-top: 16px; }
+  }
+  @media (max-width: 800px) { .topnav .social a[href^="mailto"] { display: none; } }
+  @media (min-width: 641px) and (max-width: 740px) { .topnav .social { display: none; } .topnav .wrap > .lang { margin-left: auto; } }   /* ที่ของปุ่ม TH/EN */
+  /* จอมือถือไม่มีที่ข้างโลโก้กับ DBD: สองผลิตภัณฑ์อยู่บนสุดของเมนูที่พับ */
+  @media (max-width: 640px) {
+    .topnav .wrap > .np { display: none; }
+    .np-fold { display: grid; gap: 4px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--ui-line); }
+    .topnav .links .np-fold a, .topnav .links .np-fold a:last-child { padding: 9px 6px; }
+  }
+  @media print { .topnav .wrap > .np { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .np svg { transition: none; } }
 </style>
 </head>
 <body>
@@ -3472,12 +3525,23 @@
     <a class="dbd" href="https://dbdregistered.dbd.go.th/api/public/shopinfo?param=E016A0310699BBD7D37CE6CA584AAEF5EAF18008E27AC61CC81688A586F819CC" target="_blank" rel="noopener" aria-label="DBD Registered — เครื่องหมายรับรองการจดทะเบียนพาณิชย์อิเล็กทรอนิกส์ กรมพัฒนาธุรกิจการค้า">
       <img src="https://dbdregistered.dbd.go.th/api/public/banner?param=E016A0310699BBD7D37CE6CA584AAEF5EAF18008E27AC61CC81688A586F819CC" width="324" height="154" alt="" onload="this.classList.add('ok')" onerror="this.onerror=null;this.src='img/credentials/dbd-registered.png'">
     </a>
+    <div class="np">
+      <button type="button" aria-expanded="false" aria-controls="np-list"><span>ผลิตภัณฑ์</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
+      <div class="np-list" id="np-list" hidden>
+        <a href="/" data-product="business-central" aria-current="page">Dynamics 365 Business Central<small>บัญชี สต็อก และภาษีไทย</small></a>
+        <a href="/dynamics-365-sales/" data-product="sales">Dynamics 365 Sales<small>งานขาย ยอดเทียบเป้า และใบเสนอราคา</small></a>
+      </div>
+    </div>
     <div class="links" id="primary-nav">
+      <div class="np-fold">
+        <a href="/" data-product="business-central" aria-current="page">Dynamics 365 Business Central</a>
+        <a href="/dynamics-365-sales/" data-product="sales">Dynamics 365 Sales</a>
+      </div>
       <a href="#services">บริการ</a>
       <a href="#features">ฟังก์ชัน</a>
       <a href="#pp36">นำเสนอ</a>
       <a href="#pricing">แพ็กเกจ</a>
-      <a href="#faq">FAQ</a>
+      <a class="nav-faq" href="#faq">FAQ</a>
       <a href="#about">เกี่ยวกับเรา</a>
       <a href="#articles">บทความ</a>
       <div class="lang lang-m" role="group" aria-label="เลือกภาษา / Language">
@@ -3722,6 +3786,7 @@
         </div>
       </div>
       <p class="bc-bridge">ภาษีและเอกสารไทย เช่น ภ.พ.30, 50 ทวิ และ<span class="nb">ใบวางบิล</span> <a href="#features"><span class="nb">ดูรายละเอียด JWIC Thai Localization ↓</span></a></p>
+      <p class="bc-sales">การติดตามลูกค้าและยอดขายเทียบเป้าของทีมขาย <a href="/dynamics-365-sales/" data-product="sales"><span class="nb">ดูรายละเอียด Dynamics 365 Sales →</span></a></p>
     </div>
   </div>
 </section>
@@ -4647,6 +4712,7 @@
         <a href="#faq">FAQ</a>
         <a href="#about">เกี่ยวกับเรา</a>
         <a href="#articles">บทความ</a>
+        <a href="/dynamics-365-sales/" data-product="sales">Dynamics 365 Sales</a>
       </nav>
       <div class="footer-col footer-app">
         <p class="footer-head">JWIC Thai Localization <span class="footer-en">(ภาษาอังกฤษ)</span></p>
@@ -4804,6 +4870,17 @@
       if (window.innerWidth > 760) setMobileMenu(false);
     });
   }
+
+  // เมนู ผลิตภัณฑ์: ปิดด้วย Esc, กดที่อื่น หรือโฟกัสออก · เปิดได้ทีละเมนูกับเมนูที่พับ (ชุดเดียวกับ dynamics-365-sales/index.html)
+  const np = document.querySelector('.np'), npBtn = np.querySelector('button'), npList = np.querySelector('.np-list');
+  const setProducts = (on) => { npBtn.setAttribute('aria-expanded', String(on)); npList.hidden = !on; };
+  npBtn.addEventListener('click', () => { setMobileMenu(false); setProducts(npList.hidden); });
+  document.addEventListener('click', (e) => { if (!np.contains(e.target)) setProducts(false); });
+  np.addEventListener('focusout', (e) => { if (e.relatedTarget && !np.contains(e.relatedTarget)) setProducts(false); });
+  np.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !npList.hidden) { e.stopPropagation(); setProducts(false); npBtn.focus(); } });
+  // เมนูที่พับ เปิดจากคีย์บอร์ดแล้วโฟกัสเข้าไปที่ลิงก์แรก และปิดเมื่อโฟกัสออก (รายการอยู่ก่อนปุ่มใน DOM)
+  menuToggle.addEventListener('click', (e) => { if (e.detail === 0 && menuToggle.getAttribute('aria-expanded') === 'true') [...primaryNav.querySelectorAll('a')].find((a) => a.offsetParent).focus(); });
+  primaryNav.addEventListener('focusout', (e) => { if (e.relatedTarget && !primaryNav.contains(e.relatedTarget) && e.relatedTarget !== menuToggle) setMobileMenu(false); });
 
   // เลื่อนหน้าแบบควบคุมระยะเวลา ไม่ให้ CSS smooth ซ้อนกับ requestAnimationFrame
   const reducePageMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -5259,6 +5336,7 @@
     else if (href === '#contact' || href === '#pricing') trackSeoEvent('cta_click', { location: whereOf(a), target: href.slice(1) });
     else if (/^articles\/[\w-]+\.html$/.test(href)) trackSeoEvent('article_click', { article: href.slice(9, -5) });
     else if (a.matches('.credential-card, .credential-sample')) trackSeoEvent('credential_click', { credential: (a.querySelector('strong, h4, .credential-name')?.textContent || a.textContent).trim().slice(0, 80) });
+    else if (a.dataset.product && !a.hasAttribute('aria-current')) trackSeoEvent('product_switch', { from: 'business-central', to: a.dataset.product, location: whereOf(a) });
     else if (/flyer-[\w-]+\.html$/.test(href)) trackSeoEvent('flyer_open', { flyer: href.replace(/\.html$/, ''), location: whereOf(a) });
   });
   document.querySelectorAll('.feature-tab').forEach(t => t.addEventListener('click', () => trackSeoEvent('feature_tab', { tab: t.id.replace('feature-tab-', '') })));
@@ -6111,6 +6189,9 @@
   // รูปแบบ: [selector, EN html, TH html (ใส่เฉพาะจุดที่ต้นฉบับเป็น EN)]
   const I18N = [
     ['.skip-link', 'Skip to main content'],
+    ['.np > button > span', 'Products'],
+    ['.np-list a:nth-child(1) small', 'Accounting, inventory and Thai tax'],
+    ['.np-list a:nth-child(2) small', 'Deals, sales against target and quotations (page in Thai)'],
     ['.topnav .links a[href="#services"]', 'Services'],
     ['.topnav .links a[href="#features"]', 'Features'],
     ['.topnav .links a[href="#articles"]', 'Articles'],
@@ -6149,6 +6230,7 @@
     ['.bc-i9 .bc-body p', 'When a new document is created, Power Automate sends the approval request to the manager by email and Teams. They can Approve or Reject from a phone, with no paper changing hands.'],
     ['.bc-i10 .bc-head > span', 'Receivables by age in Excel'],
     ['.bc-i10 .bc-body p', 'Open the Aged Accounts Receivable report in Excel straight from Business Central, build a PivotTable and filter by department or customer group with slicers, without exporting and rearranging columns.'],
+    ['.bc-sales', 'Following up customers and tracking sales against target. <a href="/dynamics-365-sales/" data-product="sales"><span class="nb">See Dynamics 365 Sales (in Thai) →</span></a>'],
     ['.bc-bridge', 'Thai tax and documents such as PP30, the 50 Tawi certificate and billing notes. <a href="#features"><span class="nb">See JWIC Thai Localization details ↓</span></a>'],
     ['.tip b', '💡 What is Localization?'],
     ['.tip p', 'Adapting a standard system to support the laws, language, documents, and working practices that differ from country to country.'],

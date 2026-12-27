@@ -3,6 +3,7 @@
 Landing page selling Microsoft Dynamics 365 Business Central localization for Thai businesses (JWIC Consulting, single page, TH/EN).
 
 - **Live: https://www.jwicconsulting.com/** — GitHub Pages deploys on every push to `main` (repo JWIC-Consulting/JHSite, **public**). Never delete `CNAME` at the root, or the custom domain breaks.
+- `dynamics-365-sales/index.html` = the Dynamics 365 Sales page (Thai only, own navy look, DESIGN.md "Dynamics 365 Sales Page"). Its bar, contact block, footer and `:root` are copies of the homepage's: a change there is made in both files.
 - One file: `index.html` — all HTML + CSS inline, no build step, no dependencies (`poster.html` = A4 poster, printed to PDF).
 - Run / screenshot / test: skill `/run-promote-site`.
 - Contact: phone/LINE 084-148-7480 (Jirapat Wichayapong — Sun) · e-mail **`jirapat@jwicconsulting.com`** (domain mailbox on Microsoft 365, replaced `jirapat.wi@outlook.co.th` on 20 Nov 2026) in every file of this repo (page, JSON-LD, articles, print pages, llms.txt, PRODUCT.md), never mixed with the old Outlook addresses — schema and Google Business Profile should match. The LINE QR code in `#contact` (`img/line-qr.svg`) is an image of the button's link, so grep cannot find it: a new LINE ID means remaking it with `D:\Riposte\qr.cjs`.
@@ -18,13 +19,14 @@ Every committed file is served as a real URL on jwicconsulting.com, except folde
 | Kind of file | Goes to |
 |---|---|
 | New article | `articles/` |
+| Page of another product (own folder so the URL is `/<product>/`) | `dynamics-365-sales/` · its pictures `img/sales-*`, film `video/sales.*`, share image `img/og/dynamics-365-sales.png` from `.claude/skills/run-promote-site/og-sales.html` · a new product page goes into `PRODUCT_PAGES` in page-checks.mjs, both workflows, `sitemap.xml` and `llms.txt` |
 | Images on the page | `img/` (logo/brand → `img/brand/`, badges and certificates → `img/credentials/`) |
 | Unwatermarked source images | `img/originals/` — gitignored, never commit them to the host |
 | Original certificate PDFs | `credentials/` |
 | CSS shared by several pages | `css/` |
 | Fonts (self-hosted woff2 + `OFL.txt`) | `css/fonts/` — the same set Google Fonts serves; `@font-face` declared at the top of index.html's `<style>` and of `css/article.css` |
 | Full-hero festival scenes (HTML fragments that `index.html` fetches on the festival's dates, see `SEASONS`) | `season/<id>.html`, their pictures in `img/season/` · `robots.txt` keeps `season/` out of search · the lion in `img/season/` is under the Lottie Simple License: the comment with the licence text stays in the file |
-| JS shared by several pages (only `js/article.js` today = cookie bar + GA for articles) | `js/` |
+| JS shared by several pages (only `js/article.js` today = cookie bar + GA for articles and the Sales page) | `js/` |
 | Article share image (og:image) 1200×630 | `img/og/` — made with `node .claude/skills/run-promote-site/og.mjs` |
 | Home page share image (og:image) 1200×630 | `img/og/home.png` — rendered from `.claude/skills/run-promote-site/og-home.html` (command in its header); og.mjs leaves it alone · `img/jh-poster.png` is no longer the share image but must not be deleted (old links still point at it) |
 | Pages + Pages system files (`index.html` `404.html` `CNAME` `_config.yml` `robots.txt` `sitemap.xml` `llms.txt` `favicon.ico` `style.css`, and the print pages `poster.html` `banner.html` `flyer-overview.html` `flyer-implementation.html`) | root — only these; no new root file unless it is a real page |

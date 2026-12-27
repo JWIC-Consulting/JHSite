@@ -12,6 +12,7 @@
 //   7. homepage length on a 390px phone over budget (the demos un-collapsed → 25,000px again)
 //   8. articles without the LINE/phone CTA (except those in NO_CTA) or with fewer than two related links
 //   9. print (A4) longer than the page budget
+//  11. a product page (PRODUCT_PAGES): checks 1, 2, 6 and 7, plus a :root that differs from the homepage's
 //  10. an article in articles/ that #articles on the homepage doesn't link to
 //
 // Run locally:  npm i --no-save --prefix .github/scripts playwright-core && node .github/scripts/page-checks.mjs
@@ -23,6 +24,7 @@ import { chromium } from 'playwright-core';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const MOBILE_LENGTH_BUDGET = 21000; // px at 390×844, TH, demos collapsed (Sep 2026: ~18,700)
 const PRINT_PAGE_BUDGET = 5;        // A4 pages (Sep 2026: 4)
+const PRODUCT_PAGES = { 'dynamics-365-sales/index.html': 9500 }; // each with its own mobile length budget (Dec 2026: see the log line)
 const MIN_TARGET = 24;              // WCAG 2.5.8
 const NAV_MAX = 77;                 // px: one row is 69px, 76px at 601–767px by design (folded menu line); two rows = 114px
 
@@ -123,6 +125,30 @@ for (const width of [320, 390, 768, 1024, 1101, 1280, 1440]) for (const lang of 
     console.log(`  ${where}: page length ${m.H}px`);
   }
   await ctx.close();
+}
+
+// ---- 11: product pages. Thai only, own <style>: the tokens are a copy of the homepage's and must not drift
+const rootOf = src => (src.replace(/\r\n/g, '\n').match(/^  :root \{[\s\S]*?^  \}/m) || [])[0];
+for (const [file, budget] of Object.entries(PRODUCT_PAGES)) {
+  if (rootOf(fs.readFileSync(path.join(ROOT, file), 'utf8')) !== rootOf(html)) fail(file, 'its :root block is not the same as index.html');
+  for (const width of [320, 390, 768, 1024, 1101, 1280, 1440]) {
+    const where = `${file} ${width}px`;
+    const { page, ctx, errors } = await open('/' + file.replace(/index\.html$/, ''), width);
+    if (errors.length) fail(where, 'console errors: ' + errors.join(' | '));
+    const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, H: document.documentElement.scrollHeight, nav: document.querySelector('.topnav').getBoundingClientRect().height,
+      line: !!document.querySelector('#contact a[href*="line.me"]'), tel: !!document.querySelector('#contact a[href^="tel:"]'), og: document.querySelector('meta[property="og:image"]')?.content || '' }));
+    if (m.sw > m.iw) fail(where, `page scrolls sideways (${m.sw}px wide in a ${m.iw}px viewport)`);
+    if (m.nav > NAV_MAX) fail(where, `top bar is ${Math.round(m.nav)}px tall — it wrapped onto a second row (max ${NAV_MAX}px)`);
+    if (width === 390) {
+      const small = await page.evaluate(smallTargets, MIN_TARGET);
+      if (small.length) fail(where, `targets under ${MIN_TARGET}px: ${small.join(' | ')}`);
+      if (m.H > budget) fail(where, `page is ${m.H}px long, budget ${budget}px`);
+      if (!m.line || !m.tel) fail(where, '#contact is missing the LINE or phone link');
+      if (!fs.existsSync(path.join(ROOT, m.og.replace('https://www.jwicconsulting.com', '')))) fail(where, `og:image ${m.og} is not a file in the repo`);
+      console.log(`  ${where}: page length ${m.H}px`);
+    }
+    await ctx.close();
+  }
 }
 
 // ---- 5: #pricing keeps every Thai line inside its box at every phone and desktop width

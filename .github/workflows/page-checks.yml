@@ -13,7 +13,7 @@ jobs:
           node-version: 22
       # ปิดเฉพาะกฎรูปแบบ (เบอร์โทรใน <a>, <tbody>, ความยาว <title>, style inline ของ SVG sprite) ดู .github/htmlvalidate.json
       - name: html-validate
-        run: npx --yes html-validate@11 --config .github/htmlvalidate.json index.html 404.html "articles/*.html"
+        run: npx --yes html-validate@11 --config .github/htmlvalidate.json index.html 404.html "articles/*.html" "dynamics-365-sales/*.html"
 
   browser:
     runs-on: ubuntu-latest
