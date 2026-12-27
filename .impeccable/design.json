@@ -349,7 +349,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": ".section-kicker above every h2. Slate Sage on light grounds, Mist or Editorial Pink on dark."
+        "purpose": ".section-kicker, only where it says what the heading does not (#pricing, #about). Slate Sage on light grounds, Soft Pink on dark."
       }
     },
     "shadows": [

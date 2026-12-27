@@ -567,7 +567,6 @@
   /* Business Central overview */
   /* อยู่ใน #services (แถว 5 เฟส Success by Design ตัดออกแล้ว 1 ต.ค. 2026 — เหลือบล็อกนี้บล็อกเดียว)
      ห่อ div ไว้อีกชั้นโดยตั้งใจ: .wrap ที่เป็นลูกตรงของ #services จะโดน #services > .wrap > .sub (จัดกลาง + nowrap) */
-  #business-central .section-kicker { margin-bottom: 4px; }
   #business-central > .wrap > h3 { margin-bottom: 6px; font-size: clamp(1.45rem, 2vw, 1.85rem); line-height: 1.25; text-wrap: nowrap; }
   @media (max-width: 1080px) { #business-central > .wrap > h3 { text-wrap: balance; } }
   #business-central > .wrap > .sub {
@@ -1065,11 +1064,6 @@
     display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px;
   }
   .credentials-overview .cert-title { margin-bottom: 6px; }
-  .credential-kicker {
-    display: block; margin-bottom: 7px; color: var(--brand-mist);
-    font-family: "Anuphan", sans-serif; font-size: .67rem;
-    font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
-  }
   .credential-overview-copy { max-width: 420px; margin-bottom: 9px; color: #dce8e5; font-size: .9rem; line-height: 1.55; }
   .credential-visuals { display: grid; justify-items: center; align-self: center; gap: 10px; }
   .credential-badges { display: flex; align-items: center; gap: 8px; }
@@ -1399,7 +1393,6 @@
   /* #services: compact section header on mobile */
   @media (max-width: 720px) {
     #services { padding-top: 58px; padding-bottom: 64px; }
-    #services > .wrap > .section-kicker { margin-bottom: 4px; }
     #services > .wrap > h2 { margin-bottom: 8px; font-size: 1.65rem; }
     #services > .wrap > .sub {
       margin-bottom: 24px; font-size: .92rem; line-height: 1.65;
@@ -1983,15 +1976,13 @@
   h2 { font-size: clamp(1.9rem, 2.6vw, 2.5rem); line-height: 1.2; }
   body { background: var(--ui-page); color: var(--ui-ink); }
 
-  .section-kicker,
-  #services > .wrap > .section-kicker,
-  #business-central .section-kicker {
+  .section-kicker {
     font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--ui-muted);
   }
 
-  #services > .wrap > .section-kicker, #services > .wrap > h2, #services > .wrap > .sub,
-  #features > .wrap > .section-kicker, #features > .wrap > h2, #features > .wrap > .sub,
-  #reports > .wrap > .section-kicker, #reports > .wrap > h2, #reports > .wrap > .sub,
+  #services > .wrap > h2, #services > .wrap > .sub,
+  #features > .wrap > h2, #features > .wrap > .sub,
+  #reports > .wrap > h2, #reports > .wrap > .sub,
   #pricing > .wrap > .section-kicker, #pricing > .wrap > h2, #pricing > .wrap > .sub {
     text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;
   }
@@ -2136,7 +2127,6 @@
   /* ---- #billing-flow: Billing Board ที่ลากได้ (ผังกระบวนการเดิมถอดออก 4 ต.ค. 2026 ผู้ใช้: เยิ่นเย้อ) ----
      การ์ดใบเดียวของทั้ง section เหมือน .vs ของ #vat-service — ข้างในแบ่งน้ำหนัก
      ด้วยพื้นอ่อนกับเส้น 1px ไม่มีการ์ดซ้อนการ์ด */
-  #billing-flow > .wrap > .section-kicker,
   #billing-flow > .wrap > h2,
   #billing-flow > .wrap > .sub {
     text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;
@@ -2723,8 +2713,7 @@
   footer span { color: var(--brand-mint); }                                            /* 5.55 (เดิม 4.32) */
 
   /* kicker ชมพูบนพื้นเข้มทุกจุด: #E08CA2 ได้ 4.10–3.16 แล้วแต่จุด → #EFA9BB ได้ 5.38/4.98 */
-  #about .section-kicker,
-  #contact .section-kicker { color: var(--brand-pink-soft); }
+  #about .section-kicker { color: var(--brand-pink-soft); }
 
   /* ---- 1.4.11 Non-text Contrast — ขอบที่ "บอกว่านี่คือปุ่ม" ต้อง 3:1 ----
      เฉพาะ control จริง ๆ ไม่รวมเส้นคั่น/ขอบการ์ดซึ่งไม่ได้ทำหน้าที่ระบุ control */
@@ -2795,7 +2784,6 @@
      การ์ดใบเดียวคุมทั้งส่วน ข้างในไม่มีการ์ดซ้อนการ์ด แบ่งน้ำหนักด้วยพื้นกับเส้น 1px
      burgundy ใช้เป็นเครื่องหมาย "ผิด" อย่างเดียว ปุ่มในส่วนนี้เป็น Deep Teal ทั้งหมด
      เพื่อไม่แย่งความดังจาก CTA burgundy ของหน้า */
-  #vat-service > .wrap > .section-kicker,
   #vat-service > .wrap > h2,
   #vat-service > .wrap > .sub {
     text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;
@@ -3075,12 +3063,11 @@
     .wq-doc.in { animation: none; }
   }
 
-  /* ── #pp36 (Highlight Feature 1) — ภ.พ.36 ของ JHCore ─────────────────────
+  /* ── #pp36 — ภ.พ.36 ของ JHCore ─────────────────────
      ปุ่มขั้น + คำบรรยายแบบ #cost-trace แต่ไม่มีหน้าต่าง BC: ใต้คำบรรยายเป็นฉาก pictograph (เอกสารของขั้นนั้น + สมุดรายวัน 4 ช่วง)
      เทาของ Fluent ไม่ใช้ในส่วนนี้ · ของที่ระบบทำให้ (แบบ ภ.พ.36 รายการใน General Journal และช่วงตอนได้ใบเสร็จในสมุดรายวัน) เป็นสีม่วงตาม DESIGN.md
      ชื่อขึ้นต้น p36- ทุกตัว · ขั้นปัจจุบันใช้ Signing Teal (9.9 บนขาว) ไม่ใช้เบอร์กันดีซึ่งเป็นของปุ่มที่ขอให้กด */
   #pp36 { --p36-on: var(--brand-teal); }
-  #pp36 > .wrap > .section-kicker,
   #pp36 > .wrap > h2 {
     text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;
   }
@@ -3290,11 +3277,10 @@
     .p36-doc { transform: none; }
   }
 
-  /* ── #bot-rate (Highlight Feature 4) — อัตราแลกเปลี่ยนจาก ธปท. ของ JWIC Thai Localization ──
+  /* ── #bot-rate — อัตราแลกเปลี่ยนจาก ธปท. ของ JWIC Thai Localization ──
      มาแทน Cost Traceability 16 ธ.ค. 2026 (ของเดิมอยู่ที่ _plans/shelf/cost-trace)
      การ์ดนิ่ง ไม่มีสคริปต์และไม่มีปุ่มพับบนมือถือ (ผู้ใช้สั่ง: ไม่ต้องมีลูกเล่น แค่ให้เห็นว่ามี key ก็ใช้ได้ทันที)
      ซ้ายคือ 3 ขั้นที่คุณทำ ขวาคืออัตราที่ Job Queue ดึงมาให้ เป็นสีม่วงตาม DESIGN.md เพราะเป็นของที่ระบบทำให้ */
-  #bot-rate > .wrap > .section-kicker,
   #bot-rate > .wrap > h2 {
     text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;
   }
@@ -3439,7 +3425,6 @@
     /* ติดต่อ: เหลือชื่อ + ช่องทาง · section นี้พื้นเข้มตัวหนังสือขาว พื้นไม่พิมพ์ ต้องสลับเป็นตัวเข้ม */
     #contact { break-inside: avoid; }
     #contact, #contact * { color: #10241f !important; }
-    #contact .section-kicker { color: #8E2C46 !important; }
     #contact .contact-grid { display: block; }
     .contact-info { padding: 0 !important; }
     .ci-list { margin-top: 6px; }
@@ -3596,7 +3581,6 @@
 <section id="services" class="alt">
   <div id="business-central">
     <div class="wrap">
-      <p class="section-kicker">Overview</p>
       <h3>Microsoft Dynamics 365 Business Central คืออะไร</h3>
       <p class="sub">ระบบ ERP ของ Microsoft สำหรับธุรกิจ SME <span class="nb">งานขาย</span> จัดซื้อ คลังสินค้า การผลิต <span class="nb">งานโครงการ</span> <span class="nb">งานบริการ</span> และบัญชี บันทึกลงฐานข้อมูล<span class="nb">ชุดเดียว</span> <span class="nb">ทุกแผนก</span>เห็นตัวเลขเดียวกันโดยไม่ต้องส่งไฟล์<span class="nb">ต่อกัน</span> เข้าใช้ผ่านเบราว์เซอร์ด้วยบัญชี <span class="nb">Microsoft 365</span> ชุดเดียวกับ <span class="nb">Outlook และ Teams</span></p>
       <div class="bc-tabs reveal">
@@ -3730,10 +3714,9 @@
 
 <section id="features">
   <div class="wrap">
-    <p class="section-kicker">Built for Thai business</p>
     <h2>JWIC Thai Localization for Business Central</h2>
     <p class="sub">Extension สำหรับ Business Central ที่พัฒนาเพื่อธุรกิจไทยโดยเฉพาะ ครอบคลุมภาษี เอกสาร และงานบัญชีที่ใช้จริงทุกวัน</p>
-    <!-- คำนิยาม Localization ย้ายมาไว้ใต้หัวข้อ — เดิมลอยอยู่เหนือ kicker ผู้อ่านยังไม่รู้ว่ากำลังอยู่ section ไหน
+    <!-- คำนิยาม Localization ย้ายมาไว้ใต้หัวข้อ — เดิมลอยอยู่เหนือหัวข้อ ผู้อ่านยังไม่รู้ว่ากำลังอยู่ section ไหน
          คลิป "Localization คืออะไร" (มีเสียงพากย์ ผู้ใช้เลือกช่องนี้ 21 ต.ค. 2026) ทำแบบคลิป hero: ภาพปก + ปุ่ม ▶ ไม่เล่นเอง กดแล้วเปิด dialog#film-loc
          ไม่ใช้ .clip วนเงียบแบบกล่องนิยามอื่น เพราะคลิปนี้ต้องฟังเสียง · ข้างในห้ามมี b/p เพิ่ม — I18N ['.tip b'] / ['.tip p'] เขียนทับทุกตัวใน .tip
          ไฟล์เว็บ = NVENC re-encode ของ _video/out/appsource-2026-12-19/master-localization.mp4 (ฉบับ 19 ธ.ค. 2026 ไม่มีชื่อ Dynamics 365 และเลขผู้เสียภาษีปลอม ห้าม encode จาก jwic-localization.mp4 ตัวเก่า) ที่ 60 fps เท่า master (ผู้ใช้ย้ำ 21 ต.ค.) · คลิปเปลี่ยน: encode ใหม่แบบเดิม แล้วแก้ความยาวใน aria-label ทั้งไทย (ตรงนี้) และ I18N_ATTR -->
@@ -3855,7 +3838,6 @@
 
 <section id="reports">
   <div class="wrap">
-    <p class="section-kicker">See it in action</p>
     <h2>ตัวอย่างรายงาน</h2>
     <p class="sub">ตัวอย่างรายงานและเอกสารภาษาไทยที่พัฒนาบน Business Central คลิกที่ภาพเพื่อดูขนาดเต็ม</p>
     <div class="slider-wrap reveal">
@@ -3928,12 +3910,11 @@
   </div>
 </section>
 
-<!-- Highlight Feature 1 — ภ.พ.36 (หน้า PP36 Report ของ JHCore) · เดโมปุ่มขั้นแบบ #cost-trace แต่ฉากเป็น pictograph ไม่ใช่ภาพหน้าจอ (ผู้ใช้สั่ง 4 ต.ค. 2026)
+<!-- #pp36 — ภ.พ.36 (หน้า PP36 Report ของ JHCore) · เดโมปุ่มขั้นแบบ #cost-trace แต่ฉากเป็น pictograph ไม่ใช่ภาพหน้าจอ (ผู้ใช้สั่ง 4 ต.ค. 2026)
      ข้อความไทยผ่าน jhthai + /kode-thai · ตัวเลขและข้อความในเดโมวาดจากสคริปต์ #pp36 ข้อความใน HTML ต้องตรงกับ T.th ทุกตัวอักษร
      คลิปจากหน้าจอจริงอยู่ขวากล่องนิยาม แบบ #billing-flow (เลขประจำตัวผู้เสียภาษีบนแบบ ภ.พ.36 ถูกปิดไว้ในคลิป) -->
 <section id="pp36">
   <div class="wrap">
-    <p class="section-kicker" data-p36="kicker">Highlight Feature 1</p>
     <h2 data-p36="h2"><span class="nb">ภ.พ.36</span></h2>
 
     <!-- นิยาม: ตัวครอบเป็น <div> และข้างในเป็น span ทั้งหมด เพราะ I18N ['.tip b'] / ['.tip p'] ของกล่อง Localization เขียนทับทุก b/p ใน .tip -->
@@ -3982,7 +3963,6 @@
 
 <section id="billing-flow" class="alt">
   <div class="wrap">
-    <p class="section-kicker" data-bf="kicker">Highlight Feature 2</p>
     <h2 data-bf="h2">ระบบวางบิล</h2>
     <p class="sub" data-bf="sub">งานวางบิลจบในเส้นเดียวบน Business Central ตั้งแต่ตั้งวันวางบิลรายลูกค้า วางแผนออกใบวางบิลตามรอบ ระบุวันนัดเก็บเงิน ไปจนปิดจบด้วยใบเสร็จรับเงิน โดยไม่ต้องคีย์ซ้ำ</p>
 
@@ -4037,7 +4017,6 @@
 
 <section id="vat-service">
   <div class="wrap">
-    <p class="section-kicker" data-vs="kicker">Highlight Feature 3</p>
     <h2 data-vs="h2">ระบบ VAT Service</h2>
     <p class="sub" data-vs="sub">สร้างข้อมูลลูกค้าและผู้ขายจากเลขประจำตัวผู้เสียภาษี ระบุชื่อ ที่อยู่ สาขา อัตโนมัติ<br>ลดข้อผิดพลาด ถูกต้อง รวดเร็ว</p>
     <!-- นิยามย่อจากหน้าบริการของกรมสรรพากรเอง ใช้กล่อง .tip ชุดเดียวกับ "Localization คืออะไร?"
@@ -4110,11 +4089,10 @@
   </div>
 </section>
 
-<!-- Highlight Feature 4 — อัตราแลกเปลี่ยนจาก ธปท. (ตั้งเวลาที่ BOT Exchange Rate บนหน้า Currencies ได้ Job Queue Entry ที่รันทุกวัน) · คำแปลอยู่ใน I18N
+<!-- #bot-rate — อัตราแลกเปลี่ยนจาก ธปท. (ตั้งเวลาที่ BOT Exchange Rate บนหน้า Currencies ได้ Job Queue Entry ที่รันทุกวัน) · คำแปลอยู่ใน I18N
      อัตราในตาราง = Mid Rate จริงที่ ธปท. ประกาศ 11 ธ.ค. 2026 (app.bot.or.th/BTWS_STAT รายงาน 123) · JPY ประกาศต่อ 100 เยน -->
 <section id="bot-rate" class="alt">
   <div class="wrap">
-    <p class="section-kicker">Highlight Feature 4</p>
     <h2>BOT Exchange Rate API</h2>
     <!-- ตัวครอบเป็น <div> ไม่ใช่ <p> เพราะ I18N ['.tip p'] ของกล่อง Localization เขียนทับทุก p ใน .tip -->
     <div class="tip reveal">
@@ -4285,7 +4263,6 @@
 
 <section id="faq">
   <div class="wrap">
-    <p class="section-kicker">Frequently asked questions</p>
     <h2>คำถามที่พบบ่อย</h2>
     <div class="faq-list">
       <details class="reveal" open>
@@ -4351,7 +4328,6 @@
       </div>
       <div class="about-block credentials-overview">
         <div>
-          <span class="credential-kicker">Verified credentials</span>
           <h3 class="cert-title heading-with-icon">
             <span>Microsoft Credentials</span>
             <span class="heading-icon" aria-hidden="true">
@@ -4395,7 +4371,6 @@
     <div class="credential-gallery" id="credentials">
       <div class="credential-gallery-head">
         <div>
-          <span class="credential-kicker">Proof of expertise</span>
           <h3 class="credential-gallery-title heading-with-icon">
             <span>Microsoft Certifications</span>
             <span class="heading-icon" aria-hidden="true">
@@ -4456,7 +4431,6 @@
 
 <section id="articles" lang="th">
   <div class="wrap">
-    <p class="section-kicker">Knowledge from real projects</p>
     <h2>บทความ</h2>
     <p class="sub">เกร็ดการตั้งค่าและแนวทางทำ Thai Localization บน Business Central จากงานจริง</p>
     <nav class="article-jump" aria-label="กลุ่มบทความ">
@@ -4553,7 +4527,6 @@
 
 <section id="contact" class="alt">
   <div class="wrap">
-    <p class="section-kicker">Let's find the right approach together</p>
     <h2>ปรึกษาแนวทางการวางระบบที่เหมาะกับธุรกิจของคุณ</h2>
     <div class="contact-grid">
       <div class="contact-info">
@@ -5356,7 +5329,6 @@
     ];
 
     const T = {
-      kicker: { th: 'Highlight Feature 3', en: 'Highlight Feature 3' },
       h2: { th: 'ระบบ VAT Service', en: 'VAT Service' },
       defTitle: { th: '💡 VAT Service คืออะไร?', en: '💡 What is the VAT Service?' },
       defBody: { th: "บริการของกรมสรรพากร ใช้ตรวจคู่ค้าก่อนรับใบกำกับภาษีว่า<span class=\"vs-chips\"><span class=\"vs-chip\"><svg class=\"vs-ic\"><use href=\"#vsi-tick\"/></svg>มีตัวตนจริง</span><span class=\"vs-chip\"><svg class=\"vs-ic\"><use href=\"#vsi-tick\"/></svg>จดทะเบียนถูกต้อง</span><span class=\"vs-chip\"><svg class=\"vs-ic\"><use href=\"#vsi-tick\"/></svg>ยังออกใบกำกับภาษีได้</span></span><span class=\"vs-fine\">ทั้งสามข้อเปลี่ยนได้ตลอดเวลา การตรวจก่อนจึงกันการแอบอ้าง · <a href=\"https://www.rd.go.th/42535.html\" target=\"_blank\" rel=\"noopener noreferrer\">ที่มา: กรมสรรพากร</a></span>",
@@ -5613,7 +5585,6 @@
      applyLang เรียก window.renderBillingFlow(lang) แทน */
   (() => {
     const T = {
-      kicker: { th: 'Highlight Feature 2', en: 'Highlight Feature 2' },
       h2: { th: 'ระบบวางบิล', en: 'Billing &amp; Receipt' },
       sub: { th: 'งานวางบิลจบในเส้นเดียวบน Business Central ตั้งแต่ตั้งวันวางบิลรายลูกค้า วางแผนออกใบวางบิลตามรอบ ระบุวันนัดเก็บเงิน ไปจนปิดจบด้วยใบเสร็จรับเงิน โดยไม่ต้องคีย์ซ้ำ',
             en: 'The whole billing run on one line inside Business Central — set each customer’s billing date, plan the notes by cycle, record the collection appointment, and close with the receipt, without re-keying anything.' },
@@ -5849,7 +5820,7 @@
     window.renderBillingFlow('th');
   })();
 
-  /* ---- #pp36 (Highlight Feature 1) — ภ.พ.36 ของ JHCore ------------------------------------
+  /* ---- #pp36 — ภ.พ.36 ของ JHCore ------------------------------------
      ปุ่มขั้นแบบ #cost-trace แต่ไม่วาดหน้า BC: ใต้ปุ่มเป็นฉาก pictograph ของขั้นนั้น (ผู้ใช้สั่ง 4 ต.ค. 2026)
      ตัวอย่างเป็นใบแจ้งหนี้เงินบาท 150,000 บาท (ผู้ใช้เปลี่ยนจาก USD 4 ต.ค. 2026) = ฉากที่ 26 ของ JHCoreTests (ใบแจ้งหนี้เงินบาท 100/7) คูณ 1,500
      เงินบาทไม่มีส่วนต่างอัตราแลกเปลี่ยน: ภาษีในแบบเท่ากับภาษีที่ลงไว้ตอนรับใบแจ้งหนี้ และ Remit PP36 เตรียมรายการบรรทัดเดียว (JHUnrealVATRealizeMgt)
@@ -5884,7 +5855,6 @@
     const tx = (o) => fill(L(o));
 
     const T = {
-      kicker: { th: 'Highlight Feature 1', en: 'Highlight Feature 1' },
       h2: { th: 'ภ.พ.36', en: 'VAT Remittance Return' },
       tipTitle: { th: '💡 ภ.พ.36 คืออะไร?', en: '💡 What is a VAT Remittance Return?' },
       tipBody: { th: 'คือแบบนำส่งภาษีมูลค่าเพิ่มที่คุณยื่นแทนผู้ให้บริการต่างประเทศ สำหรับบริการที่ทำในต่างประเทศแต่ใช้ในประเทศไทย เช่น เช่าเครื่องจักร หรือจ้างที่ปรึกษา'

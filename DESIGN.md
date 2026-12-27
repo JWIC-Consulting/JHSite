@@ -136,17 +136,17 @@ Warmth comes from two places only. The ivory paper of the hero (`#EFEFE9`) and t
 A deep-teal institutional family carried on warm ivory paper, interrupted by a single burgundy that belongs to actions alone.
 
 ### Primary
-- **Burgundy Seal** (`#A63A56`): the only color a visitor is invited to press. Every `.cta`, the nav's contact button, the `#services` kicker, the hero's accented phrase, the text-selection highlight, and the focus outline. It appears nowhere decorative.
+- **Burgundy Seal** (`#A63A56`): the only color a visitor is invited to press. Every `.cta`, the nav's contact button, the hero's accented phrase, the text-selection highlight, and the focus outline. It appears nowhere decorative.
 - **Deep Burgundy** (`#7D2440`): the pressed and hovered state of the above. Never a resting fill.
 
 ### Secondary
 - **Deep Teal** (`#012F2A`): the institution. The section ground of `#contact`, the language-toggle active state, the hero's quarter-round block, and the darkest stop of every teal gradient. This is the color of the practice itself.
 - **Signing Teal** (`#014A41`): one step up from Deep Teal, used for the `#services` heading and for hover states on dark surfaces.
 - **Jade** (`#417771`): the mid-tone workhorse — hero proof-list bullets, the fourth Success-by-Design phase.
-- **Sage** (`#739B97`) and **Mist** (`#A6C0BD`): the pale end of the teal ramp. Sage closes the progress gradient and fills the fifth phase; Mist carries kickers on dark grounds.
+- **Sage** (`#739B97`) and **Mist** (`#A6C0BD`): the pale end of the teal ramp. Sage closes the progress gradient and fills the fifth phase; Mist carries small labels on dark grounds.
 
 ### Tertiary
-- **Editorial Pink** (`#E08CA2`) and **Deep Rose** (`#C25470`): burgundy's quieter relatives. The hero tagline, the contact arrow, the `.tip` left rule. They signal "this is an aside" without spending an action color. Neither reaches 4.5:1 on the deep-teal grounds, so on dark they hand off to **Soft Pink** (`#EFA9BB`, 5.38:1 on Signing Teal), which carries every kicker in `#about` and `#contact`.
+- **Editorial Pink** (`#E08CA2`) and **Deep Rose** (`#C25470`): burgundy's quieter relatives. The hero tagline, the contact arrow, the `.tip` left rule. They signal "this is an aside" without spending an action color. Neither reaches 4.5:1 on the deep-teal grounds, so on dark they hand off to **Soft Pink** (`#EFA9BB`, 5.38:1 on Signing Teal), which carries the `#about` kicker.
 - **Microsoft Stage Hues** (`#0078D4` blue, `#498205` green, `#008272` teal, `#0078A8` cyan, `#9A6700` gold): the five Success by Design phase labels in `#services`, and nothing else. They are a quotation from Microsoft, so they are used at Microsoft's values.
 
 ### Neutral
@@ -188,7 +188,7 @@ A deep-teal institutional family carried on warm ivory paper, interrupted by a s
 - **Headline** (500, `clamp(1.9rem, 2.6vw, 2.5rem)`, 1.2, -0.025em): every section `h2`. Four sections (`#services`, `#features`, `#reports`, `#pricing`) center their heading block at `max-width: 720px`; the rest are left-aligned.
 - **Title** (500, 1.08rem, -0.025em): card and feature-panel `h3`.
 - **Body** (400, 18px, 1.7, Sarabun): all running copy, Thai and English. Descriptions inside cards drop to 0.95rem and keep weight 400.
-- **Label** (600, 12px, 0.08em): `.section-kicker` above every `h2`, in Slate Sage on light grounds, Mist or Soft Pink on dark.
+- **Label** (600, 12px, 0.08em): `.section-kicker`, in Slate Sage on light grounds, Soft Pink on dark. Only two sections carry one, because it says what their heading does not: `#pricing` (Transparent Pricing) and `#about` (Your implementation partner). See the kicker line under Don't.
 
 ### Named Rules
 
@@ -202,7 +202,7 @@ A deep-teal institutional family carried on warm ivory paper, interrupted by a s
 
 A single 1180px container (`.wrap`) with 28px gutters, holding a 13-section vertical scroll under a sticky nav. Sections are 72px tall in padding. Anchored jumps land the section's top edge exactly under the 69px bar: `html { scroll-padding-top: 69px }`, `section { scroll-margin-top: 0 }`, and the nav's click handler measures the real `.topnav` height instead of assuming one. Links from the articles (`/#pricing`, `/#contact`) land in the same place as a nav click.
 
-**Section order (16 Dec 2026) puts the demos before the price and the contact block last:** hero → `#services` → `#features` → `#reports` → `#pp36` → `#billing-flow` → `#vat-service` → `#bot-rate` → `#pricing` → `#faq` → `#about` → `#articles` → `#contact`. The four after `#reports` run Highlight Feature 1–4 in that order. A phone reaches the demos at ~4,600px and the prices at ~9,700px (the owner moved `#pricing` below the demos on 13 Dec 2026). `#contact` sits just above the footer, the way most company sites close (28 Nov 2026). It is ~17,600px down on a phone, but nobody has to scroll there: the nav's contact button, the hero's primary button, every `ปรึกษาฟังก์ชันนี้` link and each price card's CTA jump to it.
+**Section order (16 Dec 2026) puts the demos before the price and the contact block last:** hero → `#services` → `#features` → `#reports` → `#pp36` → `#billing-flow` → `#vat-service` → `#bot-rate` → `#pricing` → `#faq` → `#about` → `#articles` → `#contact`. The four after `#reports` are the feature demos; their headings carry no number. A phone reaches the demos at ~4,600px and the prices at ~9,700px (the owner moved `#pricing` below the demos on 13 Dec 2026). `#contact` sits just above the footer, the way most company sites close (28 Nov 2026). It is ~17,600px down on a phone, but nobody has to scroll there: the nav's contact button, the hero's primary button, every `ปรึกษาฟังก์ชันนี้` link and each price card's CTA jump to it.
 
 Content grids are `repeat(auto-fit, minmax(260px, 1fr))` at 22px gaps — the column count is a consequence of width, not a fixed number. `#articles` (October 2026) is grouped by reader instead: one white card per group (`#articles-erp`, `#articles-tax`, `#articles-cost`), each article a title-only row. Above 981px the groups share one auto-fit row (3 groups, 3 columns); below it they stack under a row of jump chips, and each group id doubles as a link to send in LINE. A group shows at most `data-cap` (4) rows and the script folds the rest behind a "ดูอีก N บทความ" button — without JS every row shows. Adding an article is one `<li>`; `page-checks` fails if a file in `articles/` has no row. The hero is the one bespoke grid: `1.15fr .85fr` at 56px, collapsing to a single column at 900px.
 
@@ -317,7 +317,7 @@ The ghost **Cookie settings** button (`#cookie-manage`) reopens the consent bar 
 One sentence and two buttons on one row: "เราขอใช้คุกกี้วิเคราะห์ (Google Analytics) เพื่อปรับปรุงเว็บไซต์ ปฏิเสธได้โดยไม่กระทบการใช้งาน" · Accept (Deep Teal fill) · Reject (ghost). 74px tall on a 390px phone in both languages (it was 196px with a title and a second sentence). It used to keep both hero buttons above the fold on first load; since the hero clip moved above the headline on phones (October 2026) the buttons sit just below it, so keep the bar this short rather than let it cover more of the hero. Pinned 24px from the bottom-right at 760px wide max on desktop; 8px from the edges below 760px.
 
 ### Demo Toggle (≤760px)
-The three demo sections (`#pp36`, `#billing-flow`, `#vat-service`) keep their kicker, heading, and intro on phones, but the demo itself sits behind a full-width ghost button, **ดูการนำเสนอ** / **ซ่อนการนำเสนอ**, with a chevron that flips like the Claim Accordion's. The toggles are `hidden` in the markup and only revealed by script below 760px, so without JavaScript, and on every wider screen, the demos show in full exactly as before. Each demo's footnote lives inside the collapsible part, because it describes buttons you cannot see while the demo is closed. Closing a demo scrolls its section back to the top. `#bot-rate` has no demo and no toggle: the owner wanted a plain card, three steps on the left and the rates the Job Queue brings in on the right.
+The three demo sections (`#pp36`, `#billing-flow`, `#vat-service`) keep their heading and intro on phones, but the demo itself sits behind a full-width ghost button, **ดูการนำเสนอ** / **ซ่อนการนำเสนอ**, with a chevron that flips like the Claim Accordion's. The toggles are `hidden` in the markup and only revealed by script below 760px, so without JavaScript, and on every wider screen, the demos show in full exactly as before. Each demo's footnote lives inside the collapsible part, because it describes buttons you cannot see while the demo is closed. Closing a demo scrolls its section back to the top. `#bot-rate` has no demo and no toggle: the owner wanted a plain card, three steps on the left and the rates the Job Queue brings in on the right.
 
 ### Print
 Printing is for handing the offer to someone else, so `@media print` keeps the hero headline, the five phases and the Business Central overview text, every feature panel (the tabs are unfolded into a two-column list without the photos), the three price cards side by side on their own page with their details opened and the exclusion note, then the contact block and the footer's legal line: four A4 pages. Everything interactive or decorative is dropped — nav links, floating buttons, consent bar, demos, the report carousel, FAQ, `#about`, `#articles`. Dark grounds are re-inked dark-on-white, the Deep Teal plan banners keep their fill (`print-color-adjust: exact`), and `#pricing` lets Thai wrap normally, because the screen's nowrap-plus-`<wbr>` mechanism is tuned to screen widths.
@@ -399,6 +399,7 @@ The page opens with what the first screen needs; everything else waits until it 
 ### Don't:
 - **Don't** open a second `:root` block. Six of them used to stack here, each overriding the last, until they were merged into one on 2026-09-23. A later block silently beats an earlier one, which is how a contrast fix can die unnoticed.
 - **Don't** give the legacy aliases (`--navy`, `--ink`, `--text`, `--muted`, `--accent`, `--cyan`, `--mint`, `--line`) their own colors again. They exist so the oldest rules keep working, and they point into the brand family. New rules use `--brand-*` or `--ui-*` directly.
+- **Don't** put a kicker above a heading unless it states a fact the heading and the line under it leave out. Twelve went on 27 Dec 2026 (owner's call): section numbers (Highlight Feature 1 to 4), stock labels (Overview, See it in action) and English repeats of the Thai heading or intro. A label over every heading is also what makes a page look machine-made.
 - **Don't** put a gradient on a button. `.cta` strips `background-image` with `!important` precisely because earlier layers added them.
 - **Don't** let a button lift or glow on hover. Background change only, 125ms.
 - **Don't** spend burgundy on anything that isn't asking for a click.
