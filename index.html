@@ -3231,8 +3231,15 @@
     font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ui-muted);
   }
   .p36-nm { font-family: "Anuphan", sans-serif; font-size: .88rem; font-weight: 600; line-height: 1.35; }
-  .p36-step::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; background: transparent; }
-  .p36-step.on { border-color: var(--p36-on); }
+  .p36-step::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; background: transparent; transform-origin: 0 50%; }
+  /* กรอบของขั้นที่เลือกอยู่บน ::before แล้วเลื่อนไปขั้นถัดไป (slideTab) ขั้นที่ผ่านแล้วได้เครื่องหมายถูก */
+  .p36-step.on::before { content: ""; position: absolute; inset: 0; border-radius: 2px; background: rgba(1, 74, 65, .06); box-shadow: 0 0 0 1px var(--p36-on); pointer-events: none; }
+  .p36-ok { position: absolute; top: 9px; right: 9px; width: 16px; height: 16px; stroke-width: 2.6; color: var(--brand-jade); visibility: hidden; }
+  .p36-step.done .p36-ok { visibility: visible; }
+  /* กำลังเล่น: ขั้นที่เล่นอยู่มีปุ่มหยุดในตัว เพราะปุ่มใหญ่อาจเลื่อนพ้นจอไปแล้ว */
+  .p36-ok.stop { width: 13px; height: 13px; fill: currentColor; stroke: none; color: var(--p36-on); }
+  .p36.playing .p36-step.on .p36-ok.stop { visibility: visible; }
+  .p36-step.done .p36-ok.stop { visibility: hidden; }
   .p36-step.on::after { background: var(--p36-on); }
   .p36-step.on .p36-lv { color: var(--p36-on); }
   .p36-step.done .p36-nm { color: var(--ui-muted); }
@@ -3352,7 +3359,7 @@
   }
   @media (max-width: 900px) {
     .p36-top { padding: 18px; }
-    .p36-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .p36-step { padding-left: 8px; padding-right: 8px; }
     .p36-narr { margin-left: 18px; margin-right: 18px; }
     .p36-scene { margin: 0 18px 18px; }
   }
@@ -3362,12 +3369,20 @@
        ไม่กันความสูงเท่าใบที่ยาวสุด ไม่งั้นมีช่องโล่งกลางการ์ด (ส่วนที่เปลี่ยนสูงอยู่ท้ายการ์ด ข้างบนไม่ขยับ) */
     .p36-led { order: -1; }
     .p36-doc:not(.on) { display: none; }
+    /* ช่วงที่ยังไม่ถึงไม่จองที่ สมุดรายวันยาวขึ้นทีละช่วง ขั้น คำบรรยาย และยอดที่กำลังลงบัญชีจึงอยู่ในจอเดียวกันตอนเล่น */
+    .p36-grp.pend { display: none; }
   }
   @media (max-width: 600px) {
     .p36-head { margin-bottom: 14px; }
     .p36-play { width: 100%; justify-content: center; }
-    .p36-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .p36-pic { width: 24px; height: 24px; }
+    /* ห้าขั้นอยู่แถวเดียว เห็นกรอบเลื่อนจากขั้น 1 ไป 2 ไป 3 · ชื่อขั้นอยู่ในคำบรรยายข้างล่าง ปุ่มเก็บไว้ให้โปรแกรมอ่านหน้าจอ */
+    .p36-steps { gap: 6px; }
+    .p36-step { justify-items: center; text-align: center; padding: 9px 2px 10px; }
+    .p36-lv { letter-spacing: 0; white-space: nowrap; }
+    .p36-step::after { left: 6px; right: 6px; }
+    .p36-nm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .p36-pic { width: 24px; height: 24px; margin-bottom: 2px; }
+    .p36-ok { top: 3px; right: 3px; width: 13px; height: 13px; stroke-width: 3; }
     .p36-narr > * { grid-template-columns: minmax(0, 1fr); }
     /* จอแคบไม่มีคอลัมน์ซ้าย: รูปไปอยู่หน้าป้ายขั้นในแถวเดียวกัน แบบ #cost-trace */
     .p36-narr-lv { grid-row: auto; padding-top: 0; display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
@@ -4114,11 +4129,11 @@
       <symbol id="p36i-stop" viewBox="0 0 24 24"><path d="M17 4h-10a3 3 0 0 0 -3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3 -3v-10a3 3 0 0 0 -3 -3z"/></symbol>
       <symbol id="p36i-tick" viewBox="0 0 24 24"><path pathLength="1" d="M5 12l5 5l10 -10"/></symbol>
       <!-- ภาพประจำขั้นจาก Tabler: invoice = file-invoice, pay = cash-banknote-move, form = checklist, rd = building-bank, remit = receipt -->
-      <symbol id="p36i-invoice" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 7l1 0"/><path d="M9 13l6 0"/><path d="M13 17l2 0"/></symbol>
-      <symbol id="p36i-pay" viewBox="0 0 24 24"><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M12 18h-7a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v4.5"/><path d="M18 12h.01"/><path d="M6 12h.01"/><path d="M16 19h6"/><path d="M19 16l3 3l-3 3"/></symbol>
-      <symbol id="p36i-form" viewBox="0 0 24 24"><path d="M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8"/><path d="M14 19l2 2l4 -4"/><path d="M9 8h4"/><path d="M9 12h2"/></symbol>
-      <symbol id="p36i-rd" viewBox="0 0 24 24"><path d="M3 21l18 0"/><path d="M3 10l18 0"/><path d="M5 6l7 -3l7 3"/><path d="M4 10l0 11"/><path d="M20 10l0 11"/><path d="M8 14l0 3"/><path d="M12 14l0 3"/><path d="M16 14l0 3"/></symbol>
-      <symbol id="p36i-remit" viewBox="0 0 24 24"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/></symbol>
+      <symbol id="p36i-invoice" viewBox="0 0 24 24"><path pathLength="1" d="M14 3v4a1 1 0 0 0 1 1h4"/><path pathLength="1" d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path pathLength="1" d="M9 7l1 0"/><path pathLength="1" d="M9 13l6 0"/><path pathLength="1" d="M13 17l2 0"/></symbol>
+      <symbol id="p36i-pay" viewBox="0 0 24 24"><path pathLength="1" d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path pathLength="1" d="M12 18h-7a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v4.5"/><path pathLength="1" d="M18 12h.01"/><path pathLength="1" d="M6 12h.01"/><path pathLength="1" d="M16 19h6"/><path pathLength="1" d="M19 16l3 3l-3 3"/></symbol>
+      <symbol id="p36i-form" viewBox="0 0 24 24"><path pathLength="1" d="M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8"/><path pathLength="1" d="M14 19l2 2l4 -4"/><path pathLength="1" d="M9 8h4"/><path pathLength="1" d="M9 12h2"/></symbol>
+      <symbol id="p36i-rd" viewBox="0 0 24 24"><path pathLength="1" d="M3 21l18 0"/><path pathLength="1" d="M3 10l18 0"/><path pathLength="1" d="M5 6l7 -3l7 3"/><path pathLength="1" d="M4 10l0 11"/><path pathLength="1" d="M20 10l0 11"/><path pathLength="1" d="M8 14l0 3"/><path pathLength="1" d="M12 14l0 3"/><path pathLength="1" d="M16 14l0 3"/></symbol>
+      <symbol id="p36i-remit" viewBox="0 0 24 24"><path pathLength="1" d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2"/></symbol>
     </defs></svg>
 
     <button class="demo-toggle" type="button" aria-expanded="false" aria-controls="p36-demo" hidden><span class="dt-open">ดูการนำเสนอ</span><span class="dt-close">ซ่อนการนำเสนอ</span></button>
@@ -6487,10 +6502,10 @@
       if (d === 'inv') return '<div class="p36-paper" lang="en"><span class="p36-paper-h">INVOICE</span>'
         + '<span class="p36-paper-from"><span class="p36-paper-co">Overseas Supplier Pte. Ltd.</span>Singapore</span>'
         + '<span class="p36-paper-ln"><span>Consulting services</span><span>THB ' + FIG.base + '</span></span>'
-        + '<span class="p36-paper-ft"><span>Date 15 Sep 2026</span><span>Total THB ' + FIG.base + '</span></span></div>';
+        + '<span class="p36-paper-ft"><span>Date 15 Sep 2026</span><span>Total THB <span class="p36-amt">' + FIG.base + '</span></span></span></div>';
       // ใบจ่ายเงินกับใบกรมสรรพากรเป็นของที่คุณทำเอง: พื้นขาว ตัวเลขขนาดบรรทัด ไม่แย่งจุดเด่น (ช่วงตอนได้ใบเสร็จในสมุดรายวัน)
       if (d === 'pay') return '<div class="p36-jnl p36-jnl-plain"><span class="p36-doc-h">Payment Journal</span>'
-        + '<span class="p36-jnl-ln"><span>' + tx(T.payTo) + '</span><span class="p36-num">' + FIG.base + '</span></span>'
+        + '<span class="p36-jnl-ln"><span>' + tx(T.payTo) + '</span><span class="p36-num p36-amt">' + FIG.base + '</span></span>'
         + '<span class="p36-chips"><span class="p36-chip">PP36 Report · To Remit</span></span></div>';
       // ข้อความในหัวแบบกับบรรทัดติ๊ก (flex) ห่อ span ไว้ทั้งก้อน ไม่งั้น .nb ที่ nbw() ใส่กลายเป็นชิ้น flex แยกออกมา
       if (d === 'form') return nbw('<div class="p36-form" lang="th"><span class="p36-form-h"><span class="p36-form-no">ภ.พ.36</span><span>แบบนำส่งภาษีมูลค่าเพิ่ม</span></span>'
@@ -6498,15 +6513,15 @@
         + '<span class="p36-form-f"><span class="p36-form-l">วัน เดือน ปี ที่จ่ายเงิน</span>30 กันยายน 2569</span>'
         + '<span class="p36-form-t">' + tick + '<span>ให้บริการในต่างประเทศและใช้บริการในราชอาณาจักร</span></span>'
         + '<span class="p36-form-t">' + tick + '<span>จ่ายเงินชำระราคาสำหรับ ม.40(2)</span></span>'
-        + '<span class="p36-form-b"><span>1. จำนวนเงินที่จ่าย</span><span class="p36-num">' + FIG.base + '</span></span>'
-        + '<span class="p36-form-b"><span>2. จำนวนเงินภาษีมูลค่าเพิ่มที่ต้องนำส่ง</span><span class="p36-num">' + FIG.vat + '</span></span>'
+        + '<span class="p36-form-b"><span>1. จำนวนเงินที่จ่าย</span><span class="p36-num p36-amt">' + FIG.base + '</span></span>'
+        + '<span class="p36-form-b"><span>2. จำนวนเงินภาษีมูลค่าเพิ่มที่ต้องนำส่ง</span><span class="p36-num p36-amt">' + FIG.vat + '</span></span>'
         + '<span class="p36-form-w">(' + FIG.words + ')</span></div>');
       if (d === 'rd') return '<div class="p36-jnl p36-jnl-plain"><span class="p36-doc-h">' + tx(T.rdH) + '</span>'
-        + '<span class="p36-jnl-ln"><span>' + tx(T.rdPaid) + '</span><span class="p36-num">' + FIG.vat + '</span></span>'
+        + '<span class="p36-jnl-ln"><span>' + tx(T.rdPaid) + '</span><span class="p36-num p36-amt">' + FIG.vat + '</span></span>'
         + '<span class="p36-chips"><span class="p36-chip">' + tx(T.rdDue) + '</span><span class="p36-chip p36-chip-ok">' + tx(T.rdRcpt) + '</span></span></div>';
       // ใบแจ้งหนี้เงินบาท: Remit PP36 ได้รายการบรรทัดเดียว (ไม่มีบรรทัดส่วนต่างอัตราแลกเปลี่ยน)
       return '<div class="p36-jnl"><span class="p36-doc-h">General Journal</span>'
-        + '<span class="p36-jnl-ln"><span>Input VAT</span><span class="p36-num">' + FIG.vat + '</span></span>'
+        + '<span class="p36-jnl-ln"><span>Input VAT</span><span class="p36-num p36-amt">' + FIG.vat + '</span></span>'
         + '<span class="p36-chips"><span class="p36-chip p36-chip-ok">Status · Remitted</span></span></div>';
     }
 
@@ -6533,39 +6548,60 @@
     }
 
     let cur = -1, timer = 0;
-    // ขั้นแบบ ภ.พ.36: ยอดจ่ายกับยอดภาษีลอยจากสมุดรายวันลงช่อง 1 และ 2 ตัวเลขในแบบจึงเห็นที่มา · เปลี่ยนขั้นกลางทาง = เลิก แบบเต็มครบทันที
-    let flight = [];
-    function land() { flight.forEach((x) => x.cancel ? x.cancel() : x.remove()); flight = []; }
-    function fly(scene) {
-      const doc = scene.querySelector('[data-doc="form"]'), rise = new DOMMatrix(getComputedStyle(doc).transform).m42;
-      const text = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
-      const boxes = [...doc.querySelectorAll('.p36-form-b > .p36-num')], words = doc.querySelector('.p36-form-w'), start = 350, each = 750;
-      ['[data-k="g2b"] .p36-cr', '[data-k="g1d"] .p36-cr'].forEach((sel, k) => {
-        const f = document.createElement('span'), box = boxes[k], a = text(scene.querySelector(sel)), b = text(box), delay = start + k * (each + 150);
-        f.className = 'p36-num p36-fly'; f.setAttribute('aria-hidden', 'true'); f.textContent = box.textContent; f.style.fontSize = getComputedStyle(box).fontSize;
+    // ทุกขั้นเล่าด้วยยอดเงินที่เดินทาง เห็นว่าตัวเลขแต่ละที่มาจากไหน: hop = [จาก, ไป] เลขล้วน = ยอดในเอกสารของขั้น, g.. = ยอดในสมุดรายวัน
+    // then = สิ่งที่ตามมาหลังยอดถึงที่ ทีละอย่าง · เปลี่ยนขั้นกลางทาง = เลิก ทุกอย่างแสดงครบทันที
+    const ln = (k) => '[data-k="' + k + '"]';
+    const MOVES = {
+      inv: { hop: [[0, 'g1a']], then: [ln('g1b'), ln('g1c'), ln('g1d')] },
+      pay: { hop: [['g1b', 0], [0, 'g2a']], then: [ln('g2b'), '.on .p36-chip'] },
+      form: { hop: [['g2b', 0], ['g1d', 1]], then: ['.p36-form-w'] },
+      rd: { hop: [['g1d', 0], [0, 'g3a']], then: [ln('g3b'), '.on .p36-chip', '.on .p36-chip-ok'] },
+      jnl: { hop: [['g1c', 0], [0, 'g4a']], then: [ln('g4b'), '.p36-gn', '.on .p36-chip'] }
+    };
+    const scene = byId('p36-scene');
+    const amt = (at) => typeof at === 'number' ? scene.querySelectorAll('.p36-doc.on .p36-amt')[at] : scene.querySelector(ln(at) + ' > :is(.p36-dr, .p36-cr):not(:empty)');
+    // ยอดที่ต้องเห็นตอนถึงที่: ช่อง 1 ของแบบ หรือบรรทัดแรกที่ลงบัญชี
+    const goal = (doc) => { const h = MOVES[doc].hop; return amt(doc === 'form' ? 0 : h[h.length - 1][1]); };
+    let flight = [], arm = () => {};
+    function land() { flight.forEach((x) => x.cancel ? x.cancel() : x.remove()); flight = []; arm = () => {}; }
+    // ระหว่างรอหน้าเลื่อนเข้าที่ ซ่อนยอดที่กำลังจะเดินทางไว้ก่อน ไม่งั้นเห็นแล้วหายไป
+    function veil(duration) {
+      const m = MOVES[STEPS[cur].doc];
+      [...m.hop.map((h) => amt(h[1])).map((el) => el.closest('.p36-ln') || el), ...m.then.map((q) => scene.querySelector(q))].forEach((el) => flight.push(el.animate([{ opacity: 0 }, { opacity: 0 }], { duration })));
+    }
+    function fly(name) {
+      const doc = scene.querySelector('.p36-doc.on'), rise = new DOMMatrix(getComputedStyle(doc).transform).m42, each = 750;
+      const text = (el) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return { left: b.left, width: b.width, top: b.top - (doc.contains(el) ? rise : 0) }; };
+      const later = (el, delay) => flight.push(el.animate([{ opacity: 0 }, { opacity: 0, offset: delay / (delay + 300) }, { opacity: 1 }], { duration: delay + 300 }));
+      let t = 350;
+      MOVES[name].hop.forEach(([from, to]) => {
+        const f = document.createElement('span'), end = amt(to), a = text(amt(from)), b = text(end), line = end.closest('.p36-ln');
+        f.className = 'p36-num p36-fly'; f.setAttribute('aria-hidden', 'true'); f.textContent = end.textContent; f.style.fontSize = getComputedStyle(end).fontSize;
         scene.append(f);
-        const own = text(f), x = b.left - own.left, y = b.top - rise - own.top;
-        flight.push(f, f.animate([
-          { opacity: 1, transform: 'translate(' + (a.left - own.left) + 'px,' + (a.top - own.top) + 'px) scale(' + a.width / b.width + ')' },
-          { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px)' }], { delay, duration: each, easing: 'cubic-bezier(.2,.75,.2,1)' }),
-          box.animate([{ opacity: 0 }, { opacity: 0 }], { duration: delay + each }),
-          box.parentElement.animate([{ backgroundColor: '#FDF4E0' }, { backgroundColor: '#fff' }], { delay: delay + each, duration: 600, easing: 'ease' }));
+        const own = text(f), put = (r, k) => 'translate(' + (r.left - own.left) + 'px,' + (r.top - own.top) + 'px) scale(' + k + ')';
+        flight.push(f, f.animate([{ opacity: 1, transform: put(a, a.width / own.width) }, { opacity: 1, transform: put(b, b.width / own.width) }], { delay: t, duration: each, easing: 'cubic-bezier(.2,.75,.2,1)' }),
+          end.animate([{ opacity: 0 }, { opacity: 0 }], { duration: t + each }),
+          (end.closest('.p36-form-b') || end).animate([{ backgroundColor: '#FDF4E0', offset: 0 }], { delay: t + each, duration: 600, easing: 'ease' }));
+        if (line) later(line.firstElementChild, t);
+        t += each + 150;
       });
-      const all = start + each * 2 + 150;
-      flight.push(words.animate([{ opacity: 0 }, { opacity: 0, offset: all / (all + 300) }, { opacity: 1 }], { duration: all + 300 }));
+      MOVES[name].then.forEach((q, k) => later(scene.querySelector(q), t + k * 220));
       flight[flight.length - 1].onfinish = land;
     }
     function show(i, redraw) {
       land();
+      const back = i < cur, move = !redraw && !reducePageMotion.matches, was = stepsEl.querySelector('.on');
       cur = i;
-      stepsEl.querySelectorAll('button').forEach((b, k) => {
+      const mark = () => stepsEl.querySelectorAll('button').forEach((b, k) => {
+        if (move && k < i && !b.classList.contains('done')) ink(b.querySelector('.p36-ok'));
         b.classList.toggle('on', k === i);
         b.classList.toggle('done', k < i);
         if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
-      byId('p36-narr-now').innerHTML = narrHTML(i);
+      if (move && was && i >= 0) slideTab(was, stepsEl.querySelector('[data-i="' + i + '"]'), mark); else mark();
+      const now = byId('p36-narr-now');
+      now.innerHTML = narrHTML(i);
       const s = STEPS[i];
-      const scene = byId('p36-scene');
       scene.querySelectorAll('.p36-doc').forEach((el) => {
         const on = el.dataset.doc === (s ? s.doc : 'inv');
         if (on && !el.classList.contains('on')) el.querySelectorAll('.p36-form-t .p36-ic').forEach((t, k) => ink(t, 300 + k * 160));
@@ -6574,20 +6610,43 @@
       const led = scene.querySelector('.p36-led');
       led.querySelectorAll('.p36-grp[data-from]').forEach((g) => g.classList.toggle('pend', i < +g.dataset.from));
       led.querySelectorAll('[data-k]').forEach((el) => el.classList.toggle('hi', !!s && s.hi.includes(el.dataset.k)));
-      if (s && s.doc === 'form' && !redraw && !reducePageMotion.matches) {
-        // มือถือแบบ ภ.พ.36 อยู่ใต้จอ: ออกตัวตอนช่อง 1 โผล่ จึงได้เห็น
-        const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { land(); fly(scene); } });
-        flight = [{ cancel: () => seen.disconnect() }];
-        seen.observe(scene.querySelector('.p36-form-b > .p36-num'));
-      }
+      if (!s || !move) return;
+      const come = { duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)' };
+      now.animate([{ opacity: 0, transform: 'translateX(' + (back ? -18 : 18) + 'px)' }, { opacity: 1, transform: 'none' }], come);
+      ink(now.querySelector('.p36-narr-pic'), 120);
+      scene.querySelector('.p36-doc.on').animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], come);
+      // ยอดออกเดินทางเมื่อปลายทางอยู่ในจอ มือถือจึงไม่เล่นจบไปนอกจอ
+      const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { land(); fly(s.doc); } }, { rootMargin: '0px 0px -28px' });
+      flight = [{ cancel: () => seen.disconnect() }];
+      arm = () => seen.observe(goal(s.doc));
+    }
+    // ระหว่างเล่น: แถบใต้ขั้นเดินตามเวลาของขั้น และพาหน้าเลื่อนตามเฉพาะตอนที่ฉากไม่พอดีจอ (มือถือ) เริ่มที่ขั้นกับคำบรรยาย แล้วลงไปหายอด
+    // ผู้ใช้แตะ เลื่อน หรือกดแป้นเอง = เลิกพา จนกว่าจะกดเล่นใหม่
+    let clock, walk = 0, guided = false;
+    function halt() { clearTimeout(walk); if (clock) clock.cancel(); clock = null; }
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((e) => window.addEventListener(e, () => { guided = false; }, { passive: true }));
+    function pace() {
+      halt();
+      if (reducePageMotion.matches) return;
+      try { clock = stepsEl.querySelector('.on').animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: STEPS[cur].ms, pseudoElement: '::after' }); } catch {}
+      if (!guided) { arm(); return; }
+      const top = stepsEl.getBoundingClientRect().top - document.querySelector('.topnav').getBoundingClientRect().bottom - 12;
+      // เลื่อนกลับขึ้นมาให้เสร็จก่อน ยอดจึงไม่ออกเดินทางตอนกำลังพ้นจอ
+      const go = Math.abs(top) > 1 && (top < 0 || scene.getBoundingClientRect().bottom > innerHeight);
+      if (go) { scrollPageTo(window.scrollY + top); veil(700); }
+      const armed = arm; setTimeout(() => armed === arm && arm(), go ? 560 : 0);
+      walk = setTimeout(() => {
+        if (guided && goal(STEPS[cur].doc).getBoundingClientRect().bottom > innerHeight - 12) scrollPageTo(window.scrollY + scene.getBoundingClientRect().bottom - innerHeight + 16);
+      }, 2600);
     }
     function syncPlay() {
+      card.classList.toggle('playing', !!timer);
       byId('p36-play').innerHTML = ic(timer ? 'stop' : 'play') + '<span>' + L(timer ? T.stop : T.play) + '</span>';
     }
-    function stopPlay() { if (!timer) return; clearTimeout(timer); timer = 0; syncPlay(); }
+    function stopPlay() { if (!timer) return; clearTimeout(timer); timer = 0; halt(); syncPlay(); }
     function next() {
       if (cur >= STEPS.length - 1 || !card.offsetWidth || document.hidden) { stopPlay(); return; }
-      show(cur + 1);
+      show(cur + 1); pace();
       timer = setTimeout(next, STEPS[cur].ms);
     }
     // ปุ่มขั้นสร้างครั้งเดียวต่อภาษา ระหว่างเล่นแค่สลับคลาส · สลับภาษาแล้วคืน focus ให้ปุ่มขั้นเดิม
@@ -6596,7 +6655,7 @@
       const keep = f && f.closest && f.closest('#p36-steps button') ? f.dataset.i : null;
       document.querySelectorAll('[data-p36]').forEach((el) => { el.innerHTML = tx(T[el.dataset.p36]); });
       stepsEl.innerHTML = STEPS.map((s, i) => '<li><button class="p36-step" type="button" data-i="' + i + '">'
-        + ic(s.ic, 'p36-pic') + '<span class="p36-lv">' + stepText(i) + '</span><span class="p36-nm">' + tx(s.nm) + '</span></button></li>').join('');
+        + ic(s.ic, 'p36-pic') + ic('tick', 'p36-ok') + ic('stop', 'p36-ok stop') + '<span class="p36-lv">' + stepText(i) + '</span><span class="p36-nm">' + tx(s.nm) + '</span></button></li>').join('');
       const box = byId('p36-narr');
       box.querySelectorAll('.p36-narr-size').forEach((el) => el.remove());
       box.insertAdjacentHTML('beforeend', [-1, ...STEPS.keys()].map((i) => '<div class="p36-narr-size" aria-hidden="true">' + narrHTML(i) + '</div>').join(''));
@@ -6609,19 +6668,22 @@
 
     byId('p36-play').addEventListener('click', () => {
       if (timer) { stopPlay(); return; }
-      show(0);
+      guided = true;
+      show(0); pace();
       timer = setTimeout(next, STEPS[0].ms);
       syncPlay();
     });
     stepsEl.addEventListener('click', (e) => {
       const b = e.target.closest('[data-i]');
       if (!b) return;
+      const same = timer && +b.dataset.i === cur;
       stopPlay();
-      show(+b.dataset.i);
+      if (same) return;   // กดขั้นที่กำลังเล่น = หยุดดูขั้นนั้น
+      show(+b.dataset.i); arm();
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlay(); });
 
-    window.renderPP36 = (l) => { lang = l; land(); drawStatic(); show(cur, true); };
+    window.renderPP36 = (l) => { lang = l; land(); halt(); drawStatic(); show(cur, true); };
     window.renderPP36('th');
   })();
 
