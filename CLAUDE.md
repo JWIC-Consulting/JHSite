@@ -37,7 +37,7 @@ Every committed file is served as a real URL on jwicconsulting.com, except folde
 
 ## Photo credits
 
-The people photos in `#features` come from [Pexels](https://www.pexels.com/license/) and [Unsplash](https://unsplash.com/license) — both free for commercial use with no credit required; sources kept here so they aren't lost.
+The people photos in `#features` and most article thumbnails come from [Pexels](https://www.pexels.com/license/) and [Unsplash](https://unsplash.com/license) — both free for commercial use with no credit required; sources kept here so they aren't lost.
 
 Unsplash+ (Getty) images fail to load (403), which works as a built-in license filter:
 
@@ -52,6 +52,7 @@ Unsplash+ (Getty) images fail to load (403), which works as a built-in license f
 | `feat-api.webp` | Pexels 36706460 |
 | `consult-meeting.webp` | Pexels 7643897 (no longer on the page, kept for old links) |
 | `pricing-consultation.webp` | (already in the project) |
+| `thumbs/article-<slug>.webp` (list in `#articles`) | Pexels: accounting-to-erp 17018372, nav-to-business-central 13062567, success-by-design 7643897, localization-thailand 2436004, billing-note-billing-day 9810172, cost-traceability 9594416, fixed-asset-register-stock-card 28929513, bank-reconciliation-copilot 7821553, bot-exchange-rate-api 35404568; the other four are crops of our own screens and forms |
 
 Every file went through `ffmpeg -vf "eq=brightness=..:saturation=1.18.."` to brighten it before the WebP conversion.
 

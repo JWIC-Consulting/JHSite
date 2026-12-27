@@ -1330,7 +1330,7 @@
   /* ── บทความ: 3 กลุ่มตามคนอ่าน แต่ละบทความเป็นแถวในการ์ดขาว (ต.ค. 2026) ──
      ตัวหนังสือทุกบรรทัดใต้หัวข้อ section ยังอยู่ในการ์ดขาว Horizon Glow ข้างหลังจึงไม่กระทบ contrast
      ≥981px วางกลุ่มเป็นคอลัมน์ (auto-fit: 3 กลุ่ม = 3 คอลัมน์ · 4 กลุ่ม = 4) · จอเล็กเรียงลงมา มีปุ่มลัดไปแต่ละกลุ่ม (id ใช้ส่งลิงก์ใน LINE ได้)
-     เพิ่มบทความใหม่ = เพิ่ม <li> ในกลุ่มที่ตรงกับคนอ่าน ไม่ต้องแตะ CSS/JS — เกิน data-cap (4) แถว สคริปต์พับที่เหลือไว้หลังปุ่ม "ดูอีก N บทความ" ให้เอง
+     เพิ่มบทความใหม่ = เพิ่ม <li> ในกลุ่มที่ตรงกับคนอ่าน พร้อมรูป img/thumbs/article-<slug>.webp ไม่ต้องแตะ CSS/JS — เกิน data-cap (4) แถว สคริปต์พับที่เหลือไว้หลังปุ่ม "ดูอีก N บทความ" ให้เอง
      กลุ่มใหม่ = div.article-group ที่มี id ของตัวเอง + ปุ่มลัด 1 อัน · ไม่ใส่สีก็ได้ แถบหัวการ์ดใช้สีตั้งต้นด้านล่าง
      CI (page-checks) ตรวจว่าทุกไฟล์ใน articles/ มีลิงก์จากที่นี่ */
   .article-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: -20px 0 22px; }
@@ -1360,15 +1360,29 @@
   #articles .article-group h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.45; margin-bottom: 2px; color: var(--ui-primary); }
   .article-list { list-style: none; margin: 0; padding: 0; }
   .article-list li + li { border-top: 1px solid var(--line); }
+  /* รูปซ้าย ชื่อเรื่องขวา (27 ธ.ค. 2026) · รูปคือ img/thumbs/article-<slug>.webp 252×252 เป็นภาพจริงจากระบบหรือภาพ Pexels (ที่มาอยู่ในตาราง Photo credits ใน CLAUDE.md)
+     alt ว่างเพราะชื่อเรื่องในลิงก์เดียวกันบอกครบแล้ว */
   .article-row {
-    display: flex; flex-direction: column;
-    padding: 13px 0; color: inherit; text-decoration: none;
+    display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start;
+    padding: 14px 0; color: inherit; text-decoration: none;
+  }
+  .row-thumb {
+    display: block; width: 84px; height: 84px; object-fit: cover;
+    border-radius: var(--ui-radius-btn); box-shadow: 0 0 0 1px var(--line);
+  }
+  .row-text { display: flex; flex-direction: column; min-width: 0; }
+  /* การ์ดแคบ = มือถือเล็ก (≤ 358px) และ 3 คอลัมน์ช่วง 981–1060px จึงวัดที่การ์ด ไม่ใช่ที่จอ */
+  .article-list { container-type: inline-size; }
+  @container (max-width: 268px) {
+    .article-row { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+    .row-thumb { width: 64px; height: 64px; }
+    .row-title .nb { white-space: normal; } /* วลีที่ห้ามตัดบางอันยาวกว่าช่องที่เหลือ */
   }
   .start-here {
     align-self: flex-start; margin-bottom: 6px; padding: 3px 9px; border-radius: 999px;
     font-size: .74rem; font-weight: 700; color: var(--brand-burgundy-dark); background: rgba(224,140,162,.13);
   }
-  .row-title { font-weight: 500; line-height: 1.5; color: var(--ui-ink); transition: color .18s ease; }
+  .row-title { font-size: 1.0625rem; font-weight: 500; line-height: 1.5; color: var(--ui-ink); transition: color .18s ease; }
   .article-row:hover .row-title { color: #8E2C46; }
   /* ปุ่มพับแถวที่เกิน data-cap — สคริปต์สร้างเอง ไม่มี JS ก็เห็นครบทุกแถว · ปุ่มรองแบบเดียวกับ .demo-toggle ไม่ใช่ burgundy */
   .article-more {
@@ -4444,28 +4458,43 @@
         <ul class="article-list">
           <li>
             <a class="article-row" href="articles/accounting-to-erp.html">
-              <span class="start-here">เริ่มที่นี่</span>
-              <span class="row-title">ย้ายจากโปรแกรมบัญชีไป ERP : ดูจากอะไรว่าถึงเวลา และ<span class="nb">ต้องเตรียม</span>อะไรบ้าง</span>
+              <img class="row-thumb" src="img/thumbs/article-accounting-to-erp.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="start-here">เริ่มที่นี่</span>
+                <span class="row-title">ย้ายจากโปรแกรมบัญชีไป <span class="nb">ERP :</span> ดูจากอะไรว่าถึงเวลา และ<span class="nb">ต้องเตรียม</span>อะไรบ้าง</span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/business-central-vs-accounting-software.html">
-              <span class="row-title">Business Central ต่างจากโปรแกรมบัญชีทั่วไปอย่างไร</span>
+              <img class="row-thumb" src="img/thumbs/article-business-central-vs-accounting-software.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">Business Central <span class="nb">ต่างจาก</span>โปรแกรมบัญชีทั่วไปอย่างไร</span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/business-central-cost-thailand.html">
-              <span class="row-title">งบวางระบบ Business Central ในไทยมีอะไรบ้าง</span>
+              <img class="row-thumb" src="img/thumbs/article-business-central-cost-thailand.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">งบวางระบบ Business Central ในไทยมีอะไรบ้าง</span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/nav-to-business-central.html">
-              <span class="row-title">อัปเกรด Dynamics NAV เป็น Business Central: ต้องผ่านกี่ขั้น และงานภาษีไทยใน NAV ไปต่ออย่างไร</span>
+              <img class="row-thumb" src="img/thumbs/article-nav-to-business-central.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">อัปเกรด Dynamics NAV เป็น Business Central: ต้องผ่าน<span class="nb">กี่ขั้น</span> และงานภาษีไทยใน NAV <span class="nb">ไปต่ออย่างไร</span></span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/success-by-design.html">
-              <span class="row-title">Success by Design: กรอบที่ Microsoft ถอดบทเรียนจากโครงการ Dynamics 365 เป็นพัน</span>
+              <img class="row-thumb" src="img/thumbs/article-success-by-design.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">Success by Design: กรอบที่ Microsoft <span class="nb">ถอดบทเรียน</span>จากโครงการ <span class="nb">Dynamics 365 เป็นพัน</span></span>
+              </span>
             </a>
           </li>
         </ul>
@@ -4475,23 +4504,35 @@
         <ul class="article-list">
           <li>
             <a class="article-row" href="articles/localization-thailand.html">
-              <span class="start-here">เริ่มที่นี่</span>
-              <span class="row-title">Localization ใน Business Central คืออะไร และสำหรับไทยประกอบด้วยอะไรบ้าง</span>
+              <img class="row-thumb" src="img/thumbs/article-localization-thailand.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="start-here">เริ่มที่นี่</span>
+                <span class="row-title">Localization ใน Business Central คืออะไร และสำหรับไทย<span class="nb">ประกอบด้วยอะไรบ้าง</span></span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/pp30-branch-filing.html">
-              <span class="row-title">ภ.พ.30 เมื่อกิจการมีหลายสาขา: แยกยื่นหรือยื่นรวม และระบบต้องเก็บอะไรไว้</span>
+              <img class="row-thumb" src="img/thumbs/article-pp30-branch-filing.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">ภ.พ.30 เมื่อกิจการมีหลายสาขา: แยกยื่นหรือยื่นรวม และระบบต้องเก็บอะไรไว้</span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/wht-50tawi-rdprep.html">
-              <span class="row-title">ออก 50 ทวิ และเตรียมไฟล์ RD Prep จาก BC โดยไม่คีย์ซ้ำ</span>
+              <img class="row-thumb" src="img/thumbs/article-wht-50tawi-rdprep.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">ออก 50 ทวิ และเตรียมไฟล์ <span class="nb">RD Prep</span> จาก BC <span class="nb">โดยไม่คีย์ซ้ำ</span></span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/billing-note-billing-day.html">
-              <span class="row-title">ใบวางบิลและวันวางบิล: ช่องว่างของ BC มาตรฐาน</span>
+              <img class="row-thumb" src="img/thumbs/article-billing-note-billing-day.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">ใบวางบิลและ<span class="nb">วันวางบิล:</span> <span class="nb">ช่องว่าง</span>ของ BC มาตรฐาน</span>
+              </span>
             </a>
           </li>
         </ul>
@@ -4501,22 +4542,34 @@
         <ul class="article-list">
           <li>
             <a class="article-row" href="articles/cost-traceability.html">
-              <span class="row-title">ต้นทุนสินค้า 1 กล่องมาจากไหน: ไล่ย้อนใน Business Central ได้<span class="nb">ทีละขั้น</span></span>
+              <img class="row-thumb" src="img/thumbs/article-cost-traceability.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">ต้นทุนสินค้า 1 กล่อง<span class="nb">มาจากไหน:</span> ไล่ย้อนใน Business Central ได้<span class="nb">ทีละขั้น</span></span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/fixed-asset-register-stock-card.html">
-              <span class="row-title">ทะเบียนทรัพย์สินและ Stock Card แบบไทยบน Business Central</span>
+              <img class="row-thumb" src="img/thumbs/article-fixed-asset-register-stock-card.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">ทะเบียนทรัพย์สินและ <span class="nb">Stock Card</span> แบบไทยบน Business Central</span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/bank-reconciliation-copilot.html">
-              <span class="row-title">กระทบยอดธนาคารด้วย Copilot ใน Business Central: ช่วยจับคู่อะไรได้บ้าง</span>
+              <img class="row-thumb" src="img/thumbs/article-bank-reconciliation-copilot.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">กระทบยอดธนาคารด้วย Copilot ใน Business Central: ช่วยจับคู่<span class="nb">อะไรได้บ้าง</span></span>
+              </span>
             </a>
           </li>
           <li>
             <a class="article-row" href="articles/bot-exchange-rate-api.html">
-              <span class="row-title">รู้จักกับบริการข้อมูลจาก ธปท. อัตรา<span class="nb">แลกเปลี่ยน</span>และวันหยุดธนาคาร</span>
+              <img class="row-thumb" src="img/thumbs/article-bot-exchange-rate-api.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">รู้จักกับบริการข้อมูลจาก ธปท. อัตรา<span class="nb">แลกเปลี่ยน</span>และ<span class="nb">วันหยุดธนาคาร</span></span>
+              </span>
             </a>
           </li>
         </ul>
