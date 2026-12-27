@@ -218,6 +218,12 @@ footer .cookie-manage:hover { background: rgba(255,255,255,.08); }
   box-shadow: 0 0 2px rgba(0,0,0,.12), 0 8px 24px -8px rgba(0,0,0,.28);
 }
 .cookie-bar[hidden] { display: none; }
+/* เลื่อนขึ้นจากขอบล่าง กดแล้วเลื่อนกลับลงไป เหมือนหน้าแรก */
+@media (prefers-reduced-motion: no-preference) {
+  .cookie-bar { transition: translate .32s cubic-bezier(.2,.75,.2,1), display .32s allow-discrete; }
+  .cookie-bar[hidden] { translate: 0 calc(100% + 32px); transition-duration: .25s; }
+  @starting-style { .cookie-bar { translate: 0 calc(100% + 32px); } }
+}
 .cookie-bar p { margin: 0; flex: 1 1 auto; font-size: .86rem; line-height: 1.5; }
 .cookie-bar .cookie-actions { display: flex; gap: 8px; flex: 0 0 auto; }
 .cookie-bar button {

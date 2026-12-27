@@ -660,10 +660,10 @@
   .bc-shot a { display: block; }
   .bc-shot img, .bc-m img { display: block; width: 100%; height: auto; }
   .bc-shot a::after {
-    content: "ดูขนาดเต็ม ↗"; position: absolute; right: 10px; bottom: 10px; padding: 4px 11px; border-radius: 999px;
+    content: "ดูขนาดเต็ม"; position: absolute; right: 10px; bottom: 10px; padding: 4px 11px; border-radius: 999px;
     background: rgba(1,47,42,.84); font-size: .76rem; color: #fff; white-space: nowrap; opacity: 0; transition: opacity .2s ease;
   }
-  html[lang="en"] .bc-shot a::after { content: "View full size ↗"; }
+  html[lang="en"] .bc-shot a::after { content: "View full size"; }
   .bc-shot a:hover::after, .bc-shot a:focus-visible::after { opacity: 1; }
   .bc-bridge, .bc-sales { margin-top: 30px; font-size: .98rem; color: var(--ui-muted); text-wrap: pretty; }
   .bc-sales { margin-top: 8px; }
@@ -723,6 +723,22 @@
   .ci-list svg { width: 20px; height: 20px; flex-shrink: 0; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .ci-list a { text-decoration: none; }
   .ci-list a:hover { text-decoration: underline; }
+  .ci-copy {
+    position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; margin-left: auto; padding: 0 12px 0 10px; white-space: nowrap;
+    font: inherit; font-size: .84rem; cursor: pointer; color: inherit; background: none; border: 1px solid rgba(255,255,255,.34); border-radius: var(--ui-radius-btn); transition: background .125s ease;
+  }
+  .ci-copy::after { content: ""; position: absolute; inset: -5px; }
+  .ci-copy:hover { background: rgba(255,255,255,.1); }
+  #contact .ci-copy svg { width: 17px; height: 17px; stroke: currentColor; }
+  #contact .ci-copy.done svg { stroke-width: 2.6; }
+  .ci-told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 1120px) {
+    /* ไม่มีที่ให้คำข้างอีเมล (คำยาวขึ้นตอนกดแล้วด้วย) เหลือไอคอน พอกดแล้วเป็นเครื่องหมายถูก */
+    .ci-copy { flex: 0 0 34px; justify-content: center; width: 34px; padding: 0; }
+    .ci-copy > span { display: none; }
+  }
+  @media (max-width: 374px) { #contact .ci-list { font-size: .92rem; } #contact .cal-line strong { font-size: .95rem; } }   /* อีเมลกับปุ่มคัดลอก และ สอบถามทาง LINE อยู่บรรทัดเดียว */
+  #contact .ci-copy:focus-visible { outline-color: #fff; }
   .contact-form { gap: 16px; }
   /* ปุ่มติดต่อใน #contact (เหลือ LINE ปุ่มเดียวตั้งแต่ถอด Cal.com 27 พ.ย. 2026): ไอคอนนำ ชื่อการกระทำ แล้วบอกว่าใช้ตอนไหน */
   .contact-form .cal-actions { display: grid; gap: 16px; margin-top: 10px; }
@@ -796,6 +812,12 @@
     font-size: .92rem;
   }
   .cookie-bar[hidden] { display: none; }
+  /* เลื่อนขึ้นจากขอบล่าง กดแล้วเลื่อนกลับลงไป · เบราว์เซอร์ที่ไม่รู้จัก @starting-style = ขึ้นและหายทันทีเหมือนเดิม */
+  @media (prefers-reduced-motion: no-preference) {
+    .cookie-bar { transition: translate .32s cubic-bezier(.2,.75,.2,1), display .32s allow-discrete; }
+    .cookie-bar[hidden] { translate: 0 calc(100% + 32px); transition-duration: .25s; }
+    @starting-style { .cookie-bar { translate: 0 calc(100% + 32px); } }
+  }
   .cookie-bar p { margin: 0; font-size: .88rem; line-height: 1.5; text-wrap: pretty; }
   .cookie-actions { display: flex; gap: 10px; }
   .cookie-bar button {
@@ -1652,6 +1674,32 @@
   .film-close::after { content: ""; position: absolute; inset: -4px; }
   .film-close:hover { background: var(--brand-teal); }
   .film-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* ภาพขนาดเต็มเปิดซ้อนหน้า (#reports และภาพหน้าจอใน #business-central): ภาพพอดีจอ คำบรรยายและปุ่มอยู่แถบล่างระยะนิ้วโป้ง
+     กดที่ภาพ = ดูขนาดจริงแล้วเลื่อนดูได้ · --w --h คือขนาดจริงของภาพ สคริปต์ใส่ให้ ภาพจึงได้ที่เท่าเดิมตั้งแต่ก่อนโหลดเสร็จ */
+  .zoom { width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: #fff; background: none; overflow: hidden; }
+  .zoom:not([open]) { display: none; }
+  .zoom[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .zoom::backdrop { background: rgba(1, 26, 23, .95); }
+  .zoom-pic { container-type: size; display: grid; place-items: center; place-items: safe center; padding: 16px 16px 12px; overflow: hidden; overscroll-behavior: contain; }
+  .zoom-pic img {
+    display: block; max-width: none; height: auto; aspect-ratio: var(--w) / var(--h); border-radius: 4px; background: #fff; cursor: zoom-in;
+    width: min(var(--w) * 1px, 100vw - 32px, (100vh - 150px) * var(--w) / var(--h)); width: min(var(--w) * 1px, 100cqw, 100cqh * var(--w) / var(--h));
+  }
+  .zoom.full .zoom-pic { overflow: auto; }
+  .zoom.full .zoom-pic img { width: calc(var(--w) * 1px); cursor: zoom-out; }
+  .zoom-bar { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 900px; min-height: 86px; margin: 0 auto; padding: 8px 16px 14px; }
+  .zoom-cap { flex: 1; font-size: .95rem; line-height: 1.5; text-align: center; text-wrap: balance; }
+  .zoom-cap b { display: block; font-size: .8rem; font-weight: 500; color: var(--brand-mist); font-variant-numeric: tabular-nums; }
+  .zoom-bar button {
+    flex: 0 0 44px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #fff; background: var(--brand-jade);
+    border: 0; border-radius: var(--ui-radius-btn); cursor: pointer; transition: background .125s ease;
+  }
+  .zoom-bar button[hidden] { display: none; }
+  .zoom-bar button:hover { background: var(--brand-teal); }
+  .zoom-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .zoom-bar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .zoom.full .zoom-full path:last-child { display: none; }
+  @media (max-width: 600px) { .zoom-bar { flex-wrap: wrap; justify-content: center; } .zoom-cap { order: -1; flex: 1 0 100%; } }
 
   /* จอแคบ: คลิปขึ้นก่อนหัวเรื่อง แบบหน้า BC ของ Microsoft บนมือถือ (ผู้ใช้เลือก 13 ต.ค. 2026)
      ย้ายด้วย order ไม่ย้าย DOM — จอกว้างยังเป็นคอลัมน์ขวา และ h1 ยังมาก่อนคลิปสำหรับ screen reader/Tab
@@ -1753,7 +1801,14 @@
     display: block; margin-bottom: 2px; 
     font-family: "Anuphan", sans-serif;
     font-size: 1.5rem; font-weight: 600; letter-spacing: -.04em;
-    font-variant-numeric: tabular-nums; text-decoration-thickness: 2px;
+    font-variant-numeric: tabular-nums; text-decoration: none; position: relative; width: fit-content;
+  }
+  /* เส้นขีดฆ่าเป็นเส้นของเราเอง สคริปต์จึงลากได้ (border ยังเห็นในโหมดความต่างสีสูง) */
+  .plan-price-was::after { content: ""; position: absolute; left: 0; right: 0; top: 48%; border-top: 2px solid currentColor; transform-origin: 0 50%; }
+  /* รอเล่นตอนเลื่อนถึง (สคริปต์ใส่ .hold): เฉพาะบนจอ พิมพ์ออกมาเห็นครบเสมอ */
+  @media screen {
+    .plan-price-box.hold .plan-price-was::after { transform: scaleX(0); }
+    .plan-price-box.hold strong, .bx-tbl.hold td:last-child, .ci-arrow.hold { opacity: 0; }
   }
   .plan-price-line { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; min-width: 0; }
   .plan-price-line strong {
@@ -1783,22 +1838,22 @@
   .plan-more > summary::after {
     content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin-bottom: 3px;
     border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
-    transform: rotate(45deg); transition: transform .2s ease;
+    transform: rotate(45deg); transition: transform .4s cubic-bezier(.2,.75,.2,1);
   }
   .plan-more[open] > summary::after { transform: rotate(-135deg); margin-bottom: -3px; }
-  /* เนื้อในเลื่อนขึ้นจาง ๆ ตอนเปิด — ใช้ได้ทุกเบราว์เซอร์ */
-  .plan-more[open] > .plan-features, .plan-more[open] > .plan-assurance {
-    animation: planReveal .3s ease both;
+  /* เปิดและปิดจังหวะเดียวกับ FAQ ของหน้า Dynamics 365 Sales: ความสูง .4s เนื้อหาจางเข้าออก .3s
+     เบราว์เซอร์ที่ยังไม่มี ::details-content ได้แค่เนื้อในเลื่อนขึ้นจาง ๆ ตอนเปิด */
+  @supports not selector(::details-content) {
+    .plan-more[open] > :is(.plan-features, .plan-assurance), .faq-list details[open] > p { animation: planReveal .3s ease both; }
   }
   @keyframes planReveal { from { opacity: 0; transform: translateY(-8px); } }
-  /* ถ้าเบราว์เซอร์รองรับ ::details-content ก็ไถความสูงให้ด้วย (Chrome/Edge/Firefox รุ่นใหม่) */
   @supports selector(::details-content) {
     .plan-more { interpolate-size: allow-keywords; }
     .plan-more::details-content {
-      block-size: 0; overflow: clip;
-      transition: block-size .32s ease, content-visibility .32s allow-discrete;
+      block-size: 0; opacity: 0; overflow: clip;
+      transition: block-size .4s cubic-bezier(.2,.75,.2,1), opacity .3s ease, content-visibility .4s allow-discrete;
     }
-    .plan-more[open]::details-content { block-size: auto; }
+    .plan-more[open]::details-content { block-size: auto; opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
     .plan-more > summary::after,
@@ -1902,7 +1957,7 @@
   .faq-list summary {
     display: flex; align-items: center; gap: 12px;
     cursor: pointer; font-weight: 700; padding: 15px 0;
-    list-style: none; transition: color .2s ease, margin-bottom .32s ease;
+    list-style: none; transition: color .2s ease, margin-bottom .4s cubic-bezier(.2,.75,.2,1);
   }
   .faq-list summary::-webkit-details-marker { display: none; }
   /* ป้ายเลขข้อ — นับจาก counter ไม่ต้องพิมพ์เลขใน HTML เพิ่ม/สลับข้อแล้วเลขไล่เอง */
@@ -1920,7 +1975,7 @@
   .faq-list summary::after {
     content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin: 0 2px 3px auto;
     border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
-    transform: rotate(45deg); opacity: .5; transition: transform .24s ease, opacity .24s ease;
+    transform: rotate(45deg); opacity: .5; transition: transform .4s cubic-bezier(.2,.75,.2,1), opacity .24s ease;
   }
   .faq-list details[open] summary::after { transform: rotate(-135deg); margin-bottom: -3px; opacity: 1; }
   .faq-list summary:hover { color: var(--brand-teal); }
@@ -1932,15 +1987,14 @@
     padding-left: 38px; color: var(--ui-muted); line-height: 1.8;
     padding-bottom: 16px; text-wrap: pretty;
   }
-  .faq-list details[open] > p { animation: planReveal .32s ease both; }
   /* ไถความสูงตอนเปิดถ้าเบราว์เซอร์รองรับ — ชุดเดียวกับแพ็กเกจ */
   @supports selector(::details-content) {
     .faq-list details { interpolate-size: allow-keywords; }
     .faq-list details::details-content {
-      block-size: 0; overflow: clip;
-      transition: block-size .32s ease, content-visibility .32s allow-discrete;
+      block-size: 0; opacity: 0; overflow: clip;
+      transition: block-size .4s cubic-bezier(.2,.75,.2,1), opacity .3s ease, content-visibility .4s allow-discrete;
     }
-    .faq-list details[open]::details-content { block-size: auto; }
+    .faq-list details[open]::details-content { block-size: auto; opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
     .faq-list details, .faq-list details::before, .faq-list summary,
@@ -2082,7 +2136,11 @@
     color: var(--ui-muted); background: transparent;
     border: 1px solid var(--ui-line); border-radius: var(--ui-radius-btn);
   }
-  .topnav .lang button.on { color: #fff; background: var(--ui-primary); border-color: var(--ui-primary); }
+  /* พื้นของภาษาที่เลือกอยู่บน ::before แล้วเลื่อนไปหาปุ่มใหม่ (markLang ในสคริปต์) แบบเดียวกับแท็บ */
+  .lang { isolation: isolate; }
+  .topnav .lang button { position: relative; }
+  .topnav .lang button.on { color: #fff; background: none; border-color: var(--ui-primary); }
+  .topnav .lang button.on::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-primary); box-shadow: 0 0 0 1px var(--ui-primary); }
   .topnav .social a { background: var(--ui-page); border: 1px solid var(--ui-line); }
   .topnav .social a:hover { background: rgba(1,47,42,.06); }
   .topnav .social svg { stroke: var(--ui-muted); }
@@ -2206,7 +2264,7 @@
     min-width: 0; overflow: hidden; background: var(--bfj-lane-a);
     border: 1px solid #C6E8E4; border-radius: var(--ui-radius-card);
   }
-  .bf-cal-scroll { overflow-x: auto; padding: 14px 16px; }
+  .bf-cal-scroll { overflow: auto hidden; padding: 14px 16px; }
   .bf-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; min-width: 560px; }
   .bf-dow {
     font-family: "Anuphan", sans-serif;
@@ -2383,6 +2441,9 @@
     /* ยอดเงินยาวสุด ให้กินเต็มแถว อีกสองกล่องเคียงกันข้างล่าง */
     .bf-foot { grid-template-columns: 1fr 1fr; }
     .bf-foot > span:first-child { grid-column: 1 / -1; }
+    /* เลือกกลุ่มแล้วแถบบอกผลเกาะใต้เมนู ย้ายไปวันไหนก็ยังเห็นว่าย้ายสำเร็จ · clip เพราะ hidden ทำให้ sticky ไม่เกาะจอ */
+    .bf { overflow: clip; }
+    .bf-board.told .bf-bar { position: sticky; top: 68px; z-index: 4; padding-top: 11px; padding-bottom: 11px; background: var(--bg-soft); }
   }
 
 
@@ -2903,6 +2964,17 @@
   .vs-form { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
   .vs-field { display: flex; flex-direction: column; gap: 5px; }
   .vs-field > span { font-size: .8rem; color: var(--ui-muted); }
+  /* ช่องเลข 13 หลัก: นับหลักที่พิมพ์ ครบแล้วเป็นเครื่องหมายถูก · ค้นจริงอยู่ = เส้นวิ่งใต้ช่อง (สคริปต์) · ไม่ครบ = ขอบ burgundy */
+  .vs-in { position: relative; display: block; }
+  .vs-in > .vs-box { padding-right: 62px; }
+  .vs-n { position: absolute; right: 13px; top: 0; bottom: 0; display: grid; place-items: center; font-family: "Anuphan", sans-serif; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .vs-n .vs-ic { width: 18px; height: 18px; color: var(--brand-jade); }
+  .vs-in.bad > .vs-box { border-color: var(--brand-burgundy); box-shadow: inset 0 0 0 1px var(--brand-burgundy); }
+  .vs-in.bad > .vs-n { color: var(--brand-burgundy-dark); }
+  .vs-run { position: absolute; left: 1px; right: 1px; bottom: 1px; height: 3px; overflow: hidden; border-radius: 0 0 2px 2px; visibility: hidden; }
+  .vs-run.on { visibility: visible; }
+  .vs-run::before { content: ""; display: block; width: 34%; height: 100%; background: var(--brand-jade); }
+  .vs-wait { display: block; height: 1em; border-radius: var(--ui-radius-btn); background: #E6D8EC; }
   .vs-box {
     min-width: 232px; padding: 10px 14px;
     border: 1px solid var(--brand-mist); border-radius: var(--ui-radius-btn); 
@@ -2912,6 +2984,7 @@
   }
   .vs-box.small { min-width: 104px; letter-spacing: .1em; }
   input.vs-box { width: 232px; }
+  .vs-in > input.vs-box { width: 256px; }
   input.vs-box.small { width: 104px; }
   .vs-go {
     display: inline-flex; align-items: center; gap: 8px;
@@ -3225,6 +3298,8 @@
     background: #fff; border: 1px solid #DCD5F3; border-radius: var(--ui-radius-btn);
   }
   .p36-form-w { font-size: .8rem; color: var(--ui-muted); text-align: right; }
+  .p36-scene { position: relative; }
+  .p36-fly { position: absolute; z-index: 2; left: 0; top: 0; opacity: 0; transform-origin: 0 0; pointer-events: none; color: #74509E; }
   .p36-jnl { font-size: .86rem; }
   /* ป้ายยาว (ชื่อบริษัทที่ห้ามตัด) + ตัวเลข: จอแคบให้ตัวเลขลงบรรทัดใหม่ชิดขวา แทนที่จะล้นแล้วโดนการ์ดตัด */
   .p36-jnl-ln { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; padding-top: 6px; border-top: 1px solid #DCD5F3; }
@@ -3316,7 +3391,7 @@
 
   /* ── #bot-rate — อัตราแลกเปลี่ยนจาก ธปท. ของ JWIC Thai Localization ──
      มาแทน Cost Traceability 16 ธ.ค. 2026 (ของเดิมอยู่ที่ _plans/shelf/cost-trace)
-     การ์ดนิ่ง ไม่มีสคริปต์และไม่มีปุ่มพับบนมือถือ (ผู้ใช้สั่ง: ไม่ต้องมีลูกเล่น แค่ให้เห็นว่ามี key ก็ใช้ได้ทันที)
+     ไม่มีปุ่มพับบนมือถือ (ผู้ใช้สั่ง: แค่ให้เห็นว่ามี key ก็ใช้ได้ทันที) · ตอนเลื่อนถึง อัตรากลิ้งเข้ามาครั้งเดียว (ผู้ใช้สั่ง 27 ธ.ค. 2026)
      ซ้ายคือ 3 ขั้นที่คุณทำ ขวาคืออัตราที่ Job Queue ดึงมาให้ เป็นสีม่วงตาม DESIGN.md เพราะเป็นของที่ระบบทำให้ */
   #bot-rate > .wrap > h2 {
     text-align: center; max-width: 720px; margin-left: auto; margin-right: auto;
@@ -3380,8 +3455,15 @@
     .vs-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
     .vs-field { min-width: 0; }
     .vs-box, .vs-box.small { min-width: 0; }
+    .vs-in > input.vs-box { width: 100%; padding-right: 48px; letter-spacing: .06em; }
     .vs-go { grid-column: 1 / -1; width: 100%; justify-content: center; }
     .vs-cases button { max-width: 100%; text-align: left; }
+  }
+  /* จอแคบกว่านี้เลข 13 หลักกับตัวนับไม่พอดีช่อง ช่องเลขจึงได้ทั้งแถว สาขากับปุ่มค้นอยู่แถวถัดไป */
+  @media (max-width: 420px) {
+    .vs-form { grid-template-columns: auto minmax(0, 1fr); }
+    .vs-form > .vs-field:first-child, .vs-form > .vs-tip { grid-column: 1 / -1; }
+    .vs-go { grid-column: auto; }
   }
   @media (max-width: 520px) {
     .vs-line { grid-template-columns: 1fr; gap: 2px; }
@@ -3407,7 +3489,7 @@
     .topnav .links, .topnav .social, .topnav .lang, .menu-toggle,
     .hero-decor, .season-sky, .sn-wide, .hero-doc, .hero-actions, .hero-learn-link, .hero-partner,
     #business-central .bc-tabs, .feature-tab-scroll, .feature-visual, .feature-link, .tip-film,
-    #reports, .pricing-cta, .plan-more > summary, .form-heading, .contact-form,
+    #reports, .pricing-cta, .plan-more > summary, .form-heading, .contact-form, .ci-copy,
     #pp36, #billing-flow, #vat-service, #bot-rate, #faq, #about, #articles,
     .footer-menu, .footer-app, #cookie-manage, footer a[href="#contact"] { display: none !important; }
 
@@ -3516,6 +3598,15 @@
     .np-fold { display: grid; gap: 4px; margin-bottom: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--ui-line); }
     .topnav .links .np-fold a, .topnav .links .np-fold a:last-child { padding: 9px 6px; }
   }
+  /* มือถือมีปุ่ม LINE บนแถบเหมือนหน้า Dynamics 365 Sales · 641-740px ปุ่ม TH/EN ใช้ที่นี้ และต่ำกว่า 390px แถบเต็ม ไม่งั้นตกสองแถว */
+  @media (max-width: 640px) {
+    .topnav .social { display: flex; margin-left: auto; }
+    .topnav .social a { position: relative; width: 34px; height: 34px; border-color: #667E79; }
+    .topnav .social a::after { content: ""; position: absolute; inset: -5px; }
+    .topnav .social svg { width: 18px; height: 18px; }
+  }
+  @media (max-width: 389px) { .topnav .social { display: none; } }
+  @media (min-width: 390px) and (max-width: 640px) { .topnav .wrap > .menu-toggle { margin-left: 0; } }
   @media print { .topnav .wrap > .np { display: none; } }
   @media (prefers-reduced-motion: reduce) { .np svg { transition: none; } }
 </style>
@@ -4139,7 +4230,7 @@
       <div class="vs-bar">
         <p class="vs-app"><svg class="vs-ic"><use href="#vsi-search"/></svg>Business Central · VAT Service</p>
         <div class="vs-form">
-          <label class="vs-field"><span data-vs="lblTax">เลขประจำตัวผู้เสียภาษี</span><input class="vs-box" id="vs-tax" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="13" value="0105558000123"></label>
+          <label class="vs-field"><span data-vs="lblTax">เลขประจำตัวผู้เสียภาษี</span><span class="vs-in"><input class="vs-box" id="vs-tax" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="13" value="0105558000123"><span class="vs-n" aria-hidden="true"></span><span class="vs-run" aria-hidden="true"></span></span></label>
           <label class="vs-field"><span data-vs="lblBranch">เลขที่สาขา</span><input class="vs-box small" id="vs-branch" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="5" value="00000"></label>
           <button class="vs-go" type="button" id="vs-go"><svg class="vs-ic"><use href="#vsi-search"/></svg><span data-vs="btnGo">ค้นหา</span></button>
           <span class="vs-tip" id="vs-tip">
@@ -4155,7 +4246,7 @@
         <span class="vs-lbl" data-vs="lblCase">ลองสถานการณ์</span>
       </div>
 
-      <div id="vs-result"></div>
+      <div id="vs-result" role="status"></div>
 
       <div class="vs-cmp">
         <div class="vs-side man">
@@ -4215,7 +4306,7 @@
           <h4><span class="bx-no">3</span><span class="bx-t">ตั้ง Job Queue ครั้งเดียว</span></h4>
           <dl class="bx-form">
             <div><dt>Job Queue Entry</dt><dd>BOT Exchange Rate - All</dd></div>
-            <div><dt>Status</dt><dd>Ready</dd></div>
+            <div><dt>Status</dt><dd class="bx-st">Ready</dd></div>
           </dl>
         </li>
       </ol>
@@ -4257,7 +4348,7 @@
               <span class="plan-price-prefix">ราคา<wbr>แพ็กเกจ</span>
               <s class="plan-price-was">300,000 บาท</s>
               <div class="plan-price-line">
-                <strong>280,000<sup aria-hidden="true">*</sup></strong>
+                <strong><span class="plan-num">280,000</span><sup aria-hidden="true">*</sup></strong>
                 <span class="plan-currency">บาท</span>
               </div>
               <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
@@ -4664,7 +4755,7 @@
         <ul class="ci-list">
           <li>
             <svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/></svg>
-            <span>Bangna, Bangkok 10260</span>
+            <span>บางนา กรุงเทพมหานคร 10260</span>
           </li>
           <li>
             <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2"/></svg>
@@ -4672,7 +4763,7 @@
           </li>
           <li>
             <svg viewBox="0 0 24 24"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1"/></svg>
-            <span>Line ID: <a href="https://line.me/ti/p/~0841487480">0841487480</a></span>
+            <span>LINE ID: <a href="https://line.me/ti/p/~0841487480">0841487480</a></span>
           </li>
           <li>
             <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"/><path d="M3 7l9 6l9 -6"/></svg>
@@ -4682,7 +4773,7 @@
         <div class="form-heading">
           <h3><span class="nb">ทักมาถามได้เลย</span> <span class="nb">ไม่ต้องนัดเวลาก่อน</span></h3>
           <span class="ci-arrow" aria-hidden="true">
-            <svg viewBox="0 0 40 16"><path d="M0 8h34M28 2l6 6-6 6"/></svg>
+            <svg viewBox="0 0 40 16"><path pathLength="1" d="M0 8h34"/><path pathLength="1" d="M28 2l6 6-6 6"/></svg>
           </span>
         </div>
       </div>
@@ -4696,7 +4787,7 @@
           <!-- ไทยเป็น default (หน้านี้ lang="th") — คำแปล EN อยู่ใน I18N -->
           <a class="cta ghost cal-line" href="https://line.me/ti/p/~0841487480">
             <svg viewBox="0 0 24 24"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1"/></svg>
-            <span class="cal-copy"><strong>สอบถามทาง Line</strong><span>ปรึกษาได้ทันที</span></span>
+            <span class="cal-copy"><strong>สอบถามทาง LINE</strong><span>ปรึกษาได้ทันที</span></span>
           </a>
         </div>
       </div>
@@ -4748,6 +4839,17 @@
     </div>
   </div>
 </footer>
+
+<dialog class="zoom" id="zoom" aria-label="ภาพขนาดเต็ม" aria-describedby="zoom-cap">
+  <div class="zoom-pic"></div>
+  <div class="zoom-bar">
+    <button type="button" class="zoom-prev" aria-label="ภาพก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button>
+    <p class="zoom-cap" id="zoom-cap" aria-live="polite"></p>
+    <button type="button" class="zoom-next" aria-label="ภาพถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></button>
+    <button type="button" class="zoom-full" aria-label="ขนาดจริง" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M7 10h6"/><path d="M21 21l-6 -6"/><path d="M10 7v6"/></svg></button>
+    <button type="button" class="zoom-close" aria-label="ปิดภาพ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button>
+  </div>
+</dialog>
 
 <div class="cookie-bar" id="cookie-bar" hidden role="dialog" aria-label="การใช้คุกกี้">
   <p>เราขอใช้คุกกี้ Google Analytics และ Google Ads เพื่อปรับปรุงเว็บไซต์ วัดผลโฆษณา และแสดงโฆษณาที่ตรงกับความสนใจของคุณ ปฏิเสธได้โดยไม่กระทบการใช้งาน</p>
@@ -4877,7 +4979,7 @@
       if (!e.target.closest('.topnav')) setMobileMenu(false);
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { setMobileMenu(false); menuToggle.focus(); }
+      if (e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') { setMobileMenu(false); menuToggle.focus(); }
     });
     window.addEventListener('resize', () => {
       if (window.innerWidth > 760) setMobileMenu(false);
@@ -4895,10 +4997,8 @@
   menuToggle.addEventListener('click', (e) => { if (e.detail === 0 && menuToggle.getAttribute('aria-expanded') === 'true') [...primaryNav.querySelectorAll('a')].find((a) => a.offsetParent).focus(); });
   primaryNav.addEventListener('focusout', (e) => { if (e.relatedTarget && !primaryNav.contains(e.relatedTarget) && e.relatedTarget !== menuToggle) setMobileMenu(false); });
 
-  // เลื่อนหน้าแบบควบคุมระยะเวลา ไม่ให้ CSS smooth ซ้อนกับ requestAnimationFrame
+  // ── ui กลาง: ถึงบรรทัด "จบ ui กลาง" เหมือนกันทุกตัวอักษรในหน้าแรกกับหน้า Dynamics 365 Sales แก้ที่หนึ่งต้องแก้อีกที่ (page-checks เทียบให้) ──
   const reducePageMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let pageScrollFrame = 0;
-
   // พื้นของแท็บที่เลือกเลื่อนจากแท็บเดิมไปแท็บใหม่ กดซ้ำระหว่างทาง = เลื่อนต่อจากจุดที่เห็นอยู่
   const slideTab = (from, to, change) => {
     const s = getComputedStyle(from, '::before'), left = from.offsetLeft + parseFloat(s.left), right = left + parseFloat(s.width);
@@ -4907,14 +5007,14 @@
     to.animate([{ left: left - to.offsetLeft + 'px', right: to.offsetLeft + to.offsetWidth - right + 'px' }, { left: '0px', right: '0px' }],
       { duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)', pseudoElement: '::before' });
   };
-  // เครื่องหมายถูกลากเส้นเอง (เส้นใน <symbol> ต้องมี pathLength="1")
+  // เครื่องหมายถูกลากเส้นเอง (เส้นต้องมี pathLength="1")
   const ink = (svg, wait = 0) => {
     if (!svg || reducePageMotion.matches) return;
     const at = (o, opacity, offset) => ({ opacity, offset, strokeDasharray: '1 1', strokeDashoffset: o });
     svg.animate([at('1', 0, 0), at('.94', 1, .06), at('0', 1, 1)], { duration: 450, delay: wait, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'backwards' });
   };
   // ตัวเลขแบบมาตรวัด: หลักที่เปลี่ยนกลิ้งไปหาเลขใหม่ ค่าเพิ่ม = กลิ้งขึ้น ค่าลด = กลิ้งลง จบแล้วเหลือข้อความธรรมดา
-  // เปลี่ยนอีกครั้งก่อนจบ = กลิ้งต่อจากเลขที่เห็นอยู่ · โค้ดชุดเดียวกันอยู่ทั้งหน้าแรกและหน้า Dynamics 365 Sales
+  // เปลี่ยนอีกครั้งก่อนจบ = กลิ้งต่อจากเลขที่เห็นอยู่
   const reels = new Map();
   const roll = (el, text, from, wait = 0, ms = 900) => {
     const was = reels.get(el), seen = from === undefined && was ? was.run.effect.getComputedTiming().progress ?? 1 : 1;
@@ -4953,7 +5053,79 @@
     reels.set(el, me);
     run.onfinish = () => { if (reels.get(el) === me) { reels.delete(el); el.textContent = text; } };
   };
+  // คลิปและภาพโตออกจากภาพที่กด ปิดแล้วหดกลับไปที่เดิม · ภาพย่อที่ครอบจากมุมซ้ายบนก็เริ่มจากส่วนที่เห็นพอดี
+  // ภาพต้นทางเลื่อนพ้นจอไปแล้ว = จางหายแทน · ปิดด้วย Esc ก็หดเหมือนกัน (event cancel ของแต่ละ dialog เรียก shrink)
+  const OPEN = { transformOrigin: '0 0', transform: 'none', clipPath: 'inset(-56px 0 0 0)', opacity: 1 };   // -56px = ที่ของปุ่มปิดเหนือคลิป
+  const fromSpot = (el, spot) => {
+    const a = spot.getBoundingClientRect(), b = el.getBoundingClientRect(), k = Math.max(a.width / b.width, a.height / b.height);
+    if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight || a.right < 0 || a.left > innerWidth) return { ...OPEN, opacity: 0 };
+    return { ...OPEN, transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + k + ')', clipPath: 'inset(0 ' + (1 - a.width / k / b.width) * 100 + '% ' + (1 - a.height / k / b.height) * 100 + '% 0)' };
+  };
+  const dim = (dialog, to, duration) => { try { dialog.animate([{ opacity: to ? 0 : getComputedStyle(dialog, '::backdrop').opacity }, { opacity: to }], { duration, easing: 'ease', fill: to ? 'none' : 'forwards', pseudoElement: '::backdrop' }); } catch {} };
+  const still = (dialog) => { dialog.shut = null; dialog.getAnimations({ subtree: true }).forEach((a) => a.cancel()); };
+  const grow = (dialog, el, spot) => {
+    still(dialog);
+    dialog.showModal();
+    if (reducePageMotion.matches) return;
+    dim(dialog, 1, 300);
+    el.animate([fromSpot(el, spot), OPEN], { duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)' });
+  };
+  const shrink = (dialog, el, spot) => {
+    if (reducePageMotion.matches) { dialog.close(); return; }
+    if (dialog.shut) return;
+    dim(dialog, 0, 300);
+    // ปิดระหว่างที่ยังกำลังโต = หดต่อจากขนาดที่เห็นอยู่ตอนนั้น
+    const { transform, clipPath, opacity } = getComputedStyle(el), now = { ...OPEN, transform, opacity, clipPath: clipPath === 'none' ? OPEN.clipPath : clipPath };
+    el.getAnimations().forEach((a) => a.cancel());
+    dialog.shut = el.animate([now, fromSpot(el, spot)], { duration: 300, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' });
+    dialog.shut.onfinish = () => { dialog.close(); still(dialog); };
+  };
+  // ปุ่ม TH/EN: พื้นของภาษาที่เลือกเลื่อนไปหาปุ่มใหม่ เนื้อหาที่เห็นอยู่ค่อย ๆ ขึ้นเป็นภาษาใหม่ · ตอนโหลดหน้า (tap ไม่มีค่า) ไม่มีอะไรขยับ
+  const markLang = (lang, tap) => {
+    if (tap && document.querySelector('.lang .on').dataset.lang === lang) return;
+    document.querySelectorAll('.lang').forEach((box) => {
+      const change = () => box.querySelectorAll('button').forEach((b) => { const on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      if (tap) slideTab(box.querySelector('.on'), box.querySelector('[data-lang="' + lang + '"]'), change); else change();
+    });
+    if (!tap || reducePageMotion.matches) return;
+    [...document.querySelectorAll('main > * > *, footer > *')].filter((s) => { const r = s.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight; })
+      .forEach((s) => s.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 240, easing: 'ease' }));
+  };
+  // ปุ่มคัดลอกหลังเบอร์โทร LINE ID และอีเมลใน #contact · สคริปต์สร้างเอง ไม่มี JS ก็ไม่มีปุ่มที่กดไม่ได้
+  // นับเป็น contact_copy ไม่ใช่ contact_click: contact_click ยิง conversion ของ Google Ads
+  const copyButtons = (track) => {
+    const TEXT = { th: ['คัดลอก', 'คัดลอกแล้ว', 'คัดลอกไม่ได้'], en: ['Copy', 'Copied', 'Copy failed'] };
+    const KIND = { tel: ['phone', 'คัดลอกเบอร์โทร', 'Copy phone number'], mai: ['email', 'คัดลอกอีเมล', 'Copy email address'], htt: ['line', 'คัดลอก LINE ID', 'Copy LINE ID'] };
+    const PAGES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg>';
+    const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10"/></svg>';
+    const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>';
+    const list = document.querySelector('#contact .ci-list'), told = document.createElement('p'), all = [];
+    const lang = () => document.documentElement.lang === 'en' ? 'en' : 'th';
+    told.className = 'ci-told'; told.setAttribute('role', 'status'); list.after(told);
+    list.querySelectorAll('a').forEach((a) => {
+      const b = document.createElement('button'), kind = KIND[a.getAttribute('href').slice(0, 3)];
+      b.type = 'button'; b.className = 'ci-copy'; a.closest('li').append(b);
+      const paint = (n) => {
+        b.innerHTML = [PAGES, TICK, CROSS][n] + '<span>' + TEXT[lang()][n] + '</span>';
+        b.setAttribute('aria-label', n ? TEXT[lang()][n] : kind[lang() === 'en' ? 2 : 1]);
+        b.classList.toggle('done', n === 1);
+      };
+      b.addEventListener('click', async () => {
+        let n = 1;
+        try { await navigator.clipboard.writeText(a.textContent.trim()); } catch { n = 2; }
+        clearTimeout(b.back); clearTimeout(told.back);
+        paint(n); told.textContent = TEXT[lang()][n] + ' ' + a.textContent.trim();
+        if (n === 1) { ink(b.querySelector('svg')); track('contact_copy', { method: kind[0], location: 'contact' }); }
+        b.back = setTimeout(paint, 1800, 0); told.back = setTimeout(() => { told.textContent = ''; }, 1800);
+      });
+      paint(0); all.push(paint);
+    });
+    new MutationObserver(() => all.forEach((paint) => paint(0))).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  };
+  // ── จบ ui กลาง ──
 
+  // เลื่อนหน้าแบบควบคุมระยะเวลา ไม่ให้ CSS smooth ซ้อนกับ requestAnimationFrame
+  let pageScrollFrame = 0;
   function stopPageScroll() {
     if (pageScrollFrame) cancelAnimationFrame(pageScrollFrame);
     pageScrollFrame = 0;
@@ -5003,6 +5175,41 @@
     });
   }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // เล่นครั้งเดียวต่อการเปิดหน้าเมื่อเลื่อนมาถึง: ราคา อัตราแลกเปลี่ยน และลูกศรใน #contact · อยู่ในจอแล้วตอนโหลด = แสดงครบเลย
+  const onArrive = (el, threshold, play) => {
+    if (!el || reducePageMotion.matches) return;
+    let first = true;
+    new IntersectionObserver((es, me) => {
+      const e = es[es.length - 1];
+      if (first) { first = false; if (e.intersectionRatio > 0 || e.boundingClientRect.top < 0) me.disconnect(); else el.classList.add('hold'); return; }
+      if (e.intersectionRatio < threshold && e.boundingClientRect.top > 0) return;
+      me.disconnect(); el.classList.remove('hold'); play();
+    }, { threshold }).observe(el);
+  };
+  const appear = { duration: 200, easing: 'ease', fill: 'backwards' };
+  // ราคาเดิมโดนขีดฆ่าก่อน แล้วราคาใหม่กลิ้งลงมา
+  const price = document.querySelector('.plan-loc .plan-price-box');
+  onArrive(price, .65, () => {
+    const was = price.querySelector('.plan-price-was'), now = price.querySelector('.plan-num');
+    was.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 420, delay: 250, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'backwards', pseudoElement: '::after' });
+    now.parentElement.animate([{ opacity: 0 }, { opacity: 1 }], { ...appear, delay: 600 });
+    roll(now, now.textContent, was.textContent.match(/[\d,]+/)[0], 700, 900);
+  });
+  // Job Queue ถึงรอบ: สถานะเป็น In Process อัตราของวันเข้ามาทีละสกุล แล้วกลับเป็น Ready
+  const rates = document.querySelector('.bx-tbl'), jobStatus = document.querySelector('#bx-3 .bx-form dd.bx-st');
+  onArrive(rates, .4, () => {
+    const say = (text) => { jobStatus.textContent = text; jobStatus.animate([{ opacity: 0 }, { opacity: 1 }], appear); };
+    say('In Process');
+    rates.querySelectorAll('td:last-child').forEach((td, i) => {
+      const delay = 700 + i * 160;
+      td.animate([{ opacity: 0 }, { opacity: 1 }], { ...appear, delay });
+      roll(td, td.textContent, td.textContent.replace(/\d/g, '0'), delay, 900);
+    });
+    setTimeout(say, 2200, 'Ready');
+  });
+  const arrow = document.querySelector('.ci-arrow');
+  onArrive(arrow, .9, () => arrow.querySelectorAll('path').forEach((p, i) => ink(p, 200 + i * 330)));
 
   // Microsoft-style pill tabs: accessible click + keyboard navigation
   const featureTabs = Array.from(document.querySelectorAll('.feature-tab'));
@@ -5094,7 +5301,7 @@
     bar.querySelector('.bc-prev').addEventListener('click', () => strip.scrollBy({ left: -strip.clientWidth * .6 }));
   }
 
-  // ponytail: slider เลื่อนอัตโนมัติ — vanilla, หยุดเฉพาะตอน hover/แตะ/อยู่นอกจอ
+  // ponytail: slider เลื่อนอัตโนมัติ — vanilla, หยุดเฉพาะตอน hover/แตะ/อยู่นอกจอ/มีภาพหรือคลิปเปิดซ้อนหน้า
   const slider = document.querySelector('.slider');
   if (slider) {
     const figs = Array.from(slider.querySelectorAll('figure'));
@@ -5189,7 +5396,7 @@
     playBtn.addEventListener('click', () => { userPaused = !userPaused; syncPlayBtn(); });
 
     setInterval(() => {
-      if (paused || userPaused || !inView || document.hidden || figs.length < 2) return;
+      if (paused || userPaused || !inView || document.hidden || figs.length < 2 || document.querySelector('dialog[open]')) return;
       advance(1);
     }, 3500);
   }
@@ -5265,6 +5472,66 @@
     });
   }
 
+  // ภาพขนาดเต็มเปิดซ้อนหน้า ไม่พาออกไปหน้าไฟล์ภาพ: โตออกจากภาพที่กด ปิดแล้วหดกลับ
+  // ตัวอย่างรายงานดูต่อกันได้ทั้งชุด (ปุ่ม ลูกศรซ้ายขวา หรือปัด) สไลด์ข้างหลังเลื่อนตาม · ภาพหน้าจอใน #business-central เปิดทีละภาพ
+  // ไม่มี JS / ไม่มี <dialog> / กดพร้อม Ctrl = ลิงก์เปิดไฟล์ภาพเหมือนเดิม
+  const zoom = document.getElementById('zoom');
+  if (zoom.showModal) {
+    const $z = (s) => zoom.querySelector(s), pic = $z('.zoom-pic'), big = document.createElement('img');
+    const shots = [...document.querySelectorAll('.slider figure > a')];
+    let link, touch;
+    const full = (on, x = .5, y = 0) => {
+      zoom.classList.toggle('full', on); $z('.zoom-full').setAttribute('aria-pressed', String(on));
+      pic.scrollTo({ left: x * big.offsetWidth - pic.clientWidth / 2, top: y * big.offsetHeight - pic.clientHeight / 2, behavior: 'instant' });
+    };
+    const put = (a) => {
+      link = a; full(false);
+      const small = a.querySelector('img'), n = shots.indexOf(a), url = a.href;
+      big.style.setProperty('--w', small.getAttribute('width')); big.style.setProperty('--h', small.getAttribute('height'));
+      big.alt = small.alt; big.src = small.complete && small.currentSrc || url;   // ภาพย่อโหลดแล้ว ขึ้นได้ทันที ไฟล์เต็มมาแทนเมื่อพร้อม
+      if (big.src !== url) { const f = new Image(); f.src = url; f.decode().then(() => { if (link === a) big.src = url; }).catch(() => {}); }
+      $z('.zoom-cap').textContent = a.closest('figure')?.querySelector('figcaption')?.textContent || small.alt;
+      if (n >= 0) $z('.zoom-cap').insertAdjacentHTML('beforeend', '<b>' + (n + 1) + ' / ' + shots.length + '</b>');
+      $z('.zoom-prev').hidden = $z('.zoom-next').hidden = n < 0;
+    };
+    // ขนาดจริงไม่ใหญ่กว่าที่เห็นอยู่ = ไม่มีปุ่มขยาย
+    const fit = () => { if (!zoom.classList.contains('full')) $z('.zoom-full').hidden = big.offsetWidth >= big.style.getPropertyValue('--w') - 1; };
+    const step = (d) => {
+      const n = shots.indexOf(link);
+      if (n < 0 || zoom.shut) return;
+      const a = shots[(n + d + shots.length) % shots.length], f = a.parentElement, s = f.parentElement;
+      put(a); fit();
+      s.scrollTo({ left: f.offsetLeft - (s.clientWidth - f.offsetWidth) / 2, behavior: 'instant' });
+      if (!reducePageMotion.matches) big.animate([{ opacity: 0, transform: 'translateX(' + d * 36 + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.75,.2,1)' });
+    };
+    const shut = () => { full(false); shrink(zoom, big, link.querySelector('img')); };
+    pic.append(big);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest?.('.slider figure > a, .bc-shot a, a.bc-m');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); put(a); grow(zoom, big, a.querySelector('img')); fit();
+    });
+    $z('.zoom-prev').addEventListener('click', () => step(-1));
+    $z('.zoom-next').addEventListener('click', () => step(1));
+    $z('.zoom-close').addEventListener('click', shut);
+    $z('.zoom-full').addEventListener('click', () => full(!zoom.classList.contains('full')));
+    big.addEventListener('click', (e) => {
+      const r = big.getBoundingClientRect();
+      if (!$z('.zoom-full').hidden) full(!zoom.classList.contains('full'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
+    });
+    zoom.addEventListener('click', (e) => { if (e.target === zoom || e.target === pic) shut(); });
+    zoom.addEventListener('cancel', (e) => { e.preventDefault(); shut(); });
+    zoom.addEventListener('close', () => link.focus({ preventScroll: true }));   // ภาพที่ปิดอยู่ ไม่ใช่ภาพแรกที่กด
+    document.addEventListener('keydown', (e) => { if (zoom.open && !zoom.classList.contains('full') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) step(e.key === 'ArrowRight' ? 1 : -1); });
+    pic.addEventListener('touchstart', (e) => { touch = e.touches.length === 1 && !(window.visualViewport?.scale > 1.05) && !zoom.classList.contains('full') && e.touches[0]; }, { passive: true });
+    pic.addEventListener('touchend', (e) => {
+      if (!touch) return;
+      const x = e.changedTouches[0].clientX - touch.clientX, y = e.changedTouches[0].clientY - touch.clientY;
+      if (Math.abs(x) > 48 && Math.abs(x) > Math.abs(y) * 1.5) step(x < 0 ? 1 : -1);
+    }, { passive: true });
+    window.addEventListener('resize', fit);
+  }
+
   // คลิปมีเสียงแบบหน้า Business Central ของ Microsoft: ภาพปก + ปุ่ม ▶ ไม่มีอะไรเล่นเอง
   // ลิงก์ a[data-film] ชี้ id ของ dialog ตัวเอง: คลิป hero (#film) · คลิป Localization คืออะไร ในกล่อง 💡 ของ #features (#film-loc)
   // กดแล้วเปิดคลิปเต็มซ้อนหน้าและเล่นทันที (ผู้ชมกดเอง) · ไม่มี JS / เบราว์เซอร์ไม่มี <dialog> = ลิงก์เปิดไฟล์คลิปตรง ๆ
@@ -5272,19 +5539,20 @@
   document.querySelectorAll('a[data-film]').forEach((filmLink) => {
     const film = document.getElementById(filmLink.dataset.film);
     if (!film || !film.showModal) return;
-    const fv = film.querySelector('video');
+    const fv = film.querySelector('video'), out = () => { fv.pause(); shrink(film, film, filmLink.querySelector('img')); };
     filmLink.addEventListener('click', (e) => {
       e.preventDefault();
       // คลิปที่อยู่ลึกในหน้าไม่ใส่ poster ไว้ใน markup (โหลดตั้งแต่เปิดหน้า) — ใช้ภาพปกที่ผู้ชมเห็นอยู่แล้ว ไม่โหลดซ้ำ
       if (!fv.poster) fv.poster = filmLink.querySelector('img').currentSrc;
-      film.showModal();
+      grow(film, film, filmLink.querySelector('img'));
       fv.play().catch(() => {});
     });
-    film.querySelector('.film-close').addEventListener('click', () => film.close());
+    film.querySelector('.film-close').addEventListener('click', out);
+    film.addEventListener('cancel', (e) => { e.preventDefault(); out(); });
     // ปิดเฉพาะเมื่อกดลงและปล่อยบนพื้นหลัง — ลากแถบเวลาเลยขอบคลิปแล้วปล่อยข้างนอกต้องไม่ปิด
     let downOnBackdrop = false;
     film.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === film; });
-    film.addEventListener('click', (e) => { if (downOnBackdrop && e.target === film) film.close(); });
+    film.addEventListener('click', (e) => { if (downOnBackdrop && e.target === film) out(); });
     film.addEventListener('close', () => fv.pause());
     // ชื่อคลิปใน event = id ของ dialog — คลิป hero ยังส่ง 'film' เหมือนเดิม สถิติเก่าต่อกันได้
     fv.addEventListener('playing', () => trackSeoEvent('clip_play', { clip: film.id }), { once: true });
@@ -5384,6 +5652,8 @@
     cookieBar.hidden = false;
     document.getElementById('cookie-accept').focus();
   });
+
+  copyButtons((name, p) => trackSeoEvent(name, p));
 
   // วัดผล Lead หลังได้รับ consent แล้วเท่านั้น
   function trackSeoEvent(eventName, parameters = {}) {
@@ -5554,7 +5824,6 @@
       manLiveSub: { th: 'โหมดค้นจริง', en: 'Live lookup' },
       rdLiveSub: { th: 'ตามทะเบียนกรมสรรพากร ณ ตอนนี้', en: 'From the Revenue Department registry, just now' },
       liveWait: { th: 'กำลังถามทะเบียนกรมสรรพากร…', en: 'Asking the Revenue Department registry…' },
-      liveWaitCol: { th: 'รอคำตอบ', en: 'Waiting' },
       liveOk: { th: '<b>ข้อมูลจริงจากทะเบียนภาษีมูลค่าเพิ่ม</b>', en: '<b>Live from the VAT registry</b>' },
       liveVat: { th: 'จด VAT เมื่อ', en: 'VAT registered' },
       liveHq: { th: 'สำนักงานใหญ่', en: 'Head office' },
@@ -5580,6 +5849,28 @@
     const slow = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let vsLang = 'th', cur = CASES[0], picked = 0, live = null;
     const typed = {};   /* เลขที่ผู้ใช้พิมพ์เอง แยกตามสถานการณ์ */
+    const tax = byId('vs-tax'), field = tax.parentElement, sweep = field.querySelector('.vs-run'), digits = field.querySelector('.vs-n');
+    // นับหลักในช่อง · ครบ 13 ตอนพิมพ์ = ลากเครื่องหมายถูก
+    function count(typing) {
+      const n = tax.value.replace(/\D/g, '').length;
+      if (n !== 13) digits.textContent = n + '/13';
+      else if (!digits.querySelector('svg')) { digits.innerHTML = ico('vsi-tick'); if (typing) ink(digits.querySelector('svg')); }
+      bad(false);
+    }
+    function bad(on) {
+      field.classList.toggle('bad', on);
+      if (on) tax.setAttribute('aria-invalid', 'true'); else tax.removeAttribute('aria-invalid');
+      if (on && !reducePageMotion.matches) field.animate([0, -7, 6, -4, 2, 0].map((x) => ({ transform: 'translateX(' + x + 'px)' })), { duration: 340, easing: 'ease-in-out' });
+    }
+    // รอกรมสรรพากรตอบ: เส้นวิ่งใต้ช่องกับแถบแทนข้อมูลที่กำลังมา หยุดเองเมื่อวาดคำตอบ (เป็นการรอจริง ไม่ใช่ของตกแต่ง)
+    let waiting = [];
+    function busy(on) {
+      waiting.forEach((a) => a.cancel()); waiting = [];
+      sweep.classList.toggle('on', on && !reducePageMotion.matches);
+      if (!on || reducePageMotion.matches) return;
+      waiting = [sweep.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(295%)' }], { duration: 1100, iterations: Infinity, easing: 'ease-in-out', pseudoElement: '::before' }),
+        ...[...byId('vs-rd').querySelectorAll('.vs-wait')].map((w, i) => w.animate([{ opacity: 1 }, { opacity: .45 }, { opacity: 1 }], { duration: 1100, delay: i * 110, iterations: Infinity, easing: 'ease-in-out' }))];
+    }
 
     CASES.forEach((c, i) => {
       const b = document.createElement('button');
@@ -5629,6 +5920,7 @@
       const br = byId('vs-branch');
       br.value = mine ? mine.branch : (cur.branch || '');
       br.placeholder = T.anyBranch[vsLang];
+      busy(false); count();
 
       byId('vs-man').innerHTML = rows(cur.man, cur.bad, false);
       document.querySelector('[data-vs="hdManSub"]').textContent = (cur.manSub || T.hdManSub)[vsLang];
@@ -5690,15 +5982,17 @@
       document.querySelector('[data-vs="hdRdSub"]').textContent = T.rdLiveSub[vsLang];
       byId('vs-man').innerHTML = none('manLive');
       const res = byId('vs-result'), rd = byId('vs-rd');
+      busy(false);
 
       if (live.state === 'busy') {
         res.innerHTML = '<div class="vs-msg ask">' + ico('vsi-search') + '<p>' + T.liveWait[vsLang] + '</p></div>';
-        rd.innerHTML = none('liveWaitCol');
+        rd.innerHTML = FIELDS[vsLang].map((name, i) => '<div class="vs-line"><dt>' + name + '</dt><dd><span class="vs-wait" style="width:' + [82, 66, 74, 44, 22, 38][i] + '%"></span></dd></div>').join('');
         byId('vs-cost').textContent = '';
+        busy(true);
         return;
       }
       if (live.state === 'err') {
-        res.innerHTML = '<div class="vs-msg stop">' + ico('vsi-warn') + '<p>' + live.msg + '</p></div>';
+        res.innerHTML = '<div class="vs-msg stop" role="alert">' + ico('vsi-warn') + '<p>' + live.msg + '</p></div>';
         rd.innerHTML = none('none');
         byId('vs-cost').textContent = T.liveCostErr[vsLang];
         return;
@@ -5713,13 +6007,15 @@
     }
 
     async function lookup(tin, branch) {
-      live = { state: 'busy' };
+      const ask = live = { state: 'busy' };   // ระหว่างรอ ผู้ใช้กดอย่างอื่นไปแล้ว = ทิ้งคำตอบนี้
       drawLive();
       try {
         const r = await fetch(VAT_API + '?tin=' + tin + (branch ? '&branch=' + branch : ''));
         const d = await r.json();
+        if (live !== ask) return;
         live = d.ok ? { state: 'ok', data: d } : { state: 'err', msg: esc(d.message || '') || T.liveErr[vsLang] };
       } catch (e) {
+        if (live !== ask) return;
         live = { state: 'err', msg: T.liveErr[vsLang] };
       }
       drawLive();
@@ -5728,7 +6024,7 @@
     function go() {
       const tin = dig(byId('vs-tax').value), branch = dig(byId('vs-branch').value);
       if (VAT_API && (tin !== cur.tax || branch !== dig(cur.branch))) {
-        if (tin.length !== 13) { live = { state: 'err', msg: T.liveBadTin[vsLang] }; drawLive(); return; }
+        if (tin.length !== 13) { live = { state: 'err', msg: T.liveBadTin[vsLang] }; drawLive(); bad(true); tax.focus(); return; }
         lookup(tin, branch);
         return;
       }
@@ -5747,6 +6043,7 @@
     [byId('vs-tax'), byId('vs-branch')].forEach((el) =>
       el.addEventListener('input', () => {
         typed[CASES.indexOf(cur)] = { tin: byId('vs-tax').value, branch: byId('vs-branch').value };
+        if (el === tax) count(true);
       }));
 
     byId('vs-go').addEventListener('click', go);
@@ -5890,6 +6187,32 @@
 
     function say(html) { status.innerHTML = html; }
 
+    /* มือถือปฏิทินคลี่จากไม่กี่วันเป็น 30 วันแล้วหุบกลับ: สิ่งที่แตะต้องอยู่ใต้นิ้วที่เดิม ไม่งั้นทั้งปฏิทินและผลการย้ายหลุดไปนอกจอ
+       แถบบอกผลเกาะใต้เมนูตั้งแต่เลือกกลุ่ม (.told) · ปิด overflow-anchor ชั่วคราว ไม่งั้นเบราว์เซอร์เลื่อนชดเชยซ้ำอีกรอบ */
+    const board = cal.closest('.bf-board'), phone = window.matchMedia('(max-width: 760px)');
+    function hold(sel, change) {
+      const at = () => cal.querySelector(sel).getBoundingClientRect().top, root = document.documentElement;
+      const was = at(), keys = cal.contains(document.activeElement);
+      root.style.overflowAnchor = 'none';
+      board.classList.add('told');
+      change();
+      if (phone.matches) {
+        window.scrollBy({ top: at() - was, behavior: 'instant' });
+        // สิ่งที่แตะต้องไม่จมอยู่หลังแถบที่เพิ่งเกาะ
+        window.scrollBy({ top: Math.min(0, at() - 6 - status.closest('.bf-bar').getBoundingClientRect().bottom), behavior: 'instant' });
+      }
+      requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
+      if (keys) cal.querySelector('[data-id="' + cur + '"]').focus({ preventScroll: true });   // ปฏิทินวาดใหม่ทั้งแผ่น โฟกัสจึงหาย
+    }
+    // กลุ่มที่ย้ายเลื่อนจากวันเดิม (หรือจากจุดที่ปล่อยเมาส์) ไปหาวันใหม่ ไม่เลยขอบปฏิทิน
+    function glideChip(id, from) {
+      if (reducePageMotion.matches) return;
+      const chip = cal.querySelector('[data-id="' + id + '"]'), b = chip.getBoundingClientRect(), box = cal.getBoundingClientRect();
+      const top = Math.max(box.top, b.top - innerHeight * .6, Math.min(from.top, box.bottom - b.height, b.top + innerHeight * .6));
+      const far = { transform: 'translate(' + (Math.max(box.left, Math.min(from.left, box.right - b.width)) - b.left) + 'px,' + (top - b.top) + 'px)', boxShadow: '0 8px 18px rgba(1,47,42,.28)' };
+      chip.animate([{ ...far, zIndex: 3, position: 'relative' }, { transform: 'none', boxShadow: '0 0 0 rgba(1,47,42,0)', zIndex: 3, position: 'relative' }], { duration: 450, easing: 'cubic-bezier(.2,.75,.2,1)' });
+    }
+
     function drawDoc() {
       const g = groups.find((x) => x.id === cur);
       const box = byId('bfDoc');
@@ -5959,17 +6282,18 @@
       drawDoc();
     }
 
-    function move(id, day) {
+    function move(id, day, spot) {
       const g = groups.find((x) => x.id === id);
       if (!g) return;
       const from = g.d;
       picked = null;
-      if (from === day) { drawCal(); say(T.same[lang] + ' — ' + esc(g.n)); return; }
+      spot = spot || cal.querySelector('[data-id="' + id + '"]').getBoundingClientRect();
+      if (from === day) { hold('[data-day="' + day + '"]', () => { drawCal(); say(T.same[lang] + ' — ' + esc(g.n)); }); return; }
       g.d = day;
-      drawCal();
-      say(lang === 'th'
+      hold('[data-day="' + day + '"]', () => { drawCal(); say(lang === 'th'
         ? 'เลื่อน <b>' + esc(g.n) + '</b> จาก ' + from + ' ก.ย. ไป <b>' + day + ' ก.ย.</b> · ' + g.inv + ' ใบ ' + baht(g.amt)
-        : 'Moved <b>' + esc(g.n) + '</b> from Sep ' + from + ' to <b>Sep ' + day + '</b> — ' + g.inv + ' invoices, ' + baht(g.amt));
+        : 'Moved <b>' + esc(g.n) + '</b> from Sep ' + from + ' to <b>Sep ' + day + '</b> — ' + g.inv + ' invoices, ' + baht(g.amt)); });
+      glideChip(id, spot);
     }
 
     cal.addEventListener('dragstart', (e) => {
@@ -5994,15 +6318,15 @@
       if (!c || c.classList.contains('blank')) return;
       e.preventDefault();
       c.classList.remove('over');
-      move(e.dataTransfer.getData('text/plain'), +c.dataset.day);
+      const id = e.dataTransfer.getData('text/plain'), chip = cal.querySelector('[data-id="' + CSS.escape(id) + '"]');   // ข้อความจากที่อื่นก็ลากมาวางได้
+      if (chip) move(id, +c.dataset.day, { left: e.clientX - chip.offsetWidth / 2, top: e.clientY - chip.offsetHeight / 2 });
     });
     cal.addEventListener('click', (e) => {
       const chip = e.target.closest('.bf-chip');
       if (chip) {
         picked = picked === chip.dataset.id ? null : chip.dataset.id;
         cur = chip.dataset.id;
-        drawCal();
-        say(picked ? T.chose[lang] : T.cleared[lang]);
+        hold('[data-id="' + cur + '"]', () => { drawCal(); say(picked ? T.chose[lang] : T.cleared[lang]); });
         return;
       }
       const c = e.target.closest('.bf-day.pick');
@@ -6014,7 +6338,7 @@
       if (c && picked) { e.preventDefault(); move(picked, +c.dataset.day); }
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && picked) { picked = null; drawCal(); say(T.cleared[lang]); }
+      if (e.key === 'Escape' && picked) hold('[data-id="' + picked + '"]', () => { picked = null; drawCal(); say(T.cleared[lang]); });
     });
     byId('bfReset').addEventListener('click', () => {
       groups = SEED.map((g) => ({ ...g }));
@@ -6022,13 +6346,17 @@
       cur = 'g1';
       drawCal();
       say(T.didReset[lang]);
+      // กดจากแถบที่เกาะจออยู่กลางเดือน: ปฏิทินสั้นลง กลับไปเริ่มที่ต้นปฏิทิน
+      const gap = cal.getBoundingClientRect().top - status.closest('.bf-bar').getBoundingClientRect().bottom;
+      if (phone.matches && gap < 0) window.scrollBy({ top: gap - 26, behavior: 'instant' });
     });
 
     window.renderBillingFlow = (l) => {
       lang = l;
       document.querySelectorAll('[data-bf]').forEach((el) => { el.innerHTML = T[el.dataset.bf][lang]; });
       drawCal();
-      say(T.hint[lang]);
+      board.classList.toggle('told', !!picked);
+      say(T[picked ? 'chose' : 'hint'][lang]);
     };
     window.renderBillingFlow('th');
   })();
@@ -6205,7 +6533,30 @@
     }
 
     let cur = -1, timer = 0;
-    function show(i) {
+    // ขั้นแบบ ภ.พ.36: ยอดจ่ายกับยอดภาษีลอยจากสมุดรายวันลงช่อง 1 และ 2 ตัวเลขในแบบจึงเห็นที่มา · เปลี่ยนขั้นกลางทาง = เลิก แบบเต็มครบทันที
+    let flight = [];
+    function land() { flight.forEach((x) => x.cancel ? x.cancel() : x.remove()); flight = []; }
+    function fly(scene) {
+      const doc = scene.querySelector('[data-doc="form"]'), rise = new DOMMatrix(getComputedStyle(doc).transform).m42;
+      const text = (el) => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect(); };
+      const boxes = [...doc.querySelectorAll('.p36-form-b > .p36-num')], words = doc.querySelector('.p36-form-w'), start = 350, each = 750;
+      ['[data-k="g2b"] .p36-cr', '[data-k="g1d"] .p36-cr'].forEach((sel, k) => {
+        const f = document.createElement('span'), box = boxes[k], a = text(scene.querySelector(sel)), b = text(box), delay = start + k * (each + 150);
+        f.className = 'p36-num p36-fly'; f.setAttribute('aria-hidden', 'true'); f.textContent = box.textContent; f.style.fontSize = getComputedStyle(box).fontSize;
+        scene.append(f);
+        const own = text(f), x = b.left - own.left, y = b.top - rise - own.top;
+        flight.push(f, f.animate([
+          { opacity: 1, transform: 'translate(' + (a.left - own.left) + 'px,' + (a.top - own.top) + 'px) scale(' + a.width / b.width + ')' },
+          { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px)' }], { delay, duration: each, easing: 'cubic-bezier(.2,.75,.2,1)' }),
+          box.animate([{ opacity: 0 }, { opacity: 0 }], { duration: delay + each }),
+          box.parentElement.animate([{ backgroundColor: '#FDF4E0' }, { backgroundColor: '#fff' }], { delay: delay + each, duration: 600, easing: 'ease' }));
+      });
+      const all = start + each * 2 + 150;
+      flight.push(words.animate([{ opacity: 0 }, { opacity: 0, offset: all / (all + 300) }, { opacity: 1 }], { duration: all + 300 }));
+      flight[flight.length - 1].onfinish = land;
+    }
+    function show(i, redraw) {
+      land();
       cur = i;
       stepsEl.querySelectorAll('button').forEach((b, k) => {
         b.classList.toggle('on', k === i);
@@ -6223,6 +6574,12 @@
       const led = scene.querySelector('.p36-led');
       led.querySelectorAll('.p36-grp[data-from]').forEach((g) => g.classList.toggle('pend', i < +g.dataset.from));
       led.querySelectorAll('[data-k]').forEach((el) => el.classList.toggle('hi', !!s && s.hi.includes(el.dataset.k)));
+      if (s && s.doc === 'form' && !redraw && !reducePageMotion.matches) {
+        // มือถือแบบ ภ.พ.36 อยู่ใต้จอ: ออกตัวตอนช่อง 1 โผล่ จึงได้เห็น
+        const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { land(); fly(scene); } });
+        flight = [{ cancel: () => seen.disconnect() }];
+        seen.observe(scene.querySelector('.p36-form-b > .p36-num'));
+      }
     }
     function syncPlay() {
       byId('p36-play').innerHTML = ic(timer ? 'stop' : 'play') + '<span>' + L(timer ? T.stop : T.play) + '</span>';
@@ -6264,7 +6621,7 @@
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden) stopPlay(); });
 
-    window.renderPP36 = (l) => { lang = l; drawStatic(); show(cur); };
+    window.renderPP36 = (l) => { lang = l; land(); drawStatic(); show(cur, true); };
     window.renderPP36('th');
   })();
 
@@ -6421,6 +6778,7 @@
     ['.plan-excl', 'Excludes Microsoft licences · annual support · customisation'],
     ['.pricing-excludes', '<strong>Additional information</strong>*Prices and service fees exclude Microsoft licences, annual support fees, and additional customisation.'],
     ['#contact h2', 'Let\'s talk about the right system for your business'],
+    ['#contact .ci-list li:nth-child(1) > span', 'Bang Na, Bangkok 10260'],
     ['.cal-actions .cal-line .cal-copy', '<strong>Chat on LINE</strong><span>Talk to us right away</span>'],
     ['.line-qr figcaption', '<strong>Scan to add us on LINE</strong>'],
     ['.profile-quote', '<p>I believe ERP implementation has reached a new stage, where businesses can adopt new systems faster and with greater confidence, with AI supporting every step of the journey — from analysis and solution design to development and ongoing support in real-world operations.</p><p>With hands-on experience in ERP consulting and implementation, I am committed to delivering practical solutions that fit your business needs, create measurable value, and make the most of your investment.</p>'],
@@ -6519,9 +6877,14 @@
     ['.slider figure img[src$="doc-credit-note.webp"]', 'alt', 'Credit Note'],
     ['.slider figure img[src$="doc-stock-card.webp"]', 'alt', 'Stock movement report (Stock Card)'],
     ['.slider figure img[src$="doc-fixed-asset.webp"]', 'alt', 'Fixed Asset Register'],
-    ['.line-qr img', 'alt', 'QR code to add Line ID 0841487480'],
+    ['.line-qr img', 'alt', 'QR code to add LINE ID 0841487480'],
     ['.footer-menu', 'aria-label', 'Footer menu'],
     ['#cookie-bar', 'aria-label', 'Cookie consent'],
+    ['#zoom', 'aria-label', 'Full-size image'],
+    ['.zoom-prev', 'aria-label', 'Previous image'],
+    ['.zoom-next', 'aria-label', 'Next image'],
+    ['.zoom-full', 'aria-label', 'Actual size'],
+    ['.zoom-close', 'aria-label', 'Close image'],
     ['.topnav .dbd', 'aria-label', 'DBD Registered — e-commerce registration mark, Department of Business Development, Thailand'],
     ['header .hero-learn-link', 'aria-label', 'Learn more about Business Central on the Microsoft website (opens in a new tab)'],
     ['meta[name="description"]', 'content', 'End-to-end ERP implementation for Thai businesses — from process analysis, system setup, development, and data migration to user training and post-go-live support, with Thai accounting and tax fully covered.'],
@@ -6529,7 +6892,7 @@
   const EN_TITLE = 'Business Central Implementation + Thai Localization | JWIC Consulting';
   const thHtmlCache = new Map(), thAttrCache = new Map(), thTitle = document.title;
 
-  function applyLang(lang) {
+  function applyLang(lang, tap) {
     I18N.forEach(([sel, en, th]) => {
       document.querySelectorAll(sel).forEach(el => {
         if (!thHtmlCache.has(el)) thHtmlCache.set(el, el.innerHTML);
@@ -6552,15 +6915,11 @@
     if (window.syncSlidePlay) window.syncSlidePlay();
     if (window.syncClips) window.syncClips();
     if (window.syncMenuLabel) window.syncMenuLabel();
-    document.querySelectorAll('.lang button').forEach(b => {
-      const on = b.dataset.lang === lang;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
+    markLang(lang, tap);
     localStorage.setItem('site_lang', lang);
   }
   document.querySelectorAll('.lang button').forEach(b =>
-    b.addEventListener('click', () => { applyLang(b.dataset.lang); trackSeoEvent('lang_switch', { lang: b.dataset.lang }); }));
+    b.addEventListener('click', () => { applyLang(b.dataset.lang, true); trackSeoEvent('lang_switch', { lang: b.dataset.lang }); }));
   // ต้องรันทุกครั้งที่โหลด ไม่ใช่เฉพาะตอนเป็น 'en' — ไม่งั้นคำแปลไทยของกล่องคุกกี้
   // และปุ่มจองคิว (ที่มีอยู่ใน I18N อยู่แล้ว) ไม่เคยถูกใช้เลยบนหน้าที่ default เป็นไทย
   applyLang(localStorage.getItem('site_lang') || 'th');

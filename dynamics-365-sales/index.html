@@ -336,6 +336,7 @@
     display: grid; grid-template-columns: 1fr 1.15fr; 
   }
   .ci-name { font-weight: 600; margin-bottom: 2px; }
+  .ci-role { font-family: "Anuphan", sans-serif; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 18px; }
   .ci-list { list-style: none; display: grid; }
   .ci-list li { display: flex; align-items: center; gap: 12px; }
   .ci-list svg { width: 20px; height: 20px; flex-shrink: 0; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -356,6 +357,12 @@
     font-size: .92rem;
   }
   .cookie-bar[hidden] { display: none; }
+  /* เลื่อนขึ้นจากขอบล่าง กดแล้วเลื่อนกลับลงไป · เบราว์เซอร์ที่ไม่รู้จัก @starting-style = ขึ้นและหายทันทีเหมือนเดิม */
+  @media (prefers-reduced-motion: no-preference) {
+    .cookie-bar { transition: translate .32s cubic-bezier(.2,.75,.2,1), display .32s allow-discrete; }
+    .cookie-bar[hidden] { translate: 0 calc(100% + 32px); transition-duration: .25s; }
+    @starting-style { .cookie-bar { translate: 0 calc(100% + 32px); } }
+  }
   .cookie-bar p { margin: 0; font-size: .88rem; line-height: 1.5; text-wrap: pretty; }
   .cookie-actions { display: flex; gap: 10px; }
   .cookie-bar button {
@@ -562,7 +569,11 @@
     color: var(--ui-muted); background: transparent;
     border: 1px solid var(--ui-line); border-radius: var(--ui-radius-btn);
   }
-  .topnav .lang button.on { color: #fff; background: var(--ui-primary); border-color: var(--ui-primary); }
+  /* พื้นของภาษาที่เลือกอยู่บน ::before แล้วเลื่อนไปหาปุ่มใหม่ (markLang ในสคริปต์) แบบเดียวกับแท็บ */
+  .lang { isolation: isolate; }
+  .topnav .lang button { position: relative; }
+  .topnav .lang button.on { color: #fff; background: none; border-color: var(--ui-primary); }
+  .topnav .lang button.on::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--ui-primary); box-shadow: 0 0 0 1px var(--ui-primary); }
   .lang-m { display: none; }
   @media screen and (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
@@ -719,7 +730,7 @@
     html { scroll-padding-top: 0; }
     body { background: #fff; color: #10241f; font-size: 13px; }
     *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; }
-    .skip-link, .cookie-bar, .topnav .links, .topnav .social, .topnav .lang, .menu-toggle, .form-heading, .contact-form, .footer-menu, #cookie-manage, footer a[href="#contact"] { display: none !important; }
+    .skip-link, .cookie-bar, .topnav .links, .topnav .social, .topnav .lang, .menu-toggle, .form-heading, .contact-form, .ci-copy, .footer-menu, #cookie-manage, footer a[href="#contact"] { display: none !important; }
     .topnav { position: static; border-bottom: 1px solid #c9d6d2; }
     .topnav .wrap { min-height: 0; padding-block: 0 8px; }
     .wrap { max-width: none; padding-left: 0; padding-right: 0; }
@@ -808,7 +819,7 @@
   .cookie-bar button.accept { background: var(--sales-navy); border-color: var(--sales-navy); }
   .np, .np-fold { --np-on: var(--sales-ice); }
   .topnav a:focus-visible, .topnav button:focus-visible { outline: 2px solid var(--sales-navy-mid); outline-offset: 2px; }
-  #contact a:focus-visible, footer a:focus-visible { outline: 2px solid var(--sales-navy-light); outline-offset: 3px; }
+  #contact :is(a, button):focus-visible, footer a:focus-visible { outline: 2px solid var(--sales-navy-light); outline-offset: 3px; }
   /* a phrase stays whole while it fits its column, and wraps inside when the reader enlarges the text */
   .sp .nb, #contact .nb { display: inline-block; max-width: 100%; white-space: normal; }
   .sp { padding: var(--sec) 0; color: var(--ui-ink); background: #fff; }
@@ -927,7 +938,22 @@
   #contact .ci-list svg { stroke: var(--sales-navy-light); }
   section#contact h2 { max-width: 620px; margin-bottom: 36px; font-weight: 600; }
   #contact .ci-list, #contact .ci-list a, #contact .ci-list span { color: var(--sales-on-ink); }
-  #contact .ci-name { margin-bottom: 18px; }
+  #contact .ci-role { color: var(--sales-on-ink); }
+  .ci-copy {
+    position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; margin-left: auto; padding: 0 12px 0 10px; white-space: nowrap;
+    font: inherit; font-size: .84rem; cursor: pointer; color: inherit; background: none; border: 1px solid rgba(255,255,255,.34); border-radius: 999px; transition: background .125s ease;
+  }
+  .ci-copy::after { content: ""; position: absolute; inset: -5px; }
+  .ci-copy:hover { background: rgba(255,255,255,.1); }
+  #contact .ci-copy svg { width: 17px; height: 17px; stroke: currentColor; }
+  #contact .ci-copy.done svg { stroke-width: 2.6; }
+  .ci-told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 640px) {
+    /* ไม่มีที่ให้คำข้างอีเมล (คำยาวขึ้นตอนกดแล้วด้วย) เหลือไอคอน พอกดแล้วเป็นเครื่องหมายถูก */
+    .ci-copy { flex: 0 0 34px; justify-content: center; width: 34px; padding: 0; }
+    .ci-copy > span { display: none; }
+  }
+  @media (min-width: 641px) { #contact .ci-list { max-width: 420px; } }   /* ปุ่มคัดลอกอยู่ใกล้ข้อความของมัน */
   @media (min-width: 901px) {
     /* words and details left, the QR and its button in one glass frame right, level with all of them */
     section#contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 72px; }
@@ -979,7 +1005,7 @@
   }
   @media (max-width: 760px) {
     /* LINE stays in reach on a phone: the next button is five screens down */
-    .topnav .social { display: flex; }
+    .topnav .social { display: flex; margin-left: auto; }
     .topnav .social a { position: relative; width: 34px; height: 34px; }
     .topnav .social a::after { content: ""; position: absolute; inset: -5px; }
     .topnav .social svg { width: 18px; height: 18px; }
@@ -988,6 +1014,7 @@
     footer .footer-menu { grid-template-rows: none; }
     footer .footer-reach { margin-top: 0; }
   }
+  @media (min-width: 390px) and (max-width: 640px) { .topnav .wrap > .menu-toggle { margin-left: 0; } }
   /* 641-740px ปุ่ม TH/EN ใช้ที่ของ LINE และต่ำกว่า 390px แถบเต็ม ไม่งั้นตกสองแถว */
   @media (max-width: 389px), (min-width: 641px) and (max-width: 740px) {
     .topnav .social { display: none; }
@@ -1177,6 +1204,10 @@
   .pc-pair .was > * { opacity: .6; }
   .pc-pair > .ic { width: 34px; height: 34px; color: var(--sales-navy); }
   .pc-won { position: absolute; right: -14px; top: -20px; padding: 4px 18px; border-radius: 10px; background: var(--sales-navy-mid); color: #fff; font-size: 1.5rem; line-height: 1.45; rotate: 6deg; }
+  /* ลูกค้ายืนยัน: ตรายางประทับลงบนใบ Order ข้างหัวเอกสาร หมึกน้ำเงิน กรอบสองชั้น */
+  .pc-pair .pc-paper { position: relative; }
+  .pc-ok { position: absolute; right: 8px; top: 9px; padding: 1px 14px; border: 3px solid; border-radius: 6px; outline: 1.5px solid; outline-offset: -7px; color: var(--sales-navy-mid); font: 600 1.3rem/1.95 "Anuphan", "Segoe UI", sans-serif; rotate: -9deg; }
+  html[lang="en"] .pc-ok { font-size: 1.02rem; line-height: 2.15; }
   .ff-pic .pc-fly { position: absolute; z-index: 2; right: -8px; top: -26px; width: 48px; height: 48px; fill: #fff; stroke: var(--sales-navy-mid); opacity: 0; }
   .ff-side { align-self: start; position: sticky; top: max(93px, calc(50vh - 282px)); }
   .ff-side .mat { --mat: 12px; }
@@ -1362,6 +1393,9 @@
     .pc-pair .pc-row { grid-template-columns: 30px minmax(0, 1fr); gap: 0 6px; font-size: .95rem; }
     .pc-pair .pc-row.is-sum b { font-size: 1.2rem; }
     .pc-won { right: -6px; top: -18px; padding: 3px 13px; font-size: 1.2rem; }
+    .pc-ok { right: 3px; top: 5px; padding: 0 9px; border-width: 2.5px; outline-width: 1px; outline-offset: -5.5px; font-size: 1.02rem; line-height: 1.9; }
+    html[lang="en"] .pc-ok { padding: 0 8px; font-size: .8rem; line-height: 2.2; }
+    @media (max-width: 374px) { html[lang="en"] .pc-ok { right: -7px; top: 1px; padding: 0 5px; border-width: 2px; outline: 0; font-size: .68rem; } }
   }
   @media (max-width: 380px) {
     .pc-lanes > div > em { font-size: .8rem; margin-inline: -5px; }
@@ -1413,6 +1447,10 @@
     .ff-pic.hold .pc-won { opacity: 0; scale: 1.5; }
     .ff-pic.hold .pc-fly { opacity: 1; }
     .ff-pic:not(.hold) .pc-fly { animation: ffFly .62s linear; }
+    /* the customer confirms: the stamp comes down from above the page, hits the paper, the paper gives, and the ink stays */
+    .ff-pic.hold .pc-ok { opacity: 0; }
+    .ff-pic:not(.hold) .pc-ok { animation: ffStamp .52s .5s both; }
+    .ff-pic:not(.hold) .pc-paper:has(.pc-ok) { animation: ffPress .3s .69s; }
     /* won: the tick is drawn once the block has grown wide enough to hold it */
     .ff-bar .f-deal .ic { transition: none; }
     .ff-bar .f-deal path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
@@ -1433,6 +1471,8 @@
     .pc-lanes { --back: calc(-100% + 6px); }
     .pc-lanes > :last-child { --back: -100%; }
   }
+  @keyframes ffStamp { 0% { opacity: 0; transform: translateY(-34px) scale(2.5); animation-timing-function: cubic-bezier(.6,0,.9,.5); } 14% { opacity: .55; } 37% { opacity: 1; transform: scale(.93); animation-timing-function: ease-out; } 62% { transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+  @keyframes ffPress { 0%, 100% { transform: none; } 30% { transform: translateY(3px) scale(.988); } }
   @keyframes ffRing { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(calc(16deg * var(--k, 1))); } 38% { transform: rotate(calc(-13deg * var(--k, 1))); } 58% { transform: rotate(calc(8deg * var(--k, 1))); } 78% { transform: rotate(calc(-4deg * var(--k, 1))); } }
   @keyframes ffFly { 0% { opacity: 1; transform: none; animation-timing-function: ease-out; } 25% { opacity: 1; transform: translate(-7px, 5px) rotate(8deg); animation-timing-function: cubic-bezier(.5,0,.8,.5); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(110px, -84px) rotate(-10deg) scale(.55); } }
   .so { padding-top: 84px; }
@@ -1677,7 +1717,7 @@
         <li class="ff-stop" data-stop="3"><time class="rv" datetime="2026-11-24">24 พ.ย.</time><h3 class="rv">ส่งใบเสนอราคา</h3><div class="ff-pic is-sent rv" style="--d:.1s" role="img" aria-label="ใบเสนอราคา โต๊ะ 160 ตัว เก้าอี้ 160 ตัว พร้อมจัดส่งและติดตั้ง รวม 3,200,000 บาท ส่งถึงลูกค้าแล้ว"><div class="pc-paper"><b>ใบเสนอราคา</b><p>ลูกค้า ฟ้าหลังฝนการค้า</p><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน<small>160 ตัว</small></span><span>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้<small>160 ตัว</small></span><span>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span><small>1 งาน</small></span><span>320,000</span></div><div class="pc-row is-sum"><span>รวม</span><b>3,200,000 <small>บาท</small></b></div></div><b class="pc-won">ส่งแล้ว</b><svg class="ic pc-fly" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11 -11" /><path d="M21 3l-6.500 18a.55 .55 0 0 1 -1 0l-3.500 -7l-7 -3.500a.55 .55 0 0 1 0 -1l18 -6.500" /></svg></div></li>
         <li class="ff-stop" data-stop="4"><time class="rv" datetime="2026-12-09">9 ธ.ค.</time><h3 class="rv">โทรตามลูกค้า</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ปฏิทิน ส่งใบเสนอราคา 24 พฤศจิกายน แล้วไม่มีการติดต่อเกิน 14 วัน พนักงานขายจึงโทรหาลูกค้า 9 ธันวาคม"><div class="pc-cal"><i class="wd">จ</i><i class="wd">อ</i><i class="wd">พ</i><i class="wd">พฤ</i><i class="wd">ศ</i><i class="wd">ส</i><i class="wd">อา</i><i class="off">23</i><i class="sent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg></i><i class="still" style="--i:0">25</i><i class="still" style="--i:1">26</i><i class="still" style="--i:2">27</i><i class="still" style="--i:3">28</i><i class="still" style="--i:4">29</i><i class="still" style="--i:5">30</i><i class="still" style="--i:6">1</i><i class="still" style="--i:7">2</i><i class="still" style="--i:8">3</i><i class="still" style="--i:9">4</i><i class="still" style="--i:10">5</i><i class="still" style="--i:11">6</i><i class="still" style="--i:12">7</i><i class="still" style="--i:13">8</i><i class="call" style="--i:14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></svg></i><i class="off">10</i><i class="off">11</i><i class="off">12</i><i class="off">13</i></div></div></li>
         <li class="ff-stop" data-stop="5"><time class="rv" datetime="2026-12-18">18 ธ.ค.</time><h3 class="rv">ลูกค้าตกลงราคา</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ลูกค้าตกลงราคา งานเฟอร์นิเจอร์ 3.2 ล้านบาทย้ายมาอยู่ในขั้นรอสั่งซื้อ"><div class="pc-say"><span class="pc-face">ธ</span><p><span class="nb">ตกลงราคานี้ค่ะ</span></p></div><div class="pc-lanes"><div><em>คัดกรอง</em><i></i><i></i></div><div><em>สรุปสเปก</em><i></i></div><div><em>เสนอราคา</em><i class="from"></i><i></i><i></i></div><div class="on"><em>รอสั่งซื้อ</em><div class="pc-deal"><em class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></em><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้าน</bdi><u><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10" /></svg></u></div><i></i></div></div></div></li>
-        <li class="ff-stop" data-stop="6"><time class="rv" datetime="2026-12-22">22 ธ.ค.</time><h3 class="rv">เปิด Order</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="รายการในใบเสนอราคายกไปเป็น Order มูลค่า 3,200,000 บาท ลูกค้ายืนยันแล้ว"><div class="pc-pair"><div class="pc-paper was"><b>ใบเสนอราคา</b><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg><div class="pc-paper"><b>Order</b><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div><div class="pc-row is-sum"><b>3,200,000 <small>บาท</small></b></div></div></div><b class="pc-won">ยืนยัน</b></div></li>
+        <li class="ff-stop" data-stop="6"><time class="rv" datetime="2026-12-22">22 ธ.ค.</time><h3 class="rv">เปิด Order</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="รายการในใบเสนอราคายกไปเป็น Order มูลค่า 3,200,000 บาท ลูกค้ายืนยันแล้ว"><div class="pc-pair"><div class="pc-paper was"><b>ใบเสนอราคา</b><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg><div class="pc-paper"><b>Order</b><i class="pc-ok">ยืนยัน</i><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div><div class="pc-row is-sum"><b>3,200,000 <small>บาท</small></b></div></div></div></div></li>
       </ol>
       <div class="ff-side"><div class="mat rv"><div class="ff-dash" data-at="5" role="group" aria-label="ตัวอย่าง Dashboard ผู้จัดการฝ่ายขาย">
         <div class="ff-top"><b>Dashboard ผู้จัดการฝ่ายขาย</b><span data-day>18 ธ.ค.</span></div>
@@ -1750,6 +1790,7 @@
     <div class="contact-grid">
       <div class="contact-info">
         <p class="ci-name">Jirapat Wichayapong (Sun)</p>
+        <p class="ci-role">ERP Consultant</p>
         <ul class="ci-list">
           <li>
             <svg viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0"/></svg>
@@ -1781,7 +1822,7 @@
           <figcaption><strong>สแกนเพิ่มเพื่อนทาง LINE</strong></figcaption>
         </figure>
         <div class="cal-actions">
-          <a class="sb sb-light cal-line" href="https://line.me/ti/p/~0841487480"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1"/></svg><span>คุยทาง LINE</span><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></i></a>
+          <a class="sb sb-light cal-line" href="https://line.me/ti/p/~0841487480"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1"/></svg><span>สอบถามทาง LINE</span><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></i></a>
         </div>
       </div>
     </div>
@@ -1854,29 +1895,24 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((a, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
-  // คลิป: กดปุ่มเล่นแล้วเปิดซ้อนหน้าและเล่นทันที · ไม่มี JS = ลิงก์เปิดไฟล์คลิปตรง ๆ · ภาพปกโหลดเมื่อกดเท่านั้น
-  const ga = (name, p) => { if (typeof gtag === 'function') gtag('event', name, { product: 'sales', ...p }); };   // gtag มีเฉพาะเมื่อยอมรับคุกกี้แล้ว (js/article.js)
-  const film = document.getElementById('film-sales'), fv = film.querySelector('video');
-  document.querySelector('.so-film').addEventListener('click', (e) => {
-    if (!film.showModal) return;
-    e.preventDefault(); fv.poster = '/video/sales.webp'; film.showModal(); fv.play().catch(() => {});
-  });
-  film.querySelector('.film-close').addEventListener('click', () => film.close());
-  let downOnBackdrop = false;   // ลากแถบเวลาเลยขอบคลิปแล้วปล่อยข้างนอกต้องไม่ปิด
-  film.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === film; });
-  film.addEventListener('click', (e) => { if (downOnBackdrop && e.target === film) film.close(); });
-  film.addEventListener('close', () => fv.pause());
-  fv.addEventListener('playing', () => ga('clip_play', { clip: film.id }), { once: true });
-  document.querySelectorAll('#sales-faq details').forEach((d, i) => d.querySelector('summary').addEventListener('click', () => { if (!d.open) ga('faq_open', { question: i + 1 }); }));
-
-  // Dashboard เปลี่ยนตามวันของงานที่เลื่อนถึง
-  const dash = document.querySelector('.ff-dash'), $ = (s) => dash.querySelector(s);
-  const stops = [...document.querySelectorAll('.ff-stop')], calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const REST = { Qualify: 3.28, Develop: 5.02, Propose: 5.51, Close: 2.19 }, AT = [, , 'Develop', 'Propose', 'Propose', 'Close'];
-  // ภาพที่รอเล่นตอนเลื่อนถึงวันของมัน พร้อมกับที่ Dashboard เปลี่ยน
-  const waits = { 2: stops[1].querySelector('.pc-lanes'), 3: stops[2].querySelector('.ff-pic'), 4: document.querySelector('.pc-cal'), 5: stops[4].querySelector('.pc-lanes'), 6: stops[5].querySelector('.ff-pic') };
+  // ── ui กลาง: ถึงบรรทัด "จบ ui กลาง" เหมือนกันทุกตัวอักษรในหน้าแรกกับหน้า Dynamics 365 Sales แก้ที่หนึ่งต้องแก้อีกที่ (page-checks เทียบให้) ──
+  const reducePageMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // พื้นของแท็บที่เลือกเลื่อนจากแท็บเดิมไปแท็บใหม่ กดซ้ำระหว่างทาง = เลื่อนต่อจากจุดที่เห็นอยู่
+  const slideTab = (from, to, change) => {
+    const s = getComputedStyle(from, '::before'), left = from.offsetLeft + parseFloat(s.left), right = left + parseFloat(s.width);
+    change();
+    if (from === to || !(right > left) || reducePageMotion.matches) return;
+    to.animate([{ left: left - to.offsetLeft + 'px', right: to.offsetLeft + to.offsetWidth - right + 'px' }, { left: '0px', right: '0px' }],
+      { duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)', pseudoElement: '::before' });
+  };
+  // เครื่องหมายถูกลากเส้นเอง (เส้นต้องมี pathLength="1")
+  const ink = (svg, wait = 0) => {
+    if (!svg || reducePageMotion.matches) return;
+    const at = (o, opacity, offset) => ({ opacity, offset, strokeDasharray: '1 1', strokeDashoffset: o });
+    svg.animate([at('1', 0, 0), at('.94', 1, .06), at('0', 1, 1)], { duration: 450, delay: wait, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'backwards' });
+  };
   // ตัวเลขแบบมาตรวัด: หลักที่เปลี่ยนกลิ้งไปหาเลขใหม่ ค่าเพิ่ม = กลิ้งขึ้น ค่าลด = กลิ้งลง จบแล้วเหลือข้อความธรรมดา
-  // เปลี่ยนอีกครั้งก่อนจบ = กลิ้งต่อจากเลขที่เห็นอยู่ · โค้ดชุดเดียวกันอยู่ทั้งหน้าแรกและหน้า Dynamics 365 Sales
+  // เปลี่ยนอีกครั้งก่อนจบ = กลิ้งต่อจากเลขที่เห็นอยู่
   const reels = new Map();
   const roll = (el, text, from, wait = 0, ms = 900) => {
     const was = reels.get(el), seen = from === undefined && was ? was.run.effect.getComputedTiming().progress ?? 1 : 1;
@@ -1886,7 +1922,7 @@
     reels.delete(el);
     const cut = (s) => s.match(/^(\D*)([\d.,]*)(.*)$/s), num = (s) => parseFloat(s.replace(/,/g, '')) || 0;
     const [, pre, b, post] = cut(text), a = cut(from)[2];
-    if (a === b || !b || calm.matches) { el.textContent = text; return; }
+    if (a === b || !b || reducePageMotion.matches) { el.textContent = text; return; }
     const n = Math.max(a.length, b.length), A = a.padStart(n), B = b.padStart(n), up = num(b) >= num(a), at = [];
     const opt = { duration: ms, delay: wait, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'both' };
     const od = document.createElement('span');
@@ -1915,12 +1951,107 @@
     reels.set(el, me);
     run.onfinish = () => { if (reels.get(el) === me) { reels.delete(el); el.textContent = text; } };
   };
+  // คลิปและภาพโตออกจากภาพที่กด ปิดแล้วหดกลับไปที่เดิม · ภาพย่อที่ครอบจากมุมซ้ายบนก็เริ่มจากส่วนที่เห็นพอดี
+  // ภาพต้นทางเลื่อนพ้นจอไปแล้ว = จางหายแทน · ปิดด้วย Esc ก็หดเหมือนกัน (event cancel ของแต่ละ dialog เรียก shrink)
+  const OPEN = { transformOrigin: '0 0', transform: 'none', clipPath: 'inset(-56px 0 0 0)', opacity: 1 };   // -56px = ที่ของปุ่มปิดเหนือคลิป
+  const fromSpot = (el, spot) => {
+    const a = spot.getBoundingClientRect(), b = el.getBoundingClientRect(), k = Math.max(a.width / b.width, a.height / b.height);
+    if (!a.width || !b.width || a.bottom < 0 || a.top > innerHeight || a.right < 0 || a.left > innerWidth) return { ...OPEN, opacity: 0 };
+    return { ...OPEN, transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + k + ')', clipPath: 'inset(0 ' + (1 - a.width / k / b.width) * 100 + '% ' + (1 - a.height / k / b.height) * 100 + '% 0)' };
+  };
+  const dim = (dialog, to, duration) => { try { dialog.animate([{ opacity: to ? 0 : getComputedStyle(dialog, '::backdrop').opacity }, { opacity: to }], { duration, easing: 'ease', fill: to ? 'none' : 'forwards', pseudoElement: '::backdrop' }); } catch {} };
+  const still = (dialog) => { dialog.shut = null; dialog.getAnimations({ subtree: true }).forEach((a) => a.cancel()); };
+  const grow = (dialog, el, spot) => {
+    still(dialog);
+    dialog.showModal();
+    if (reducePageMotion.matches) return;
+    dim(dialog, 1, 300);
+    el.animate([fromSpot(el, spot), OPEN], { duration: 420, easing: 'cubic-bezier(.2,.75,.2,1)' });
+  };
+  const shrink = (dialog, el, spot) => {
+    if (reducePageMotion.matches) { dialog.close(); return; }
+    if (dialog.shut) return;
+    dim(dialog, 0, 300);
+    // ปิดระหว่างที่ยังกำลังโต = หดต่อจากขนาดที่เห็นอยู่ตอนนั้น
+    const { transform, clipPath, opacity } = getComputedStyle(el), now = { ...OPEN, transform, opacity, clipPath: clipPath === 'none' ? OPEN.clipPath : clipPath };
+    el.getAnimations().forEach((a) => a.cancel());
+    dialog.shut = el.animate([now, fromSpot(el, spot)], { duration: 300, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' });
+    dialog.shut.onfinish = () => { dialog.close(); still(dialog); };
+  };
+  // ปุ่ม TH/EN: พื้นของภาษาที่เลือกเลื่อนไปหาปุ่มใหม่ เนื้อหาที่เห็นอยู่ค่อย ๆ ขึ้นเป็นภาษาใหม่ · ตอนโหลดหน้า (tap ไม่มีค่า) ไม่มีอะไรขยับ
+  const markLang = (lang, tap) => {
+    if (tap && document.querySelector('.lang .on').dataset.lang === lang) return;
+    document.querySelectorAll('.lang').forEach((box) => {
+      const change = () => box.querySelectorAll('button').forEach((b) => { const on = b.dataset.lang === lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      if (tap) slideTab(box.querySelector('.on'), box.querySelector('[data-lang="' + lang + '"]'), change); else change();
+    });
+    if (!tap || reducePageMotion.matches) return;
+    [...document.querySelectorAll('main > * > *, footer > *')].filter((s) => { const r = s.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight; })
+      .forEach((s) => s.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 240, easing: 'ease' }));
+  };
+  // ปุ่มคัดลอกหลังเบอร์โทร LINE ID และอีเมลใน #contact · สคริปต์สร้างเอง ไม่มี JS ก็ไม่มีปุ่มที่กดไม่ได้
+  // นับเป็น contact_copy ไม่ใช่ contact_click: contact_click ยิง conversion ของ Google Ads
+  const copyButtons = (track) => {
+    const TEXT = { th: ['คัดลอก', 'คัดลอกแล้ว', 'คัดลอกไม่ได้'], en: ['Copy', 'Copied', 'Copy failed'] };
+    const KIND = { tel: ['phone', 'คัดลอกเบอร์โทร', 'Copy phone number'], mai: ['email', 'คัดลอกอีเมล', 'Copy email address'], htt: ['line', 'คัดลอก LINE ID', 'Copy LINE ID'] };
+    const PAGES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg>';
+    const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10"/></svg>';
+    const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>';
+    const list = document.querySelector('#contact .ci-list'), told = document.createElement('p'), all = [];
+    const lang = () => document.documentElement.lang === 'en' ? 'en' : 'th';
+    told.className = 'ci-told'; told.setAttribute('role', 'status'); list.after(told);
+    list.querySelectorAll('a').forEach((a) => {
+      const b = document.createElement('button'), kind = KIND[a.getAttribute('href').slice(0, 3)];
+      b.type = 'button'; b.className = 'ci-copy'; a.closest('li').append(b);
+      const paint = (n) => {
+        b.innerHTML = [PAGES, TICK, CROSS][n] + '<span>' + TEXT[lang()][n] + '</span>';
+        b.setAttribute('aria-label', n ? TEXT[lang()][n] : kind[lang() === 'en' ? 2 : 1]);
+        b.classList.toggle('done', n === 1);
+      };
+      b.addEventListener('click', async () => {
+        let n = 1;
+        try { await navigator.clipboard.writeText(a.textContent.trim()); } catch { n = 2; }
+        clearTimeout(b.back); clearTimeout(told.back);
+        paint(n); told.textContent = TEXT[lang()][n] + ' ' + a.textContent.trim();
+        if (n === 1) { ink(b.querySelector('svg')); track('contact_copy', { method: kind[0], location: 'contact' }); }
+        b.back = setTimeout(paint, 1800, 0); told.back = setTimeout(() => { told.textContent = ''; }, 1800);
+      });
+      paint(0); all.push(paint);
+    });
+    new MutationObserver(() => all.forEach((paint) => paint(0))).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  };
+  // ── จบ ui กลาง ──
+
+  // คลิป: กดปุ่มเล่นแล้วเปิดซ้อนหน้าและเล่นทันที · ไม่มี JS = ลิงก์เปิดไฟล์คลิปตรง ๆ · ภาพปกโหลดเมื่อกดเท่านั้น
+  const ga = (name, p) => { if (typeof gtag === 'function') gtag('event', name, { product: 'sales', ...p }); };   // gtag มีเฉพาะเมื่อยอมรับคุกกี้แล้ว (js/article.js)
+  copyButtons(ga);
+  const film = document.getElementById('film-sales'), fv = film.querySelector('video');
+  const cover = document.querySelector('.so-shot .mat > picture'), out = () => { fv.pause(); shrink(film, film, cover); };
+  document.querySelector('.so-film').addEventListener('click', (e) => {
+    if (!film.showModal) return;
+    e.preventDefault(); fv.poster = '/video/sales.webp'; grow(film, film, cover); fv.play().catch(() => {});
+  });
+  film.querySelector('.film-close').addEventListener('click', out);
+  film.addEventListener('cancel', (e) => { e.preventDefault(); out(); });
+  let downOnBackdrop = false;   // ลากแถบเวลาเลยขอบคลิปแล้วปล่อยข้างนอกต้องไม่ปิด
+  film.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === film; });
+  film.addEventListener('click', (e) => { if (downOnBackdrop && e.target === film) out(); });
+  film.addEventListener('close', () => fv.pause());
+  fv.addEventListener('playing', () => ga('clip_play', { clip: film.id }), { once: true });
+  document.querySelectorAll('#sales-faq details').forEach((d, i) => d.querySelector('summary').addEventListener('click', () => { if (!d.open) ga('faq_open', { question: i + 1 }); }));
+
+  // Dashboard เปลี่ยนตามวันของงานที่เลื่อนถึง
+  const dash = document.querySelector('.ff-dash'), $ = (s) => dash.querySelector(s);
+  const stops = [...document.querySelectorAll('.ff-stop')];
+  const REST = { Qualify: 3.28, Develop: 5.02, Propose: 5.51, Close: 2.19 }, AT = [, , 'Develop', 'Propose', 'Propose', 'Close'];
+  // ภาพที่รอเล่นตอนเลื่อนถึงวันของมัน พร้อมกับที่ Dashboard เปลี่ยน
+  const waits = { 2: stops[1].querySelector('.pc-lanes'), 3: stops[2].querySelector('.ff-pic'), 4: document.querySelector('.pc-cal'), 5: stops[4].querySelector('.pc-lanes'), 6: stops[5].querySelector('.ff-pic') };
   const zero = (s) => s.replace(/\d/g, '0');
   // วันที่เลื่อนเข้าตามทางที่เลื่อนหน้า: ลงมา = ขึ้นจากข้างล่าง ย้อนขึ้น = ลงจากข้างบน
   const swap = (el, text, down) => {
     if (el.textContent === text) return;
     el.textContent = text;
-    if (!calm.matches) el.animate([{ opacity: 0, transform: 'translateY(' + (down ? 70 : -70) + '%)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.75,.2,1)' });
+    if (!reducePageMotion.matches) el.animate([{ opacity: 0, transform: 'translateY(' + (down ? 70 : -70) + '%)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.75,.2,1)' });
   };
   const quiet = (n) => document.documentElement.lang === 'en' ? (n === 4 ? '1 deal' : '0 deals') : (n === 4 ? '1 งาน' : '0 งาน');
   const go = (n) => {
@@ -1944,7 +2075,7 @@
   };
   watch(); matchMedia('(min-width: 901px)').addEventListener('change', watch);
   // above the first stop (or on load) the dashboard waits in its first state
-  if (stops[0].getBoundingClientRect().top > innerHeight * .4) { if (!calm.matches) for (const k in waits) waits[k].classList.add('hold'); go(1); }
+  if (stops[0].getBoundingClientRect().top > innerHeight * .4) { if (!reducePageMotion.matches) for (const k in waits) waits[k].classList.add('hold'); go(1); }
 
   // กราฟที่เห็นครั้งแรก: ตัวเลขกลิ้งขึ้นจาก 0 พร้อมแท่งที่ยืดออก (CSS ข้างบน) · Dashboard รอให้เห็นครึ่งหนึ่งก่อน ไม่งั้นวาดจบตั้งแต่โผล่มาแค่ขอบบน
   new IntersectionObserver((es, me) => {
@@ -2019,7 +2150,7 @@
     ['.pc-pair .pc-row:nth-of-type(2) > span:nth-of-type(2)', '160 units<br>1,040,000'],
     ['.pc-pair .pc-row:nth-of-type(3) > span:nth-of-type(2)', '1 job<br>320,000'],
     ['.pc-pair .pc-row.is-sum small', 'THB'],
-    ['.ff-stop[data-stop="6"] .pc-won', 'Confirmed'],
+    ['.ff-stop[data-stop="6"] .pc-ok', 'Confirmed'],
     ['.ff-top > b', 'Sales manager dashboard'],
     ['.ff-goal > p', 'Forecast<span><br>against this quarter\'s target</span>'],
     ['.ff-legend li:nth-child(1)', '<i style="background:var(--won)"></i>Won'],
@@ -2079,12 +2210,12 @@
     ['.ff-stop[data-stop="6"] > .ff-pic', 'aria-label', 'The quotation lines carry over to a 3,200,000 baht order; the customer has confirmed'],
     ['.ff-dash', 'aria-label', 'Sample sales manager dashboard'],
     ['#sales-thailand .mat', 'aria-label', 'Sample quotation in Thai'],
-    ['#contact .line-qr img', 'alt', 'QR code to add Line ID 0841487480'],
+    ['#contact .line-qr img', 'alt', 'QR code to add LINE ID 0841487480'],
     ['.footer-menu', 'aria-label', 'Footer menu'],
   ];
   const EN_TITLE = 'Dynamics 365 Sales: CRM for Sales Teams | JWIC Consulting';
   const thHtml = new Map(), thAttr = new Map(), thTitle = document.title;
-  const applyLang = (lang) => {
+  const applyLang = (lang, tap) => {
     const en = lang === 'en';
     I18N.forEach(([sel, html]) => document.querySelectorAll(sel).forEach((el) => {
       if (!thHtml.has(el)) thHtml.set(el, el.innerHTML);
@@ -2102,14 +2233,10 @@
     tog.setAttribute('aria-label', menuLabel(folded()));
     $('[data-day]').textContent = stops[dash.dataset.at - 1].querySelector('time').textContent;
     roll($('[data-quiet]'), quiet(Number(dash.dataset.at)));
-    document.querySelectorAll('.lang button').forEach((b) => {
-      const on = b.dataset.lang === lang;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
+    markLang(lang, tap);
     try { localStorage.setItem('site_lang', lang); } catch {}
   };
-  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { applyLang(b.dataset.lang); ga('lang_switch', { lang: b.dataset.lang }); }));
+  document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { applyLang(b.dataset.lang, true); ga('lang_switch', { lang: b.dataset.lang }); }));
   let saved;
   try { saved = localStorage.getItem('site_lang'); } catch {}
   applyLang(saved === 'en' ? 'en' : 'th');
