@@ -77,6 +77,7 @@ web
 
 - ของ Microsoft: Lead, Opportunity, Timeline, Forecast, Quote, Order และ Dashboard บอกว่าเป็นฟังก์ชันของ Dynamics 365 Sales ไม่ใช่ของ JWIC
 - ของ JWIC: **JWIC Sales Thailand** ใบเสนอราคาภาษาไทยที่มี VAT 7% เลขประจำตัวผู้เสียภาษี สำนักงานใหญ่/สาขา และส่วนลด
+- Dashboard ยอดขายทั้งปี (`#sales-year`) เป็นตัวอย่างรายงาน Power BI ที่ฝังใน Dynamics 365 Sales ([เอกสารของ Microsoft](https://learn.microsoft.com/power-apps/maker/model-driven-apps/create-edit-powerbi-embedded-page)) ผู้ใช้ทุกคนที่เปิดดูต้องมี License ของ Power BI ห้ามเขียนว่ามีมาให้ในตัว และห้ามใช้กราฟนี้อ้างว่าใช้ระบบแล้วยอดขายจะเพิ่ม
 - คำตอบใน FAQ ต้องมีหน้าเอกสารของ Microsoft รองรับ ห้ามใช้คำว่า Specialist หรือ Certified กับ Dynamics 365 Sales เพราะใบรับรองที่มีเป็นของผลิตภัณฑ์อื่น
 - ชื่อลูกค้า พนักงาน และตัวเลขในภาพเป็นข้อมูลสมมติ (หัวข้อบอกแล้วว่าเป็นตัวอย่าง ไม่ต้องมีหมายเหตุกำกับใต้ภาพ) ภาพทุกภาพต้องมีชื่อรายการและหน่วยกำกับ
 
