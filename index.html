@@ -143,7 +143,7 @@
       "@id": "https://www.jwicconsulting.com/dynamics-365-sales/#service",
       "name": "วางระบบ Dynamics 365 Sales",
       "serviceType": "Microsoft Dynamics 365 Sales implementation",
-      "description": "วางระบบ CRM ของ Microsoft ให้ทีมขายใช้ติดตามงานและดูยอดเทียบเป้า พร้อมใบเสนอราคาภาษาไทยจาก JWIC Sales Thailand",
+      "description": "วางระบบ CRM ของ Microsoft ให้ทีมขายใช้บริหารงานขายและวิเคราะห์ยอดขาย พร้อมใบเสนอราคาภาษาไทยจาก JWIC Sales Thailand",
       "url": "https://www.jwicconsulting.com/dynamics-365-sales/",
       "provider": { "@id": "https://www.jwicconsulting.com/#organization" },
       "areaServed": { "@type": "Country", "name": "Thailand" }
@@ -3529,7 +3529,7 @@
       <button type="button" aria-expanded="false" aria-controls="np-list"><span>ผลิตภัณฑ์</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
       <div class="np-list" id="np-list" hidden>
         <a href="/" data-product="business-central" aria-current="page">Dynamics 365 Business Central<small>บัญชี สต็อก และภาษีไทย</small></a>
-        <a href="/dynamics-365-sales/" data-product="sales">Dynamics 365 Sales<small>งานขาย ยอดเทียบเป้า และใบเสนอราคา</small></a>
+        <a href="/dynamics-365-sales/" data-product="sales">Dynamics 365 Sales<small>งานขาย วิเคราะห์ยอด เสนอราคา</small></a>
       </div>
     </div>
     <div class="links" id="primary-nav">
@@ -4844,6 +4844,8 @@
       new IntersectionObserver(entries => [seasonBox, sky, ...wide].forEach(el => el.classList.toggle('sn-play', entries.at(-1).isIntersecting)), { threshold: .4 }).observe(heroDoc);
     });
   }
+
+  // จบธีมเทศกาล
 
   // เมนูมือถือ
   const menuToggle = document.querySelector('.menu-toggle');
@@ -6191,7 +6193,7 @@
     ['.skip-link', 'Skip to main content'],
     ['.np > button > span', 'Products'],
     ['.np-list a:nth-child(1) small', 'Accounting, inventory and Thai tax'],
-    ['.np-list a:nth-child(2) small', 'Deals, sales against target and quotations (page in Thai)'],
+    ['.np-list a:nth-child(2) small', 'Sales deals, analysis and quotations'],
     ['.topnav .links a[href="#services"]', 'Services'],
     ['.topnav .links a[href="#features"]', 'Features'],
     ['.topnav .links a[href="#articles"]', 'Articles'],
@@ -6230,7 +6232,7 @@
     ['.bc-i9 .bc-body p', 'When a new document is created, Power Automate sends the approval request to the manager by email and Teams. They can Approve or Reject from a phone, with no paper changing hands.'],
     ['.bc-i10 .bc-head > span', 'Receivables by age in Excel'],
     ['.bc-i10 .bc-body p', 'Open the Aged Accounts Receivable report in Excel straight from Business Central, build a PivotTable and filter by department or customer group with slicers, without exporting and rearranging columns.'],
-    ['.bc-sales', 'Following up customers and tracking sales against target. <a href="/dynamics-365-sales/" data-product="sales"><span class="nb">See Dynamics 365 Sales (in Thai) →</span></a>'],
+    ['.bc-sales', 'Following up customers and tracking sales against target. <a href="/dynamics-365-sales/" data-product="sales"><span class="nb">See Dynamics 365 Sales →</span></a>'],
     ['.bc-bridge', 'Thai tax and documents such as PP30, the 50 Tawi certificate and billing notes. <a href="#features"><span class="nb">See JWIC Thai Localization details ↓</span></a>'],
     ['.tip b', '💡 What is Localization?'],
     ['.tip p', 'Adapting a standard system to support the laws, language, documents, and working practices that differ from country to country.'],

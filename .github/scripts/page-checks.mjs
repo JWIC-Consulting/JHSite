@@ -12,7 +12,7 @@
 //   7. homepage length on a 390px phone over budget (the demos un-collapsed → 25,000px again)
 //   8. articles without the LINE/phone CTA (except those in NO_CTA) or with fewer than two related links
 //   9. print (A4) longer than the page budget
-//  11. a product page (PRODUCT_PAGES): checks 1, 2, 6 and 7, plus a :root that differs from the homepage's
+//  11. a product page (PRODUCT_PAGES): checks 1, 2, 6 and 7, plus a :root that differs from the homepage's; TH and EN, so checks 3 and 4 too
 //  10. an article in articles/ that #articles on the homepage doesn't link to
 //
 // Run locally:  npm i --no-save --prefix .github/scripts playwright-core && node .github/scripts/page-checks.mjs
@@ -63,9 +63,13 @@ async function open(pathName, width, { lang = 'th', height = 844, mobile = width
 
 // ---- I18N selectors straight from the source, same parse the page uses
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const i18nBlock = (html.match(/const I18N = \[([\s\S]*?)\n  \];/) || [])[1] || '';
-const i18nSelectors = [...i18nBlock.matchAll(/^\s*\['((?:[^'\\]|\\.)*)'/gm)].map(m => m[1].replace(/\\'/g, "'"));
-if (!i18nSelectors.length) fail('index.html', 'could not find the I18N dictionary');
+const i18nOf = (src, file) => {
+  const block = (src.match(/const I18N = \[([\s\S]*?)\r?\n  \];/) || [])[1] || '';
+  const sels = [...block.matchAll(/^\s*\['((?:[^'\\]|\\.)*)'/gm)].map(m => m[1].replace(/\\'/g, "'"));
+  if (!sels.length) fail(file, 'could not find the I18N dictionary');
+  return sels;
+};
+const i18nSelectors = i18nOf(html, 'index.html');
 
 // ---- 10: every article is linked from #articles (cost-traceability went live unlinked once, Oct 2026)
 {
@@ -127,18 +131,29 @@ for (const width of [320, 390, 768, 1024, 1101, 1280, 1440]) for (const lang of 
   await ctx.close();
 }
 
-// ---- 11: product pages. Thai only, own <style>: the tokens are a copy of the homepage's and must not drift
+// ---- 11: product pages. TH and EN, own <style>: the tokens are a copy of the homepage's and must not drift
 const rootOf = src => (src.replace(/\r\n/g, '\n').match(/^  :root \{[\s\S]*?^  \}/m) || [])[0];
+// the festival blocks of a product page are copies of the homepage's: CSS, figure templates, SEASONS script
+const seasonOf = (t) => [
+  t.slice(t.indexOf('html.season-muted {'), t.indexOf('\n', t.indexOf('@keyframes snSway'))).trim(),
+  ...(t.match(/<template id="season-[\w-]+">[\s\S]*?<\/template>/g) || []),
+  t.slice(t.indexOf('// ธีมเทศกาลใน hero:'), t.indexOf('// จบธีมเทศกาล')),
+].join('\n').replace(/\r/g, '');
 for (const [file, budget] of Object.entries(PRODUCT_PAGES)) {
+  if (seasonOf(fs.readFileSync(path.join(ROOT, file), 'utf8')) !== seasonOf(html)) fail(file, 'its festival CSS, templates or SEASONS script differ from index.html');
   if (rootOf(fs.readFileSync(path.join(ROOT, file), 'utf8')) !== rootOf(html)) fail(file, 'its :root block is not the same as index.html');
-  for (const width of [320, 390, 768, 1024, 1101, 1280, 1440]) {
-    const where = `${file} ${width}px`;
-    const { page, ctx, errors } = await open('/' + file.replace(/index\.html$/, ''), width);
+  const selectors = i18nOf(fs.readFileSync(path.join(ROOT, file), 'utf8'), file);
+  for (const width of [320, 390, 768, 1024, 1101, 1280, 1440]) for (const lang of ['th', 'en']) {
+    const where = `${file} ${width}px ${lang}`;
+    const { page, ctx, errors } = await open('/' + file.replace(/index\.html$/, ''), width, { lang });
     if (errors.length) fail(where, 'console errors: ' + errors.join(' | '));
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, H: document.documentElement.scrollHeight, nav: document.querySelector('.topnav').getBoundingClientRect().height,
       line: !!document.querySelector('#contact a[href*="line.me"]'), tel: !!document.querySelector('#contact a[href^="tel:"]'), og: document.querySelector('meta[property="og:image"]')?.content || '' }));
     if (m.sw > m.iw) fail(where, `page scrolls sideways (${m.sw}px wide in a ${m.iw}px viewport)`);
     if (m.nav > NAV_MAX) fail(where, `top bar is ${Math.round(m.nav)}px tall — it wrapped onto a second row (max ${NAV_MAX}px)`);
+    const dead = await page.evaluate(sels => sels.filter(s => { try { return !document.querySelector(s); } catch { return true; } }), selectors);
+    if (dead.length) fail(where, `I18N selectors match nothing: ${dead.join(', ')}`);
+    if (lang === 'en') { const left = await page.evaluate(thaiLeftInEn); if (left.length) fail(where, `Thai text left in EN mode: ${left.slice(0, 8).join(' | ')}`); }
     if (width === 390) {
       const small = await page.evaluate(smallTargets, MIN_TARGET);
       if (small.length) fail(where, `targets under ${MIN_TARGET}px: ${small.join(' | ')}`);

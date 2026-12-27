@@ -48,7 +48,7 @@ web
 | JWIC Thai Localization (สำหรับผู้ใช้ BC อยู่แล้ว) | 300,000 → **280,000 บาท** ต่อ 1 tenant จ่ายครั้งเดียว ใช้ตลอดไป |
 | Business Central Implementation ครบวงจร | ตามขอบเขตงาน (รวม localization ในแพ็กเกจ) |
 | On-Demand Consulting | **9,000 บาท / manday** |
-| วางระบบ Dynamics 365 Sales พร้อม JWIC Sales Thailand (หน้า `dynamics-365-sales/`) | ตามขอบเขตงาน หน้านี้ไม่แสดงราคา ปุ่มติดต่อคือ ขอใบเสนอราคา |
+| วางระบบ Dynamics 365 Sales พร้อม JWIC Sales Thailand (หน้า `dynamics-365-sales/`) | ตามขอบเขตงาน หน้านี้ไม่แสดงราคา ปุ่มติดต่อและหัวข้อ #contact ใช้ข้อความเดียวกับหน้าแรก (owner 27 ธ.ค. 2026: ขอใบเสนอราคา ขายแรงไป) |
 
 ทุกราคา **ไม่รวม** ค่า Microsoft License, ค่าบริการดูแลรายปี และ customization เพิ่มเติม — ข้อความกำกับนี้ต้องปรากฏในส่วน `#pricing` เสมอ ห้ามตัดทิ้งเพื่อความสวยงาม
 
@@ -85,7 +85,7 @@ web
 - `index.html` เป็นไฟล์เดียว CSS inline ทั้งหมด **ไม่มี build step ไม่มี dependency** — งานปรับปรุงทุกครั้งต้องอยู่ในกรอบนี้ ห้ามเสนอ bundler / framework / npm
 - deploy ผ่าน GitHub Pages ทันทีที่ push ขึ้น `main` (repo `JWIC-Consulting/JHSite`) — ห้ามลบ `CNAME`
 - **ห้ามย้ายหรือเปลี่ยนชื่อไฟล์ที่มีอยู่** ทุกไฟล์ที่ commit เป็น URL จริงที่อาจถูกแชร์ไปแล้ว
-- สองภาษา TH/EN สลับด้วย dictionary `I18N` (selector → EN/TH) ท้าย `<script>` — แก้ข้อความบนหน้าแล้วต้องอัปเดตคู่แปลด้วย โดยเฉพาะ selector แบบ `nth-child`; `#articles` ไม่แปลโดยตั้งใจ
+- สองภาษา TH/EN ทั้งหน้าแรกและหน้า `dynamics-365-sales/` (ค่า `site_lang` เดียวกัน) สลับด้วย dictionary `I18N` (selector → EN/TH) ท้าย `<script>` ของแต่ละหน้า — แก้ข้อความบนหน้าแล้วต้องอัปเดตคู่แปลด้วย โดยเฉพาะ selector แบบ `nth-child`; `#articles` และใบเสนอราคาตัวอย่างบนหน้า Sales ไม่แปลโดยตั้งใจ
 - มี CSP `<meta>` ที่ระบุ origin ไว้ชัด (GA/GTM, Cal.com, ป้าย DBD, worker ของ VAT Service) — ฟอนต์ self-host ที่ `css/fonts/` ตั้งแต่ ก.ย. 2026 จึงไม่มี Google Fonts ใน CSP แล้ว (`font-src 'self'`) — เพิ่ม origin ใหม่ต้องแก้ CSP และต้องขออนุมัติก่อน
 
 ## Brand Commitments

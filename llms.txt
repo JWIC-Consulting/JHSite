@@ -12,7 +12,7 @@ Key facts:
 ## Pages
 
 - [Home](https://www.jwicconsulting.com/): services, JWIC Localization features, sample Thai reports and documents, FAQ, contact
-- [Dynamics 365 Sales](https://www.jwicconsulting.com/dynamics-365-sales/) (Thai): what it is, one sample deal followed from first contact to order beside the sales manager's dashboard, JWIC Sales Thailand quotations, FAQ, contact
+- [Dynamics 365 Sales](https://www.jwicconsulting.com/dynamics-365-sales/) (Thai/English): what it is, one sample deal followed from first contact to order beside the sales manager's dashboard, JWIC Sales Thailand quotations, FAQ, contact
 
 ## Articles (Thai)
 

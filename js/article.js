@@ -38,13 +38,25 @@
     if (name === 'contact_click') window.gtag('event', 'conversion', { send_to: ADS_CONTACT });
   }
 
+  // ข้อความตาม <html lang>: บทความเป็นไทยเสมอ หน้าผลิตภัณฑ์สลับ TH/EN ได้ (คำอังกฤษตรงกับ I18N ของหน้าแรก)
+  var TEXT = {
+    th: ['การใช้คุกกี้', 'เราขอใช้คุกกี้ Google Analytics และ Google Ads เพื่อปรับปรุงเว็บไซต์ วัดผลโฆษณา และแสดงโฆษณาที่ตรงกับความสนใจของคุณ ปฏิเสธได้โดยไม่กระทบการอ่าน', 'ยอมรับ', 'ปฏิเสธ'],
+    en: ['Cookie consent', 'May we use Google Analytics and Google Ads cookies to improve this site, measure our ads and show you ads based on your interests? It works the same either way.', 'Accept', 'Reject']
+  };
   var bar = document.createElement('div');
   bar.className = 'cookie-bar';
   bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'การใช้คุกกี้');
   bar.hidden = true;
-  bar.innerHTML = '<p>เราขอใช้คุกกี้ Google Analytics และ Google Ads เพื่อปรับปรุงเว็บไซต์ วัดผลโฆษณา และแสดงโฆษณาที่ตรงกับความสนใจของคุณ ปฏิเสธได้โดยไม่กระทบการอ่าน</p>'
-    + '<div class="cookie-actions"><button type="button" class="accept">ยอมรับ</button><button type="button" class="decline">ปฏิเสธ</button></div>';
+  bar.innerHTML = '<p></p><div class="cookie-actions"><button type="button" class="accept"></button><button type="button" class="decline"></button></div>';
+  function paint() {
+    var t = TEXT[document.documentElement.lang] || TEXT.th;
+    bar.setAttribute('aria-label', t[0]);
+    bar.querySelector('p').textContent = t[1];
+    bar.querySelector('.accept').textContent = t[2];
+    bar.querySelector('.decline').textContent = t[3];
+  }
+  paint();
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.body.appendChild(bar);
 
   // หน้าที่ Chrome prerender ไว้ล่วงหน้ายังไม่มีคนเห็น — นับ GA ตอนเปิดดูจริง
