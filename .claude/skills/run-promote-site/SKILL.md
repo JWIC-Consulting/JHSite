@@ -75,6 +75,15 @@ It loads the real GA and records a localhost pageview, so do not loop it.
 into `img/og/<slug>.png`. An article opts in by pointing `og:image`, `twitter:image` and JSON-LD `image` there; one that
 shares a real screenshot is skipped. Product names in the template's `KEEP` never split across lines.
 
+The Sales page's film cover is drawn too, `cover-sales.html`; `?m` is the phone version with larger letters:
+
+```bash
+D=.claude/skills/run-promote-site
+for v in ":1760:" "?m:1080:-m"; do IFS=: read q w n <<< "$v"
+  node $D/driver.mjs output/cover.png --url "$D/cover-sales.html$q" --width 1920 --height 1080 --dpr 1
+  ffmpeg -v error -y -i output/cover.png -vf scale=$w:-2:flags=lanczos -c:v libwebp -quality 88 img/sales-cover$n.webp; done
+```
+
 ## Web video (GPU only)
 
 Every encode runs on the GPU (RTX 3080, NVENC), never libx264 or another CPU encoder:

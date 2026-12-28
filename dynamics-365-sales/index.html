@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://dbdregistered.dbd.go.th https://*.google-analytics.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.th https://ad.doubleclick.net https://stats.g.doubleclick.net; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.th https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net; base-uri 'self'; object-src 'none'; frame-src https://td.doubleclick.net https://www.googletagmanager.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="preload" as="image" href="/img/sales-pipeline.webp" media="(min-width: 700.02px)" fetchpriority="high">
-<link rel="preload" as="image" href="/img/sales-pipeline-m.webp" media="(max-width: 700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/sales-cover.webp" media="(min-width: 700.02px)" fetchpriority="high">
+<link rel="preload" as="image" href="/img/sales-cover-m.webp" media="(max-width: 700px)" fetchpriority="high">
 <title>Dynamics 365 Sales: CRM สำหรับทีมขาย | JWIC Consulting</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
@@ -871,7 +871,7 @@
   .mat { position: relative; padding: var(--mat); border: 1px solid rgba(255,255,255,.75); border-radius: var(--sales-r-stage); background: rgba(255,255,255,.42); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 32px 64px -32px rgba(11,27,51,.35); }
   .mat > picture img { display: block; width: 100%; height: auto; border-radius: var(--sales-r-shot); }
   .frag { padding: 10px; border-radius: 16px; background: #fff; box-shadow: var(--lift); }
-  /* 1. opening: words left, the pipeline funnel right, past the column's edge */
+  /* 1. opening: words left, the film right, past the column's edge */
   .so { padding: 72px 0 136px; }
   /* the film takes the homepage's room: the same columns, the same 16:9 frame (owner, 28 Dec 2026) */
   .so-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; min-height: 400px; }
@@ -881,14 +881,11 @@
   .so-shot { position: relative; }
   .so-shot .mat { --mat: 14px; }
   .so-shot .mat > picture img { aspect-ratio: 16 / 9; object-fit: cover; }
-  /* the 72 s film (owner approved, 25 Dec 2026): the site's own play button and dialog, over the pipeline funnel, on its tallest band */
+  /* the 72 s film (owner approved, 25 Dec 2026): the site's own play button and dialog; the cover leaves the gap between its bars for the button */
   .so-film { position: absolute; inset: 0; border-radius: inherit; }
-  .so-film .hero-play { left: 46.4%; top: 55.2%; }
+  .so-film .hero-play { top: 63%; }
   .so-film:hover .hero-play { background: var(--sales-navy-mid); transform: translate(-50%, -50%) scale(1.06); }
   .so-film:focus-visible { outline: 3px solid var(--sales-navy-mid); outline-offset: 4px; }
-  @media (max-width: 700px) {
-    .so-film .hero-play { left: 46.6%; top: 55.5%; width: 42px; height: 42px; }
-  }
   .film::backdrop { background: rgba(11,27,51,.86); }
   .film-close, .film-close:hover { background: var(--sales-navy-mid); }
   .so .s1 { right: -190px; top: -210px; width: 760px; height: 760px; }
@@ -1507,22 +1504,6 @@
     .ld-wait .ld-up, .ld-run:not(.ld-go) .ld-up { opacity: 0; }
     .ld-wait .ld-pt b, .ld-run .ld-pt:not(.on) b { opacity: 0; translate: 6px 8px; }
   }
-  /* the hero's own card of the same deal */
-  .so .so-deal { position: absolute; left: -66px; bottom: -100px; width: 150px; outline: 4px solid #fff; }
-  /* the edge parts it from the navy shape behind */
-  .rv-on .so-deal.rv { opacity: 1; }
-  /* rises into place solid: see-through, the frame behind showed in it */
-  .so-deal .gd { width: 76px; height: 57px; }
-  .so-deal span { height: 76px; }
-  :lang(en) .so-deal bdi { font-size: .9375rem; }
-  @media (max-width: 1100px) {
-    .so .so-deal { left: -68px; width: 128px; }  /* stops short of the legend under the funnel */
-    .so-deal .gd { width: 64px; height: 48px; }
-    .so-deal span { height: 62px; }
-    .so-deal b { font-size: 1.25rem; }
-    .so-deal bdi { font-size: .9375rem; }
-    :lang(en) .so-deal bdi { font-size: .875rem; }
-  }
   /* the quotation: only what the solution adds stays in words, the rest of the paper is grey lines */
   #sales-faq .fq summary { grid-template-columns: minmax(0, 1fr) 24px; font-size: 1.25rem; }
   #sales-faq .fq details p { padding-left: 0; font-size: 1.125rem; color: #3B4C63; }
@@ -1674,9 +1655,6 @@
   @media (min-width: 701px) and (max-width: 900px) {
     .ff-pic { max-width: 560px; }
     .is-sent .pc-paper { width: 430px; }
-  }
-  @media (max-width: 900px) {
-    .so .so-deal { display: none; }  /* it would sit on the funnel's stage names */
   }
   @media (max-width: 700px) {
     .qd-top.no-logo { grid-template-columns: minmax(0, 1fr); }
@@ -1890,7 +1868,6 @@
   /* บล็อกเทศกาลข้างบน และ template กับสคริปต์ SEASONS ของหน้านี้ เป็นสำเนาของหน้าแรกทุกตัวอักษร (page-checks เทียบให้) · ข้างล่างคือส่วนของ hero หน้านี้ */
   .so-grid { position: relative; }
   .so .hero-copy, .so .so-shot { position: relative; z-index: 2; }
-  .so .so-deal { z-index: 2; }  /* การ์ดโต๊ะอยู่หน้าของตกแต่ง */
   /* ฉากเต็ม hero ต้องจบที่ขอบ hero พอดี: top และ bottom เท่ากับ padding ของ .so ในแต่ละความกว้าง */
   @media screen and (min-width: 901px) {
     .so .sn-desk, .so .season-sky:not(:empty) { top: -84px; bottom: -136px; }
@@ -1929,11 +1906,11 @@
     .so .sn-phone .snV:not(.snVi) { --x: 64px !important; }  /* ลูกโป่งพ้นชื่อขั้นแรก */
   }
   @media screen and (max-width: 700px) {
-    .so .season .snN-y { max-width: 206px; }  /* นาฬิกาแทนเลข 0 ไม่ปีนขึ้นภาพกรวย */
+    .so .season .snN-y { max-width: 206px; }  /* นาฬิกาแทนเลข 0 ไม่ปีนขึ้นหน้าปกคลิป */
     .so .sn-phone .snMv:last-child { --w: 54px !important; }  /* พวงมาลัยจบเหนือตัวเลขของแถบแรก */
     .so .sn-phone .snV:not(.snVi) { --w: 28px !important; --y: calc(100% - 17px) !important; }  /* ลูกโป่งอยู่ใต้ชื่อขั้น */
     .so .season > svg:has(> path[stroke="#B87A0E"]) { translate: 0 -20px; }
-    .so .season > svg:has(> path[stroke="#B87A0E"]) + svg { translate: 0 -72px; }  /* โคมเล็กไม่ทับยอดบนกรวย */
+    .so .season > svg:has(> path[stroke="#B87A0E"]) + svg { translate: 0 -72px; }  /* โคมเล็กไม่ทับหน้าปกคลิป */
   }
   /* พิมพ์: ไม่มีของตกแต่ง และเว้นที่เท่าวันธรรมดา (กฎข้างบนจึงเป็น screen) */
   @media print { .season, .season-sky, .sn-wide { display: none !important; } }
@@ -2002,13 +1979,12 @@
     <div class="season-sky" id="season-sky" aria-hidden="true"></div>
     <div class="rv hero-copy">
       <h1><span class="nb">Dynamics 365 Sales</span></h1>
-      <p class="sp-lead"><span class="nb">ระบบ CRM จาก Microsoft</span> <span class="nb">สำหรับบริหารงานขาย</span> <span class="nb">วิเคราะห์ยอดขาย</span> <span class="nb">และจัดทำใบเสนอราคาภาษาไทย</span></p>
+      <p class="sp-lead"><span class="nb">ระบบ CRM บนคลาวด์จาก Microsoft</span> <span class="nb">ดูแลการขายครบทุกขั้นตอน</span> <span class="nb">ตั้งแต่คัดกรอง Lead</span> <span class="nb">ติดตามงานขาย</span> <span class="nb">ออกใบเสนอราคาภาษาไทย</span> <span class="nb">คาดการณ์ยอดขาย</span> <span class="nb">จนถึงปิดการขาย</span></p>
       <a class="sb" href="#contact"><span>นัดปรึกษา พร้อม Demo ระบบฟรี</span><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></i></a>
     </div>
     <div class="so-shot">
-      <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-pipeline-m.webp"><img src="/img/sales-pipeline.webp" width="1760" height="990" alt="กราฟกรวยงานขายใน Dynamics 365 Sales แสดงงานขาย 16 งาน มูลค่ารวม 19.66 ล้านบาท แยกตามขั้นตอนการขาย"></picture>
+      <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-cover-m.webp"><img src="/img/sales-cover.webp" width="1760" height="990" alt="กราฟยอดคาดการณ์ของไตรมาสเทียบกับเป้า ภาคเหนือ 103% กรุงเทพฯ 94% ภาคตะวันออก 39% รวม 78%"></picture>
         <a class="so-film" href="/video/sales.mp4" data-film="film-sales" aria-label="เล่นคลิป ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ (1 นาที 11 วินาที)"><span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span></a></div>
-      <div class="pc-deal so-deal rv" style="--d:.5s" role="img" aria-label="งานขายเฟอร์นิเจอร์สำนักงาน มูลค่า 3.2 ล้านบาท"><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้านบาท</bdi></div>
       <!-- ธีมเทศกาล: สำเนาของหน้าแรก -->
       <div class="season" id="season" aria-hidden="true" hidden></div>
       <template id="season-christmas">
@@ -2682,7 +2658,7 @@
   ['pointerdown', 'wheel'].forEach((e) => track.addEventListener(e, () => { aim = null; }, { passive: true }));
   track.addEventListener('scroll', ends, { passive: true });
 
-  // ── Deal tracker: กดวงไหน ช่องขวาแสดงงานขายนั้น · ชุดเดียวกับกรวยงานขายบนสุดของหน้า ภาพสุดท้ายอยู่ใน HTML แล้ว ──
+  // ── Deal tracker: กดวงไหน ช่องขวาแสดงงานขายนั้น ภาพสุดท้ายอยู่ใน HTML แล้ว ──
   const dots = [...document.querySelectorAll('.dt-dot')], cell = (k) => document.querySelector('[data-dt="' + k + '"]');
   const PHASES = { 1: ['คัดกรอง', 'Qualify'], 2: ['สรุปสเปก', 'Develop'], 3: ['เสนอราคา', 'Propose'], 4: ['รอสั่งซื้อ', 'Close'] };
   dots.forEach((d) => { d.dataset.th = d.getAttribute('aria-label').replace(/ [\d.]+ ล้านบาท$/, ''); });
@@ -2738,9 +2714,8 @@
     ['.topnav .links > a[href="#sales-follow"]', 'Sales follow-up'],
     ['.topnav .links > a[href="#sales-faq"]', 'FAQ'],
     ['.topnav .links > a[href="#contact"]', 'Contact us'],
-    ['.so .sp-lead', '<span class="nb">Microsoft\'s CRM for managing sales,</span> <span class="nb">analysing performance</span> <span class="nb">and issuing quotations in Thai</span>'],
+    ['.so .sp-lead', '<span class="nb">Microsoft\'s cloud CRM</span> <span class="nb">for every step of a sale:</span> <span class="nb">qualifying leads,</span> <span class="nb">tracking opportunities,</span> <span class="nb">quoting in Thai,</span> <span class="nb">forecasting</span> <span class="nb">and closing</span>'],
     ['.so .sb > span', 'Free consultation and demo'],
-    ['.so-deal > bdi', 'million baht'],
     ['.ff-intro h2', '<span class="nb">One sale, start to finish:</span><wbr> <span class="nb">office furniture</span>'],
     ['.ff-this', 'Worth 3.2 million baht'],
     ['.ff-stop[data-stop="1"] > time', '16 Nov'],
@@ -2878,9 +2853,8 @@
     ['meta[name="description"]', 'content', 'Dynamics 365 Sales is Microsoft\'s CRM for managing sales, analysing performance and issuing quotations in Thai. JWIC Consulting sets it up and trains your users.'],
     ['.topnav', 'aria-label', 'Main menu'],
     ['.topnav .dbd', 'aria-label', 'DBD Registered — e-commerce registration mark, Department of Business Development, Thailand'],
-    ['.so-shot img', 'alt', 'Sales pipeline funnel in Dynamics 365 Sales: 16 deals worth 19.66 million baht, by sales stage'],
+    ['.so-shot img', 'alt', 'Forecast against this quarter\'s target: North 103%, Bangkok 94%, East 39%, total 78%'],
     ['.so-film', 'aria-label', 'Play clip: will we hit target this quarter? (1 min 11 s, in Thai)'],
-    ['.so-deal', 'aria-label', 'Office furniture deal worth 3.2 million baht'],
     ['#film-sales', 'aria-label', 'Clip: will we hit target this quarter?'],
     ['#film-sales .film-close', 'aria-label', 'Close clip'],
     ['.ff-stop[data-stop="1"] > .ff-pic', 'aria-label', 'A customer asks for a price on 160 desks and chairs; the salesperson records a lead: Rinrada, Brightwell Trading'],
