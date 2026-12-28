@@ -1300,7 +1300,7 @@
   .ff-dash[data-at="4"] .ff-quiet > .ic { color: inherit; }
   #sales-follow .s1 { background: var(--sales-navy-pale); right: -260px; top: 380px; width: 820px; height: 820px; }
   /* ---- leads: three standard charts of Dynamics 365 Sales on one dashboard, the line first ----
-     Lead Generation Rate is drawn as Microsoft ships it: new leads by month, five months, straight lines, square markers, a figure on every point */
+     Lead Generation Rate is drawn as Microsoft ships it: new leads by month, five months, straight lines, round markers, a figure on every point */
   #sales-leads { background: #fff; }
   #sales-leads .s1 { right: -170px; top: -130px; width: 620px; height: 620px; }
   .ld { margin-top: 48px; outline: 1px solid #D3E0EE; }
@@ -1331,10 +1331,10 @@
   .ld-area path[fill] { fill: url(#ld-fill); stroke: none; }
   .ld-area stop { stop-color: var(--wash, var(--line)); transition: stop-color .5s ease; }
   .ld-pt { position: absolute; left: calc(10% + var(--i) * 20%); bottom: calc(var(--v) * 100%); width: 0; height: 0; }
-  .ld-pt::before, .ld-tip { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; box-sizing: border-box; border: 3px solid #fff; border-radius: 5px; background: var(--line); box-shadow: 0 1px 5px rgba(11,27,51,.3); transition: background .5s ease; }
+  .ld-pt::before, .ld-tip { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; background: var(--line); box-shadow: 0 1px 5px rgba(11,27,51,.3); transition: background .5s ease; }
   .ld-pt b { position: absolute; right: 12px; bottom: 9px; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .ld-tip { left: calc(var(--x) * 1%); top: calc(var(--y) * 100%); margin: -9px 0 0 -9px; }
-  .ld-tip::after { content: ""; position: absolute; inset: -3px; border-radius: 5px; background: var(--line); opacity: 0; }
+  .ld-tip::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: var(--line); opacity: 0; }
   .ld-months { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 12px; text-align: center; font-size: 1rem; line-height: 1.5; color: var(--ui-muted); }
   .ld-months span:last-child { font-weight: 700; color: var(--sales-ink); }
   .ld-src { display: grid; gap: 2px; margin: 10px -12px 0; }
@@ -1347,7 +1347,7 @@
   .ld-mix { display: flex; align-items: center; gap: 26px; margin-top: 16px; }
   .ld-mix svg { flex: none; width: 136px; height: 136px; rotate: -90deg; }
   .ld-mix circle { fill: none; stroke: var(--c); stroke-width: 32; stroke-dasharray: calc(var(--part) - .7) 100; stroke-dashoffset: calc(var(--from) * -1); }
-  .hot { --c: #1E3F73; } .warm { --c: #5B9BE0; } .cold { --c: #C3DAF2; }
+  .hot { --c: #ED7D31; } .warm { --c: #A074A6; } .cold { --c: #5B97D5; }   /* the colours this chart has in Dynamics 365 Sales */
   .ld-mix ul { flex: 1; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 1.02rem; }
   .ld-mix li { display: flex; align-items: center; gap: 10px; }
   .ld-mix li i { width: 13px; height: 13px; border-radius: 3px; background: var(--c); }

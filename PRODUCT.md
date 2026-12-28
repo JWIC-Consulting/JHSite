@@ -77,7 +77,7 @@ web
 
 - ของ Microsoft: Lead, Opportunity, Timeline, Forecast, Quote, Order และ Dashboard บอกว่าเป็นฟังก์ชันของ Dynamics 365 Sales ไม่ใช่ของ JWIC
 - ของ JWIC: **JWIC Sales Thailand** ใบเสนอราคาภาษาไทยที่มี VAT 7% เลขประจำตัวผู้เสียภาษี สำนักงานใหญ่/สาขา และส่วนลด
-- Dashboard ของ Lead (`#sales-leads`) ใช้กราฟที่มากับ Dynamics 365 Sales ไม่ต้องใช้ Power BI: Lead Generation Rate และ Leads by Rating เป็นกราฟเริ่มต้นของตาราง Lead ([เอกสารของ Microsoft](https://learn.microsoft.com/power-apps/developer/model-driven-apps/sample-charts)) ส่วน Leads by Source อยู่ใน Sales Activity Dashboard ([เอกสารของ Microsoft](https://learn.microsoft.com/dynamics365/sales/dashboards)) การวางสามกราฟไว้หน้าเดียวกันเป็นตัวอย่างที่เราจัด ไม่ใช่ Dashboard สำเร็จรูป และห้ามใช้กราฟนี้อ้างว่าใช้ระบบแล้ว Lead หรือยอดขายจะเพิ่ม
+- Dashboard ของ Lead (`#sales-leads`) ใช้กราฟที่มากับ Dynamics 365 Sales ไม่ต้องใช้ Power BI: Lead Generation Rate และ Leads by Rating เป็นกราฟเริ่มต้นของตาราง Lead ([เอกสารของ Microsoft](https://learn.microsoft.com/power-apps/developer/model-driven-apps/sample-charts)) ส่วน Leads by Source อยู่ใน Sales Activity Dashboard ([เอกสารของ Microsoft](https://learn.microsoft.com/dynamics365/sales/dashboards)) ซึ่งของจริงเป็นกราฟวงกลม เราวาดเป็นแท่งเพื่อให้กดเลือกช่องทางได้ การวางสามกราฟไว้หน้าเดียวกันเป็นตัวอย่างที่เราจัด ไม่ใช่ Dashboard สำเร็จรูป และห้ามใช้กราฟนี้อ้างว่าใช้ระบบแล้ว Lead หรือยอดขายจะเพิ่ม
 - คำตอบใน FAQ ต้องมีหน้าเอกสารของ Microsoft รองรับ ห้ามใช้คำว่า Specialist หรือ Certified กับ Dynamics 365 Sales เพราะใบรับรองที่มีเป็นของผลิตภัณฑ์อื่น
 - ชื่อลูกค้า พนักงาน และตัวเลขในภาพเป็นข้อมูลสมมติ (หัวข้อบอกแล้วว่าเป็นตัวอย่าง ไม่ต้องมีหมายเหตุกำกับใต้ภาพ) ภาพทุกภาพต้องมีชื่อรายการและหน่วยกำกับ
 
