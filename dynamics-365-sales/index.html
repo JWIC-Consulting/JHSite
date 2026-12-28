@@ -1107,8 +1107,8 @@
   }
   /* a panel slides in solid, or the shape behind shows through it */
   @media (prefers-reduced-motion: no-preference) {
-    .rv-on :is(.mat, .acc, .frag, .kpi).rv { transition-duration: .2s, .8s; }
-    .rv-on :is(.mat, .acc).rv { opacity: 1; }
+    .rv-on :is(.mat, .acc, .frag, .kpi, .ch-track).rv { transition-duration: .2s, .8s; }
+    .rv-on :is(.mat, .acc, .ch-track).rv { opacity: 1; }
   }
   /* ---- one deal down the page, the dashboard beside it ---- */
   #sales-follow { background: var(--sales-ice); --ui-line: #CBDAEA; }
@@ -1272,7 +1272,21 @@
      Lead Generation Rate is drawn as Microsoft ships it: new leads by month, five months, straight lines, round markers, a figure on every point */
   #sales-leads { background: #fff; }
   #sales-leads .s1 { right: -170px; top: -130px; width: 620px; height: 620px; }
-  .ld { margin-top: 48px; outline: 1px solid #D3E0EE; }
+  .ld { outline: 1px solid #D3E0EE; }
+  /* two boards side by side, one step to the right instead of one more screen down. The track runs to the window's edge, so the next board shows its own edge there */
+  .ch-head { position: relative; }
+  .ch-nav { position: absolute; right: 28px; bottom: 0; display: flex; gap: 10px; }
+  .ch-nav button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid #B9C7D8; border-radius: 50%; background: #fff; color: var(--sales-navy); cursor: pointer; transition: background .15s ease, color .15s ease, opacity .15s ease; }
+  .ch-nav svg { width: 22px; height: 22px; }
+  .ch-nav button:hover { border-color: var(--sales-navy); background: var(--sales-navy); color: #fff; }
+  .ch-nav button[aria-disabled="true"] { border-color: #B9C7D8; background: #fff; color: var(--sales-navy); opacity: .35; cursor: default; }
+  .ch-track { --edge: max(28px, calc((100% - 1124px) / 2)); display: flex; gap: 24px; margin: 44px 0 -72px; padding: 4px var(--edge) 72px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .ch-track::-webkit-scrollbar { display: none; }
+  .ch-track > .ld { flex: 0 0 100%; min-width: 0; display: grid; scroll-snap-align: start; }
+  /* narrower than 1340px the margin alone no longer shows the start of the next title */
+  @media (max-width: 1340px) { .ch-track > .ld { flex-basis: calc(100% - 50px); } }
+  @media (max-width: 1200px) { .ch-track > .ld { flex-basis: calc(100% - 80px); } }
+  @media (max-width: 359px) { .ch-nav { display: none; } } /* no room beside the words: swipe */
   .ld-board { --line: var(--lead); display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); border-radius: var(--sales-r-shot); background: #fff; color: var(--sales-ink); }
   .ld-board[data-src="all"] { --wash: var(--sales-blue); }
   .ld-board[data-src="web"], .ld-src [data-src="web"], [data-part="web"] { --line: var(--src1); }
@@ -1316,6 +1330,31 @@
   .ld-mix { display: flex; align-items: center; gap: 26px; margin-top: 16px; }
   .ld-mix svg { flex: none; width: 136px; height: 136px; rotate: -90deg; }
   .ld-mix circle { fill: none; stroke: var(--c); stroke-width: 32; stroke-dasharray: calc(var(--part) - .7) 100; stroke-dashoffset: calc(var(--from) * -1); }
+  /* Deal tracker, as Microsoft draws it: a bubble a deal, date across, probability up, value as the area, colour as the phase */
+  .dt-area { --max: 96px; }
+  .dt-board :is(.ld-area, .ld-axis) { height: 304px; } /* the line under the months is the board's own: both boards stay one height */
+  .sp .dt-how { margin: 4px 0 -4px; text-align: center; font-size: .95rem; line-height: 1.6; color: var(--ui-muted); }
+  .dt-dot { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); z-index: calc(30 - var(--k) * 20); width: calc(var(--k) * var(--max)); height: calc(var(--k) * var(--max)); padding: 0; border: 0; border-radius: 50%; translate: -50% 50%; background: none; cursor: pointer; }
+  .dt-dot::before { content: ""; position: absolute; inset: 0; border: 1.5px solid #fff; border-radius: 50%; background: var(--c); opacity: .88; }
+  .dt-dot[data-st="1"] { --c: var(--st1); } .dt-dot[data-st="2"] { --c: var(--st2); } .dt-dot[data-st="3"] { --c: var(--st3); } .dt-dot[data-st="4"] { --c: var(--st4); }
+  .dt-dot:hover::before, .dt-dot[aria-pressed="true"]::before { opacity: 1; }
+  .dt-dot[aria-pressed="true"]::before { box-shadow: 0 0 0 3px var(--sales-ink); }
+  .dt-months { grid-template-columns: 31fr 31fr 28fr 31fr; }
+  .sp .dt-months span:last-child { font-weight: 400; color: inherit; }
+  .sp .dt-v { margin: 2px 0 0; font-size: 1.12rem; font-weight: 500; }
+  .dt-v b { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 2.6rem; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .dt-deal dl { display: grid; gap: 6px; margin: 12px 0 0; }
+  .dt-deal dl div { display: flex; justify-content: space-between; gap: 12px; }
+  .dt-deal dt { color: var(--ui-muted); }
+  .dt-deal dd { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dt-deal i, .dt-ph i { flex: none; width: 13px; height: 13px; border-radius: 50%; }
+  .dt-ph { display: grid; gap: 11px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .dt-ph li { display: grid; grid-template-columns: 13px minmax(0, 1fr) auto 3.2em; align-items: center; gap: 10px; }
+  .dt-n, .dt-unit { color: var(--ui-muted); }
+  .dt-unit { font-weight: 400; font-size: 1rem; }
+  .dt-ph .dt-all { grid-template-columns: minmax(0, 1fr) auto 3.2em; padding-top: 11px; border-top: 1px solid var(--ui-line); font-weight: 600; }
+  .dt-all .dt-n { font-weight: 400; }
+  .dt-ph b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
   .hot { --c: #ED7D31; } .warm { --c: #A074A6; } .cold { --c: #5B97D5; }   /* the colours this chart has in Dynamics 365 Sales */
   .ld-mix ul { flex: 1; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 1.02rem; }
   .ld-mix li { display: flex; align-items: center; gap: 10px; }
@@ -1330,7 +1369,24 @@
   }
   @media (max-width: 700px) {
     #sales-leads .s1 { right: -190px; top: auto; bottom: -60px; width: 420px; height: 420px; }
-    .ld { --mat: 8px; margin-top: 40px; }
+    .ld { --mat: 8px; }
+    .ch-nav { right: 20px; bottom: -18px; gap: 8px; }
+    .ch-nav button { width: 44px; height: 44px; }
+    .ch-track { --edge: 20px; gap: 10px; margin-top: 36px; }
+    .ch-track > .ld { flex-basis: calc(100% - 28px); } /* any narrower and the lead board wraps a line more */
+    .dt-area { --max: 76px; }
+    .dt-board :is(.ld-area, .ld-axis) { height: 224px; } /* no taller than the lead board, or the page grows */
+    .sp .dt-how { margin-inline: -30px 0; font-size: .86rem; }
+    .dt-deal dl { gap: 4px; }
+    .dt-ph { gap: 6px; margin-top: 10px; }
+    .dt-ph .dt-all { padding-top: 6px; }
+  }
+  @media (max-width: 359px) {
+    .dt-area { --max: 64px; }
+    .dt-ph li { gap: 7px; font-size: .92rem; }
+    .dt-unit { font-size: .88rem; }
+  }
+  @media (max-width: 700px) {
     .ld-rate { padding: 18px 14px 14px; }
     .ld-now { gap: 12px; margin-top: 4px; }
     .ld-now > b { font-size: 3.9rem; }
@@ -1352,11 +1408,18 @@
   }
   @media print {
     .ld { break-inside: avoid; }
-    .ld-area, .ld-axis { height: 230px; }
+    .ch-nav { display: none; }
+    .dt-tap { display: none; }
+    .dt-dot[aria-pressed="true"]::before { border: 2.5px solid var(--sales-ink); }
+    .ch-track { display: block; margin: 24px 0 0; padding: 0 2px; overflow: visible; }
+    .ch-track > .ld + .ld { margin-top: 20px; }
+    .ld-area, .ld-axis, .dt-board :is(.ld-area, .ld-axis) { height: 230px; }
   }
   /* seen for the first time the charts fill once (script): ld-wait = not yet seen, ld-run = the line is on its way, ld-go = its last stretch. screen only, a printed page has it all */
   @media screen and (prefers-reduced-motion: no-preference) {
     .ld-src u { transition: width .9s var(--ease); }
+    .dt-dot::before { transition: scale .6s var(--ease), opacity .2s ease; transition-delay: calc(var(--i) * 45ms), 0s; }
+    .dt-wait .dt-dot::before { scale: 0; }
     .ld-mix circle { transition: stroke-dasharray .9s var(--ease), stroke-dashoffset .9s var(--ease); }
     .ld-pt::before { transition: background .5s ease, scale .35s var(--ease); }
     .ld-pt b { transition: opacity .25s ease, translate .35s var(--ease); }
@@ -1863,12 +1926,15 @@
 
 <section class="sp" id="sales-leads">
   <div class="shape sh-sky s1" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap ch-head">
     <div class="rv">
-      <h2><span class="nb">Lead เข้ามาเดือนละเท่าไร</span> <span class="nb">มาจากช่องทางไหน</span></h2>
+      <h2><span class="nb">Lead เข้ามาเดือนละเท่าไร</span> <span class="nb">งานขายไหนใกล้ปิด</span></h2>
       <p class="sp-lead"><span class="nb">ตัวอย่าง Dashboard</span> <span class="nb">จากกราฟมาตรฐาน</span><wbr><span class="nb">ของ Dynamics 365 Sales</span></p>
     </div>
-    <div class="mat rv ld" style="--d:.1s"><div class="ld-board" data-src="all" role="group" aria-label="ตัวอย่าง Dashboard ของ Lead">
+    <div class="ch-nav"><button type="button" aria-label="กราฟก่อนหน้า" aria-disabled="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M5 12l6 6M5 12l6 -6"/></svg></button><button type="button" aria-label="กราฟถัดไป: Deal tracker"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 18l6 -6M13 6l6 6"/></svg></button></div>
+  </div>
+  <div class="ch-track rv" style="--d:.1s" role="group" aria-label="กราฟมาตรฐาน 2 ชุด เลื่อนซ้ายขวาได้">
+    <div class="mat ld"><div class="ld-board" data-src="all" role="group" aria-label="ตัวอย่าง Dashboard ของ Lead">
       <div class="ld-rate" role="group" aria-label="Lead Generation Rate: Lead ใหม่รายเดือน Aug ถึง Dec">
         <h3>Lead Generation Rate</h3>
         <div class="ld-now"><b data-ld="now">96</b><p><span class="ld-new"><span class="nb">Lead ใหม่</span><wbr><span class="nb">ในเดือนธันวาคม</span></span><br><span class="ld-up"><b data-ld="up">+66%</b> <span class="ld-vs nb">จากเดือนพฤศจิกายน</span></span></p></div>
@@ -1899,6 +1965,46 @@
             <svg viewBox="-32 -32 64 64" aria-hidden="true"><circle class="hot" pathLength="100" r="16" style="--part:26.61;--from:0.00"/><circle class="warm" pathLength="100" r="16" style="--part:43.35;--from:26.61"/><circle class="cold" pathLength="100" r="16" style="--part:30.04;--from:69.96"/></svg>
             <ul><li><i class="hot"></i>Hot <b data-ld="hot">62</b></li><li><i class="warm"></i>Warm <b data-ld="warm">101</b></li><li><i class="cold"></i>Cold <b data-ld="cold">70</b></li></ul>
           </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="mat ld"><div class="ld-board dt-board" role="group" aria-label="ตัวอย่างกราฟ Deal tracker">
+      <div class="ld-rate">
+        <h3>Deal tracker</h3>
+        <div class="ld-now"><b>16</b><p><span class="dt-sum"><span class="nb">งานขายที่เปิดอยู่</span> <span class="nb">รวม 19.66 ล้านบาท</span></span><br><span class="ld-up dt-tap">กดวงเพื่อดูแต่ละงาน</span></p></div>
+        <div class="ld-plot">
+          <div class="ld-axis" aria-hidden="true"><span style="--v:0">0</span><span style="--v:.25">25</span><span style="--v:.5">50</span><span style="--v:.75">75</span><span style="--v:1">100</span></div>
+          <div class="ld-area dt-area" role="group" aria-label="งานขาย 16 งาน เรียงตามวันที่คาดว่าจะปิด เลื่อนด้วยปุ่มลูกศร">
+            <button type="button" class="dt-dot" data-st="4" data-v="1.2" data-p="90" data-day="2026-12-23" data-en="120 meeting room chairs" aria-pressed="false" tabindex="-1" style="--i:0;--x:18.2;--y:90;--k:0.612" aria-label="เก้าอี้ห้องประชุม 120 ตัว 1.2 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="4" data-v="0.45" data-p="94" data-day="2026-12-25" data-en="60 folding training tables" aria-pressed="false" tabindex="-1" style="--i:1;--x:19.8;--y:94;--k:0.375" aria-label="โต๊ะพับห้องอบรม 60 ตัว 0.45 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="4" data-v="0.54" data-p="86" data-day="2026-12-26" data-en="90 filing cabinets" aria-pressed="false" tabindex="-1" style="--i:2;--x:20.7;--y:86;--k:0.411" aria-label="ตู้เอกสาร 90 ใบ 0.54 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="3" data-v="0.62" data-p="70" data-day="2026-12-27" data-en="20 lobby sofas" aria-pressed="false" tabindex="-1" style="--i:3;--x:21.5;--y:70;--k:0.440" aria-label="โซฟาล็อบบี้ 20 ตัว 0.62 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="3" data-v="0.78" data-p="62" data-day="2026-12-29" data-en="130 task chairs" aria-pressed="false" tabindex="-1" style="--i:4;--x:23.1;--y:62;--k:0.494" aria-label="เก้าอี้ทำงาน 130 ตัว 0.78 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="3" data-v="3.2" data-p="76" data-day="2026-12-30" data-en="Office furniture" aria-pressed="true" style="--i:5;--x:24.0;--y:76;--k:1.000" aria-label="เฟอร์นิเจอร์สำนักงาน 3.2 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="2" data-v="0.9" data-p="48" data-day="2026-12-31" data-en="100 desks" aria-pressed="false" tabindex="-1" style="--i:6;--x:24.8;--y:48;--k:0.530" aria-label="โต๊ะทำงาน 100 ตัว 0.9 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="3" data-v="0.46" data-p="66" data-day="2027-01-12" data-en="8 boardroom tables" aria-pressed="false" tabindex="-1" style="--i:7;--x:34.7;--y:66;--k:0.379" aria-label="โต๊ะประชุมใหญ่ 8 ชุด 0.46 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="3" data-v="0.36" data-p="80" data-day="2027-01-19" data-en="Yearly furniture care contract" aria-pressed="false" tabindex="-1" style="--i:8;--x:40.5;--y:80;--k:0.335" aria-label="สัญญาดูแลเฟอร์นิเจอร์รายปี 0.36 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="3" data-v="2.1" data-p="58" data-day="2027-01-28" data-en="Furniture for a new branch" aria-pressed="false" tabindex="-1" style="--i:9;--x:47.9;--y:58;--k:0.810" aria-label="เฟอร์นิเจอร์สาขาใหม่ 2.1 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="3" data-v="1.65" data-p="72" data-day="2027-02-01" data-en="80 desks with partitions" aria-pressed="false" tabindex="-1" style="--i:10;--x:51.2;--y:72;--k:0.718" aria-label="โต๊ะพร้อมฉากกั้น 80 ที่นั่ง 1.65 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="1" data-v="0.48" data-p="20" data-day="2027-02-06" data-en="40 library bookcases" aria-pressed="false" tabindex="-1" style="--i:11;--x:55.4;--y:20;--k:0.387" aria-label="ชั้นหนังสือห้องสมุด 40 ตู้ 0.48 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="2" data-v="1.35" data-p="40" data-day="2027-02-15" data-en="75 height-adjustable desks" aria-pressed="false" tabindex="-1" style="--i:12;--x:62.8;--y:40;--k:0.650" aria-label="โต๊ะปรับระดับ 75 ตัว 1.35 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="2" data-v="1.9" data-p="55" data-day="2027-02-24" data-en="Staff lounge furniture" aria-pressed="false" tabindex="-1" style="--i:13;--x:70.2;--y:55;--k:0.771" aria-label="เฟอร์นิเจอร์ห้องพักพนักงาน 1.9 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="2" data-v="0.87" data-p="36" data-day="2027-03-04" data-en="290 staff lockers" aria-pressed="false" tabindex="-1" style="--i:14;--x:76.9;--y:36;--k:0.521" aria-label="ล็อกเกอร์พนักงาน 290 ช่อง 0.87 ล้านบาท"></button>
+            <button type="button" class="dt-dot" data-st="1" data-v="2.8" data-p="28" data-day="2027-03-14" data-en="Head office furniture, 2 floors" aria-pressed="false" tabindex="-1" style="--i:15;--x:85.1;--y:28;--k:0.935" aria-label="เฟอร์นิเจอร์สำนักงานใหญ่ 2 ชั้น 2.8 ล้านบาท"></button>
+          </div>
+          <div class="ld-months dt-months" aria-hidden="true"><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span></div>
+          <p class="dt-how"><span class="nb">ขนาดวงคือมูลค่า</span> <span class="nb">ความสูงคือโอกาสปิด (%)</span></p>
+        </div>
+      </div>
+      <div class="ld-side">
+        <div class="dt-deal" aria-live="polite">
+          <h3 data-dt="name">เฟอร์นิเจอร์สำนักงาน</h3>
+          <p class="dt-v"><b data-dt="v">3.2</b> <span class="dt-u">ล้านบาท</span></p>
+          <dl><div><dt>ขั้นตอน</dt><dd><i data-dt="dot" style="background:var(--st3)"></i><span data-dt="st">เสนอราคา</span></dd></div><div><dt>โอกาสปิด</dt><dd data-dt="p">76%</dd></div><div><dt>คาดว่าจะปิด</dt><dd data-dt="day">30 ธ.ค.</dd></div></dl>
+        </div>
+        <div>
+          <h3>Pipeline Phase <span class="dt-unit">(ล้านบาท)</span></h3>
+          <ul class="dt-ph"><li><i style="background:var(--st4)"></i><span>รอสั่งซื้อ</span> <span class="dt-n">3 งาน</span> <b>2.19</b></li><li><i style="background:var(--st3)"></i><span>เสนอราคา</span> <span class="dt-n">7 งาน</span> <b>9.17</b></li><li><i style="background:var(--st2)"></i><span>สรุปสเปก</span> <span class="dt-n">4 งาน</span> <b>5.02</b></li><li><i style="background:var(--st1)"></i><span>คัดกรอง</span> <span class="dt-n">2 งาน</span> <b>3.28</b></li><li class="dt-all"><span>รวม</span> <span class="dt-n">16 งาน</span> <b>19.66</b></li></ul>
         </div>
       </div>
     </div></div>
@@ -2331,6 +2437,35 @@
     }, { threshold: .7 }).observe(ldArea);
   }
 
+  // ── กราฟสองชุดในแถวเดียว: ปัด เลื่อน หรือกดลูกศร ──
+  const track = document.querySelector('.ch-track'), arrows = [...document.querySelectorAll('.ch-nav button')];
+  const ends = () => { const x = track.scrollLeft, max = track.scrollWidth - track.clientWidth; arrows[0].setAttribute('aria-disabled', x < 8); arrows[1].setAttribute('aria-disabled', x > max - 8); };
+  arrows.forEach((b, i) => b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') track.scrollTo({ left: i * track.scrollWidth, behavior: reducePageMotion.matches ? 'auto' : 'smooth' }); }));
+  track.addEventListener('scroll', ends, { passive: true });
+
+  // ── Deal tracker: กดวงไหน ช่องขวาแสดงงานขายนั้น · ชุดเดียวกับภาพบนสุดของหน้า ภาพสุดท้ายอยู่ใน HTML แล้ว ──
+  const dots = [...document.querySelectorAll('.dt-dot')], cell = (k) => document.querySelector('[data-dt="' + k + '"]');
+  const PHASES = { 1: ['คัดกรอง', 'Qualify'], 2: ['สรุปสเปก', 'Develop'], 3: ['เสนอราคา', 'Propose'], 4: ['รอสั่งซื้อ', 'Close'] };
+  dots.forEach((d) => { d.dataset.th = d.getAttribute('aria-label').replace(/ [\d.]+ ล้านบาท$/, ''); });
+  const showDeal = (d) => {
+    const en = document.documentElement.lang === 'en', { v, p, st, day } = d.dataset;
+    dots.forEach((x) => { x.setAttribute('aria-pressed', x === d); x.tabIndex = x === d ? 0 : -1; });
+    cell('name').textContent = en ? d.dataset.en : d.dataset.th;
+    roll(cell('v'), v); roll(cell('p'), p + '%');
+    cell('dot').style.background = 'var(--st' + st + ')'; cell('st').textContent = PHASES[st][+en];
+    cell('day').textContent = new Date(day + 'T00:00').toLocaleDateString(en ? 'en-GB' : 'th-TH', { day: 'numeric', month: 'short' });
+  };
+  const dealLang = () => { const en = document.documentElement.lang === 'en'; dots.forEach((d) => d.setAttribute('aria-label', (en ? d.dataset.en : d.dataset.th) + ' ' + d.dataset.v + (en ? ' million baht' : ' ล้านบาท'))); showDeal(dots.find((d) => d.tabIndex === 0)); };
+  dots.forEach((d, i) => {
+    d.addEventListener('click', () => showDeal(d));
+    d.addEventListener('keydown', (e) => { const to = dots[i + ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key] ?? NaN)]; if (to) { e.preventDefault(); showDeal(to); to.focus({ preventScroll: true }); } });
+  });
+  if (!reducePageMotion.matches) {
+    const area = document.querySelector('.dt-area');
+    area.classList.add('dt-wait');
+    new IntersectionObserver((es, me) => { if (es.some((e) => e.isIntersecting)) { me.disconnect(); area.classList.remove('dt-wait'); setTimeout(() => dots.forEach((d) => d.style.setProperty('--i', 0)), 1400); } }, { threshold: .4 }).observe(area);
+  }
+
   const kpi = document.querySelector('.kpi');
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target === kpi) kpi.querySelectorAll('b').forEach((n) => roll(n, n.textContent, zero(n.textContent), 600)); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
@@ -2420,9 +2555,22 @@
     ['.ff-plot dl > div:nth-child(3) > dt', 'Propose'],
     ['.ff-plot dl > div:nth-child(4) > dt', 'Close'],
     ['.ff-quiet > p', 'No contact in over 14 days'],
-    ['#sales-leads h2', '<span class="nb">How many leads come in,</span> <span class="nb">and from where</span>'],
+    ['#sales-leads h2', '<span class="nb">Leads coming in,</span> <span class="nb">deals about to close</span>'],
     ['#sales-leads .sp-lead', '<span class="nb">A sample dashboard of the standard charts</span> <span class="nb">in Dynamics 365 Sales</span>'],
     ['.ld-new', 'new leads in December'],
+    ['.dt-sum', '<span class="nb">open deals,</span> <span class="nb">19.66 million baht</span>'],
+    ['.dt-tap', 'Tap a bubble to see its deal'],
+    ['.dt-how', '<span class="nb">Size is value,</span> <span class="nb">height is probability (%)</span>'],
+    ['.dt-all', '<span>Total</span> <span class="dt-n">16 deals</span> <b>19.66</b>'],
+    ['.dt-u', 'million baht'],
+    ['.dt-unit', '(million baht)'],
+    ['.dt-deal dl div:nth-child(1) dt', 'Phase'],
+    ['.dt-deal dl div:nth-child(2) dt', 'Probability'],
+    ['.dt-deal dl div:nth-child(3) dt', 'Est. close date'],
+    ['.dt-ph li:nth-child(1)', '<i style="background:var(--st4)"></i><span>Close</span> <span class="dt-n">3 deals</span> <b>2.19</b>'],
+    ['.dt-ph li:nth-child(2)', '<i style="background:var(--st3)"></i><span>Propose</span> <span class="dt-n">7 deals</span> <b>9.17</b>'],
+    ['.dt-ph li:nth-child(3)', '<i style="background:var(--st2)"></i><span>Develop</span> <span class="dt-n">4 deals</span> <b>5.02</b>'],
+    ['.dt-ph li:nth-child(4)', '<i style="background:var(--st1)"></i><span>Qualify</span> <span class="dt-n">2 deals</span> <b>3.28</b>'],
     ['.ld-vs', 'on November'],
     ['.ld-src [data-src="all"] > span', 'All sources'],
     ['.ld-src [data-src="web"] > span', 'Website'],
@@ -2479,6 +2627,11 @@
     ['.ff-stop[data-stop="7"] > .ff-pic', 'aria-label', 'The quotation lines carry over to a 3,200,000 baht order; the customer has confirmed'],
     ['.ff-dash', 'aria-label', 'Sample sales manager dashboard'],
     ['.ld-board', 'aria-label', 'Sample lead dashboard'],
+    ['.ch-track', 'aria-label', 'Two sets of standard charts, scroll sideways'],
+    ['.ch-nav button:first-child', 'aria-label', 'Previous chart'],
+    ['.ch-nav button:last-child', 'aria-label', 'Next chart: Deal tracker'],
+    ['.dt-board', 'aria-label', 'Sample Deal tracker chart'],
+    ['.dt-area', 'aria-label', '16 deals in order of estimated close date, move with the arrow keys'],
     ['.ld-rate', 'aria-label', 'Lead Generation Rate: new leads by month, August to December'],
     ['.ld-src', 'aria-label', 'Choose a source to filter the charts'],
     ['#sales-thailand .mat', 'aria-label', 'Sample quotation in Thai'],
@@ -2505,6 +2658,7 @@
     tog.setAttribute('aria-label', menuLabel(folded()));
     $('[data-day]').textContent = stops[dash.dataset.at - 1].querySelector('time').textContent;
     roll($('[data-quiet]'), quiet(Number(dash.dataset.at)));
+    dealLang();
     markLang(lang, tap);
     try { localStorage.setItem('site_lang', lang); } catch {}
   };
