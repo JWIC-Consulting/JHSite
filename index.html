@@ -1381,7 +1381,7 @@
 
   /* ── บทความ: 3 กลุ่มตามคนอ่าน แต่ละบทความเป็นแถวในการ์ดขาว (ต.ค. 2026) ──
      ตัวหนังสือทุกบรรทัดใต้หัวข้อ section ยังอยู่ในการ์ดขาว Horizon Glow ข้างหลังจึงไม่กระทบ contrast
-     ≥981px วางกลุ่มเป็นคอลัมน์ (auto-fit: 3 กลุ่ม = 3 คอลัมน์ · 4 กลุ่ม = 4) · จอเล็กเรียงลงมา มีปุ่มลัดไปแต่ละกลุ่ม (id ใช้ส่งลิงก์ใน LINE ได้)
+     ≥981px วางกลุ่มเป็น 2×2 · จอเล็กเรียงลงมา มีปุ่มลัดไปแต่ละกลุ่ม (id ใช้ส่งลิงก์ใน LINE ได้)
      เพิ่มบทความใหม่ = เพิ่ม <li> ในกลุ่มที่ตรงกับคนอ่าน พร้อมรูป img/thumbs/article-<slug>.webp ไม่ต้องแตะ CSS/JS — เกิน data-cap (4) แถว สคริปต์พับที่เหลือไว้หลังปุ่ม "ดูอีก N บทความ" ให้เอง
      กลุ่มใหม่ = div.article-group ที่มี id ของตัวเอง + ปุ่มลัด 1 อัน · ไม่ใส่สีก็ได้ แถบหัวการ์ดใช้สีตั้งต้นด้านล่าง
      CI (page-checks) ตรวจว่าทุกไฟล์ใน articles/ มีลิงก์จากที่นี่ */
@@ -1394,7 +1394,7 @@
   .article-groups { display: grid; gap: 16px; }
   @media (min-width: 981px) {
     .article-jump { display: none; }
-    .article-groups { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .article-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } /* สี่กลุ่ม = 2×2 (28 ธ.ค. 2026) สี่คอลัมน์ทำให้ชื่อเรื่องเหลือที่แคบ */
   }
   #articles .article-group { position: relative; overflow: hidden; padding: 26px 24px 8px; }
   /* เดิม box-shadow: none = hover แล้วเส้นขอบเงาหายไป · 28 พ.ย. 2026 ใช้เงาลึกขึ้นแบบ .card */
@@ -1409,6 +1409,7 @@
   #articles-erp  { --topic: linear-gradient(90deg, #1F4E79, #4A90C2); }
   #articles-tax  { --topic: linear-gradient(90deg, #3B3F8C, #6E74C9); }
   #articles-cost { --topic: linear-gradient(90deg, #4D5A1E, #8FA33B); }
+  #articles-sales { --topic: linear-gradient(90deg, #13294B, #5B9BE0); } /* กรมท่าของหน้า Dynamics 365 Sales */
   #articles .article-group h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.45; margin-bottom: 2px; color: var(--ui-primary); }
   .article-list { list-style: none; margin: 0; padding: 0; }
   .article-list li + li { border-top: 1px solid var(--line); }
@@ -1423,7 +1424,7 @@
     border-radius: var(--ui-radius-btn); box-shadow: 0 0 0 1px var(--line);
   }
   .row-text { display: flex; flex-direction: column; min-width: 0; }
-  /* การ์ดแคบ = มือถือเล็ก (≤ 358px) และ 3 คอลัมน์ช่วง 981–1060px จึงวัดที่การ์ด ไม่ใช่ที่จอ */
+  /* การ์ดแคบ = มือถือเล็ก (≤ 358px) จึงวัดที่การ์ด ไม่ใช่ที่จอ */
   .article-list { container-type: inline-size; }
   @container (max-width: 268px) {
     .article-row { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
@@ -4616,11 +4617,12 @@
 <section id="articles" lang="th">
   <div class="wrap">
     <h2>บทความ</h2>
-    <p class="sub">เกร็ดการตั้งค่าและแนวทางทำ Thai Localization บน Business Central จากงานจริง</p>
+    <p class="sub">แนวทางทำ Thai Localization บน Business Central และงานขายบน Dynamics 365 Sales</p>
     <nav class="article-jump" aria-label="กลุ่มบทความ">
       <a href="#articles-erp">เลือก ERP</a>
       <a href="#articles-tax">ภาษีไทยบน BC</a>
       <a href="#articles-cost">ต้นทุนและสต็อก</a>
+      <a href="#articles-sales">งานขาย</a>
     </nav>
     <div class="article-groups" data-cap="4">
       <div class="card reveal article-group" id="articles-erp">
@@ -4739,6 +4741,36 @@
               <img class="row-thumb" src="img/thumbs/article-bot-exchange-rate-api.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
               <span class="row-text">
                 <span class="row-title">รู้จักกับบริการข้อมูลจาก ธปท. อัตรา<span class="nb">แลกเปลี่ยน</span>และ<span class="nb">วันหยุดธนาคาร</span></span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="card reveal article-group" id="articles-sales">
+        <h3>ใช้ CRM กับทีมขาย</h3>
+        <ul class="article-list">
+          <li>
+            <a class="article-row" href="articles/sales-terms.html">
+              <img class="row-thumb" src="img/thumbs/article-sales-terms.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="start-here">เริ่มที่นี่</span>
+                <span class="row-title">Lead, Opportunity, <span class="nb">Pipeline คืออะไร:</span> <span class="nb">คำที่ทีมขายต้องรู้</span><span class="nb">ก่อนใช้ CRM</span></span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="article-row" href="articles/quotation-sales-order-invoice.html">
+              <img class="row-thumb" src="img/thumbs/article-quotation-sales-order-invoice.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">Quotation, <span class="nb">Sales Order,</span> <span class="nb">Invoice คืออะไร:</span> <span class="nb">จากใบเสนอราคา</span>ถึงวันรับเงิน</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="article-row" href="articles/lead-analysis.html">
+              <img class="row-thumb" src="img/thumbs/article-lead-analysis.webp" width="84" height="84" alt="" loading="lazy" decoding="async">
+              <span class="row-text">
+                <span class="row-title">วิเคราะห์ Lead: <span class="nb">ช่องทางไหน</span><span class="nb">ได้ลูกค้าจริง</span></span>
               </span>
             </a>
           </li>

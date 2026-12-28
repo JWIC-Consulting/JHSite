@@ -1,0 +1,190 @@
+/* บทความชุด Dynamics 365 Sales: โหลดต่อจาก article.css
+   สีชุดเดียวกับหน้า /dynamics-365-sales/ (html:root ของหน้านั้น) และภาพวาดที่บทความชุดนี้ใช้ร่วมกัน */
+body {
+  --teal-1: #13294B; --teal-2: #2F5F9E; --teal-3: #5B9BE0; --teal-4: #9CC3EC; --teal-5: #DCEAF8;
+  --wine: #13294B; --wine-2: #2F5F9E;
+  --text: #0B1B33; --muted: #3B4C63; --line: #D3E0EE;
+  --ivory: #EEF5FC; --bg-soft: #EEF5FC;
+  --h1: #13294B; --h3: #1E3F73;
+  --shadow: 0 10px 30px -14px rgba(11,27,51,.28);
+  /* สีกราฟ: ขั้นงานขาย และช่องทางของ Lead ตามหน้า Sales */
+  --st1: #A6C8F7; --st2: #4386E4; --st3: #35B6B4; --st4: #0F7078;
+  --src1: #3B78DE; --src2: #1FA39A; --src3: #8A63D2; --src4: #2FA9DC;
+}
+.topnav { background: rgba(11,27,51,.95); }
+.topnav .back { color: #C9D7EA; }
+.article-head { background: linear-gradient(125deg, #0B1B33 0%, #13294B 55%, #1E3F73 100%); }
+.tag { background: rgba(156,195,236,.18); color: #C6DDF5; letter-spacing: .02em; text-transform: none; font-size: .82rem; }
+.article-head .lead { color: #D6E3F2; }
+.article-head .lead a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.article-head .meta { color: #A9BEDC; }
+article > h2 { display: block; }
+article h2 { margin-top: 52px; font-size: 1.5rem; text-wrap: balance; }
+article > .article-figure:first-child { margin-top: 0; }
+article h2 + p { margin-top: 0; }
+article p, article li { text-wrap: pretty; }
+/* วลีที่ย้ายลงบรรทัดใหม่ทั้งวลีเมื่อที่ไม่พอ */
+.ph { display: inline-block; }
+.article-cta { background: linear-gradient(125deg, #0B1B33 0%, #13294B 60%, #1E3F73 100%); }
+.article-cta p { color: #C9D7EA; }
+.article-cta a { border-radius: 999px; color: #13294B; background: #fff; box-shadow: none; }
+.article-cta .cta-row a:not(.alt):hover { background: #DCEAF8; }
+footer { background: #0B1B33; color: #A9BEDC; }
+footer .foot-reach a { margin-right: 14px; }
+.cookie-bar button { border-color: #13294B; color: #13294B; }
+.cookie-bar button.accept { background: #13294B; border-color: #13294B; }
+
+/* ฉากตัวละคร: คำพูดเป็นตัวหนังสือจริง วางเหนือภาพบนสีผนังเดียวกัน (--l ซ้าย --r ขวา)
+   ศีรษะในภาพอยู่ที่ 25% กับ 75% ของความกว้าง หางคำพูดจึงชี้ตรงคนพอดี */
+.scene { container-type: inline-size; margin: 28px 0; border-radius: 16px; overflow: hidden; background: linear-gradient(90deg, var(--l) 50%, var(--r, var(--l)) 50%); }
+.scene img { display: block; width: 100%; height: auto; }
+.says { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: end; padding: 24px 12px 16px; white-space: nowrap; font-family: "Anuphan", "Segoe UI", sans-serif; }
+.says p { position: relative; justify-self: center; margin: 0; padding: 10px 18px 12px; border-radius: 16px; background: #fff; color: #0B1B33; font-size: 1.05rem; font-weight: 500; line-height: 1.5; }
+.says br.m { display: none; }
+.says .to-l { grid-area: 1 / 1; } .says .to-r { grid-area: 1 / 2; }
+/* คนซ้ายนั่งต่ำกว่า: คำพูดเลื่อนลงมาบนผนังที่ว่างอยู่ */
+.says .low { margin-bottom: calc(-1 * var(--low)); }
+.says p::after { content: ""; position: absolute; left: 50%; bottom: -10px; translate: -50% 0; border: 10px solid transparent; border-bottom: 0; border-top-color: #fff; }
+.says b { display: block; font-size: .86rem; font-weight: 600; color: #2F5F9E; }
+
+/* ตารางเต็มคอลัมน์เสมอ ขอบขวาจึงตรงกันทั้งหน้า */
+@media (min-width: 601px) { table { display: table; } }
+/* ตาราง: คอลัมน์แรกเป็นคำบนหน้าจอหรือชื่อเรื่อง */
+td:first-child { font-weight: 700; color: var(--h1); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* กรอบภาพวาดทุกภาพ · ตัวหนังสือในภาพเป็น Anuphan แบบป้ายบนหน้า Sales */
+.draw { margin: 28px 0; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 500; line-height: 1.5; }
+.draw figcaption { margin-bottom: 18px; font-size: 1.08rem; font-weight: 600; color: var(--h1); }
+.draw p, .draw ul { margin: 0; }
+
+/* Lead หนึ่งราย แยกเป็นสามรายการ */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1.25fr); align-items: center; }
+.rec { padding: 14px 16px; border-radius: 12px; background: var(--bg-soft); }
+.rec b { display: block; font-weight: 600; color: var(--h1); }
+.rec > span { display: block; font-size: .95rem; color: var(--muted); }
+.rec em { display: block; margin-bottom: 4px; font-style: normal; font-size: .88rem; font-weight: 600; color: var(--teal-2); }
+.split .rec.is-lead { background: #13294B; }
+.split .is-lead b { color: #fff; } .split .is-lead > span { color: #C9D7EA; } .split .is-lead em { color: #9CC3EC; }
+.split .out { display: grid; gap: 10px; }
+.go { position: relative; padding-bottom: 26px; text-align: center; font-size: .95rem; font-weight: 600; color: var(--teal-2); }
+.go::before { content: ""; position: absolute; left: 12px; right: 14px; bottom: 12px; height: 2px; background: var(--teal-3); }
+.go::after { content: ""; position: absolute; right: 13px; bottom: 8px; width: 9px; height: 9px; border: solid var(--teal-3); border-width: 2px 2px 0 0; rotate: 45deg; }
+
+/* แถบนอน: ป้าย แถบ ค่า */
+.bars { display: grid; gap: 16px; list-style: none; }
+.draw .bars { margin: 0; }
+.bars li { display: grid; grid-template-columns: 192px minmax(0, 1fr) 112px; gap: 4px 16px; align-items: center; margin: 0; }
+.bars b { font-weight: 600; color: var(--h1); }
+.bars i { display: flex; gap: 2px; height: 22px; }
+.bars u { width: calc(var(--w) * 1%); border-radius: 4px; background: var(--c); }
+.bars .v { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bars small { grid-column: 2 / -1; font-size: .92rem; color: var(--muted); }
+
+/* ช่องทาง: จำนวน Lead คู่กับอัตรา Qualify */
+.pair { display: grid; gap: 14px; list-style: none; }
+.draw .pair { margin: 0; }
+.pair li { display: grid; grid-template-columns: 124px repeat(2, minmax(0, 1fr)); gap: 0 22px; align-items: center; margin: 0; }
+.pair .hd { font-size: .92rem; color: var(--muted); }
+.pair b { font-weight: 600; color: var(--h1); }
+.pair li > span { display: grid; grid-template-columns: minmax(0, 1fr) 52px; gap: 10px; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pair .hd > span { display: block; font-weight: 500; }
+.pair u { width: calc(var(--w) * 1%); height: 22px; border-radius: 4px; background: var(--c); }
+.pair .n u { background: #C9D7EA; }
+
+/* เส้นทางเอกสาร: ของผู้ขายชิดซ้าย ของลูกค้าชิดขวา หัวลูกศรบอกว่าส่งไปหาใคร */
+.route { display: grid; gap: 12px; list-style: none; }
+.draw .route { margin: 0; }
+.route li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 0 14px; align-items: center; margin: 0; }
+.route time { font-size: .95rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.route div { position: relative; width: min(74%, 440px); padding: 12px 18px; border-radius: 12px; background: #DCEAF8; }
+.route b { display: block; font-weight: 600; color: var(--h1); }
+.route div > span { display: block; font-size: .95rem; color: var(--muted); }
+.route div::after { content: ""; position: absolute; top: 50%; left: 100%; translate: 0 -50%; border: 11px solid transparent; border-right: 0; border-left-color: #DCEAF8; }
+.route .cus div { justify-self: end; background: #F6E9D3; }
+.route .cus div::after { left: auto; right: 100%; border: 11px solid transparent; border-left: 0; border-right-color: #F6E9D3; }
+.route .own div::after { display: none; }
+.draw .lanes { display: flex; justify-content: space-between; margin: 0 0 16px 88px; font-size: .95rem; font-weight: 600; }
+.lanes span:first-child { color: #2F5F9E; } .lanes span:last-child { color: #8A5A12; }
+
+/* ใบเสนอราคาย่อ */
+.slip { max-width: 560px; margin: 0 auto; padding: 22px 26px; border: 1px solid #B9CBE0; border-radius: 4px; }
+.slip dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.slip dt { color: var(--muted); } .slip dt small { display: block; font-size: .9rem; }
+.slip dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.slip .sum { color: var(--h1); font-weight: 600; }
+.slip .slip-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: baseline; }
+.slip-top b { font-weight: 600; color: var(--h1); } .slip-top strong { font-size: 1.3rem; font-weight: 600; color: var(--teal-2); white-space: nowrap; }
+
+.draw .slip-foot { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+
+/* กรอบข้อควรรู้: หัวข้ออยู่บรรทัดบน */
+.note { display: block; }
+.note b { display: block; margin-bottom: 4px; white-space: normal; }
+.note p { font-size: 1rem; }
+
+/* ภาพ Dashboard กว้างกว่าคอลัมน์ตัวหนังสือ ตัวเลขในภาพจึงยังอ่านออก */
+.board img { border: 1px solid var(--line); border-radius: 16px; }
+@media (min-width: 960px) { .board { margin-inline: -70px; } }
+
+@media (max-width: 600px) {
+  article h2 { margin-top: 44px; font-size: 1.36rem; }
+  .draw { padding: 18px 16px; }
+  .scene, .draw { margin: 22px 0; }
+  .says { gap: 8px; padding: 16px 8px 13px; }
+  .says br.m { display: inline; }
+  .says p { padding: 7px 11px 9px; border-radius: 13px; font-size: .94rem; line-height: 1.45; }
+  .says b { font-size: .8rem; }
+  .route li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .route div { width: 86%; }
+  .route .cus time { text-align: right; }
+  .draw .lanes { margin: 0 0 20px; }
+  .slip { padding: 16px 14px; }
+  .slip-top b { font-size: .98rem; } .slip .slip-top strong { font-size: 1.1rem; }
+  .article-cta .cta-row a { justify-content: center; width: 100%; }
+  th, td { padding: 10px; }
+  .wide { display: none; }
+  .fig { font-size: .88rem; }
+  .fig th, .fig td { padding: 9px 7px; }
+  /* ตาราง 3 คอลัมน์ขึ้นไปเรียงเป็นแถวตั้ง ชื่อคอลัมน์มาจาก data-l */
+  .stack, .stack tbody, .stack tr, .stack td { display: block; }
+  .stack { overflow: visible; border-bottom: 1px solid var(--line); }
+  .stack tr { padding: 12px 0; border-top: 1px solid var(--line); }
+  .stack tr:first-child { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .stack td { position: relative; padding: 2px 0; border: 0; }
+  .stack td:first-child { font-size: 1.05rem; }
+  .stack td[data-l] { padding-left: 98px; }
+  .stack td[data-l]::before { content: attr(data-l); position: absolute; left: 0; color: var(--muted); font-size: .9rem; line-height: inherit; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .go { padding: 12px 0 12px 30px; text-align: left; }
+  .go::before { left: 14px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
+  .go::after { left: 10px; right: auto; bottom: 7px; rotate: 135deg; }
+  .bars li { grid-template-columns: minmax(0, 1fr) auto; }
+  .bars i { grid-column: 1 / -1; grid-row: 2; }
+  .bars small { grid-column: 1 / -1; }
+  .pair { gap: 18px; }
+  .pair li { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+  .pair li b { grid-column: 1 / -1; }
+  .pair .hd b { display: none; }
+  .pair li > span { grid-template-columns: minmax(0, 1fr) 42px; gap: 8px; }
+}
+/* จอแคบกว่ามือถือทั่วไป: ยอมให้คำพูดตัดบรรทัดเอง */
+@media (max-width: 359px) { .says { white-space: normal; } .says br.m { display: none; } }
+@media print {
+  .cookie-bar { display: none !important; }
+  .scene { max-width: 72%; margin-inline: auto; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .draw, .note, .steps-box, .article-cta, .route li, table, tr { break-inside: avoid; }
+  .draw:has(.route) { break-inside: auto; }
+  .ph { display: inline; }
+  .says br.m { display: inline; }
+  /* ท้ายหน้าสั้นลง ส่วนท้ายจึงไม่ล้นไปอีกแผ่น */
+  article { padding-bottom: 0; }
+  article h2 { margin-top: 34px; }
+  .article-cta { margin-block: 20px; padding: 18px 24px; }
+  .more { margin-top: 16px; }
+  footer { margin-top: 12px; padding: 14px 0; }
+  .cookie-manage { display: none; }
+  .draw { box-shadow: none; }
+  #glossary + table { break-inside: auto; }
+  article h2, tr:first-child, #glossary { break-after: avoid; }
+}

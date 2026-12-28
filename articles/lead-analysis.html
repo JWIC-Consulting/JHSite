@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.th https://ad.doubleclick.net https://stats.g.doubleclick.net; script-src 'self' 'inline-speculation-rules' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.th https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src https://td.doubleclick.net https://www.googletagmanager.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>วิเคราะห์ Lead: ช่องทางไหนได้ลูกค้าจริง | JWIC Consulting</title>
+<meta name="description" content="วิธีดูว่า Lead จากช่องทางไหนกลายเป็นงานขายจริง ด้วยกราฟมาตรฐานของ Dynamics 365 Sales และ Excel พร้อมตัวอย่างตัวเลข เหตุผลที่ Lead ไม่ไปต่อ และสิ่งที่ควรทำหลังเห็นตัวเลข">
+<link rel="canonical" href="https://www.jwicconsulting.com/articles/lead-analysis.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="วิเคราะห์ Lead: ช่องทางไหนได้ลูกค้าจริง">
+<meta property="og:description" content="ดูว่า Lead จากช่องทางไหนกลายเป็นงานขายจริง ด้วยกราฟมาตรฐานของ Dynamics 365 Sales และ Excel พร้อมตัวอย่างตัวเลข">
+<meta property="og:url" content="https://www.jwicconsulting.com/articles/lead-analysis.html">
+<meta property="og:image" content="https://www.jwicconsulting.com/img/og/lead-analysis.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.jwicconsulting.com/img/og/lead-analysis.png">
+<link rel="stylesheet" href="/css/article.css">
+<link rel="stylesheet" href="/css/article-sales.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "วิเคราะห์ Lead: ช่องทางไหนได้ลูกค้าจริง",
+  "description": "ดูว่า Lead จากช่องทางไหนกลายเป็นงานขายจริง ด้วยกราฟมาตรฐานของ Dynamics 365 Sales และ Excel พร้อมตัวอย่างตัวเลข",
+  "image": ["https://www.jwicconsulting.com/img/og/lead-analysis.png", "https://www.jwicconsulting.com/img/article-sales-source-meeting.webp"],
+  "inLanguage": "th",
+  "mainEntityOfPage": "https://www.jwicconsulting.com/articles/lead-analysis.html",
+  "author": { "@type": "Person", "name": "Jirapat Wichayapong" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "JWIC Consulting",
+    "logo": { "@type": "ImageObject", "url": "https://www.jwicconsulting.com/img/brand/jwic-icon.png" }
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28"
+}
+</script>
+<script src="/js/article.js" defer></script>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="bar" data-nosnippet>
+    <a class="brand" href="/">
+      <img src="/img/brand/jwic-full-horizontal-reverse-small.svg" width="233" height="42" alt="JWIC Consulting">
+    </a>
+    <a class="back" href="/dynamics-365-sales/">← <span class="back-all">Dynamics 365 </span>Sales</a>
+  </div>
+</nav>
+
+<header class="article-head">
+  <div class="wrap">
+    <span class="tag">Dynamics 365 Sales</span>
+    <h1>วิเคราะห์ Lead: <span class="ph"><span class="nb">ช่องทางไหน</span><span class="nb">ได้ลูกค้าจริง</span></span></h1>
+    <p class="lead">บริษัทขายเฟอร์นิเจอร์สำนักงานในตัวอย่างนี้ได้ Lead 233 รายใน 5 เดือน เกือบครึ่งมาจากเว็บไซต์ แต่ช่องทางที่ได้งานขายมากที่สุดกลับเป็นลูกค้าแนะนำ ตัวเลขชุดนี้ได้จาก Dynamics 365 Sales กับ Excel และทำตามกับข้อมูลของทีมคุณได้</p>
+    <p class="meta">โดย Jirapat Wichayapong, ERP Consultant, <span class="nb">ธันวาคม 2026</span></p>
+  </div>
+</header>
+
+<div class="wrap">
+<article>
+
+  <figure class="scene" style="--l:#DCEAF8;--low:17.5cqw">
+    <div class="says">
+      <p class="to-r"><b>ฝ่ายการตลาด</b>Lead จากเว็บไซต์<br>มากที่สุดค่ะ</p>
+      <p class="to-l low"><b>ฝ่ายขาย</b>แล้วได้งานจริง<br class="m">กี่รายคะ</p>
+    </div>
+    <img src="/img/article-sales-source-meeting.webp" width="1520" height="694" alt="ทีมขายกับทีมการตลาดประชุมกันหน้ากราฟ Lead">
+  </figure>
+
+  <h2 id="answer">Lead มากที่สุด <span class="ph">ไม่ใช่ช่องทางที่ดีที่สุดเสมอไป</span></h2>
+  <p>ถ้าดูแค่จำนวน เว็บไซต์มาเป็นอันดับหนึ่ง แต่เมื่อดูว่า Lead ที่คัดกรองจบแล้วกลายเป็นงานขายกี่ราย ลำดับจะเปลี่ยนไป</p>
+  <figure class="draw">
+    <figcaption>Lead เดือนสิงหาคมถึงธันวาคม แยกตามช่องทาง</figcaption>
+    <ul class="pair">
+      <li class="hd"><b>ช่องทาง</b><span>จำนวน Lead (ราย)</span><span>อัตรา Qualify</span></li>
+      <li style="--c:var(--src1)"><b>เว็บไซต์</b><span class="n"><u style="--w:100"></u>104</span><span><u style="--w:32"></u>16%</span></li>
+      <li style="--c:var(--src2)"><b>ลูกค้าแนะนำ</b><span class="n"><u style="--w:50"></u>52</span><span><u style="--w:100"></u>50%</span></li>
+      <li style="--c:var(--src3)"><b>งานแสดงสินค้า</b><span class="n"><u style="--w:47.1"></u>49</span><span><u style="--w:40"></u>20%</span></li>
+      <li style="--c:var(--src4)"><b>คู่ค้า</b><span class="n"><u style="--w:26.9"></u>28</span><span><u style="--w:90"></u>45%</span></li>
+    </ul>
+  </figure>
+  <p>เว็บไซต์ได้ Lead มากกว่าลูกค้าแนะนำสองเท่า แต่ได้งานขาย 12 งาน ส่วนลูกค้าแนะนำได้ 21 งาน ถ้าเดือนหน้ามีเวลาทำเรื่องเดียว การขอให้ลูกค้าเก่าช่วยแนะนำน่าจะคุ้มกว่าการเพิ่มงบโฆษณา</p>
+  <p>ถ้ายังไม่คุ้นกับคำว่า Lead หรือ Qualify อ่าน <a href="/articles/sales-terms.html">คำที่ทีมขายต้องรู้ก่อนใช้ CRM</a> ก่อนได้</p>
+
+  <h2 id="fields">กรอกสามช่องนี้ให้ครบก่อน</h2>
+  <p>ตัวเลขข้างบนมาจากสามช่องบน Lead เท่านั้น ถ้าช่องไหนว่างหรือปล่อยตามค่าเริ่มต้น ผลที่ได้จะพาไปผิดทาง ช่องแรกได้มาจากคำถามสั้น ๆ คำถามเดียว</p>
+  <figure class="scene" style="--l:#DCEAF8;--r:#F6E9D3">
+    <div class="says">
+      <p><b>พนักงานขาย</b>รู้จักเรา<br class="m">จากช่องทางไหนคะ</p>
+      <p><b>ลูกค้า</b>เพื่อนที่เคยซื้อ<br class="m">แนะนำมาค่ะ</p>
+    </div>
+    <img src="/img/article-sales-ask-source.webp" width="1520" height="700" alt="พนักงานขายสวมหูฟังคุยกับลูกค้าและบันทึกข้อมูลบนโน้ตบุ๊ก" loading="lazy" decoding="async">
+  </figure>
+  <table class="stack">
+    <tr><th>ช่อง</th><th>กรอกเมื่อไร</th><th>ข้อควรระวัง</th></tr>
+    <tr><td>Lead Source</td><td data-l="กรอกเมื่อไร">วันแรกที่<span class="nb">บันทึก Lead</span></td><td data-l="ข้อควรระวัง">ระบบมีให้เลือก 10 ค่า เช่น Web, Trade Show, Partner ควรตัดให้เหลือเฉพาะที่ใช้ และเพิ่มช่องทางของคุณเอง เช่น LINE</td></tr>
+    <tr><td>Rating</td><td data-l="กรอกเมื่อไร">หลังคุยกัน<span class="nb">ครั้งแรก</span></td><td data-l="ข้อควรระวัง">ค่าเริ่มต้นคือ Warm ถ้าไม่มีใครแก้ กราฟจะเป็น Warm เกือบทั้งหมด</td></tr>
+    <tr><td>เหตุผลที่ Disqualify</td><td data-l="กรอกเมื่อไร">ตอนคัดออก</td><td data-l="ข้อควรระวัง">ค่าเริ่มต้นคือ Lost ถ้ากดผ่านทุกครั้งจะไม่รู้เลยว่า Lead หายไปเพราะอะไร</td></tr>
+  </table>
+
+  <h2 id="charts"><span class="ph">อ่านกราฟสามตัว</span><span class="ph">ที่มากับระบบ</span></h2>
+  <p>Dynamics 365 Sales มีกราฟของ Lead มาให้โดยไม่ต้องใช้ Power BI ภาพนี้นำสามกราฟที่ใช้บ่อยมาวางไว้หน้าเดียวกัน</p>
+  <figure class="article-figure board">
+    <picture>
+      <source media="(max-width: 700px)" srcset="/img/article-lead-board-m.webp" width="664" height="1880">
+      <img src="/img/article-lead-board.webp" width="1948" height="1130" alt="กราฟ Lead สามตัว Lead ใหม่รายเดือนเพิ่มจาก 18 รายในเดือนสิงหาคมเป็น 96 รายในเดือนธันวาคม แยกช่องทางเป็นเว็บไซต์ 104 ลูกค้าแนะนำ 52 งานแสดงสินค้า 49 คู่ค้า 28 และแยก Rating เป็น Hot 62 Warm 101 Cold 70" loading="lazy" decoding="async">
+    </picture>
+  </figure>
+  <table class="stack">
+    <tr><th>กราฟ</th><th>ใช้ตอบว่า</th><th>เห็นแล้วทำอะไรต่อ</th></tr>
+    <tr><td>Lead Generation Rate</td><td data-l="ใช้ตอบว่า">Lead ใหม่เพิ่มขึ้นหรือ<span class="nb">ลดลง</span></td><td data-l="ทำอะไรต่อ">ธันวาคมเพิ่มจาก 58 เป็น <span class="nb">96 ราย</span> ต้องดูว่า<span class="nb">คนโทร</span>กลับ<span class="nb">พอไหม</span></td></tr>
+    <tr><td>Leads by Source</td><td data-l="ใช้ตอบว่า">Lead มาจากช่องทางไหน</td><td data-l="ทำอะไรต่อ">เลือกช่องทางที่จะดูต่อว่าได้งานจริง<span class="nb">หรือไม่</span></td></tr>
+    <tr><td>Leads by Rating</td><td data-l="ใช้ตอบว่า">มีรายที่น่าจะซื้อกี่ราย</td><td data-l="ทำอะไรต่อ">โทรหา Hot ทั้ง <span class="nb">62 ราย</span>ก่อน แล้วค่อยไล่ Warm</td></tr>
+  </table>
+  <p>Lead Generation Rate และ Leads by Rating เป็น<a href="https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/sample-charts">กราฟเริ่มต้นของหน้า Lead</a> ส่วน Leads by Source อยู่ใน <a href="https://learn.microsoft.com/en-us/dynamics365/sales/dashboards#sales-activity-dashboard">Sales Activity Dashboard</a> ซึ่งในระบบเป็นกราฟวงกลม ภาพนี้วาดเป็นแท่งเพื่อให้เทียบกันง่ายขึ้น</p>
+
+  <h2 id="rate">หาอัตรา Qualify <span class="ph">ของแต่ละช่องทาง</span><span class="ph">ด้วย Excel</span></h2>
+  <p>กราฟมาตรฐานบอกจำนวน แต่ไม่ได้บอกอัตรา Qualify แยกตามช่องทาง ส่วนนี้ส่งข้อมูลออกไปทำ PivotTable ใน Excel ได้</p>
+  <div class="steps-box">
+    <h3>จากหน้า Lead ไปเป็นตาราง</h3>
+    <ol>
+      <li>เปิดเมนู Leads เลือกมุมมอง Closed Leads แล้วกรอง Created On ให้เหลือช่วงที่ต้องการ</li>
+      <li>กด Export to Excel เลือก Dynamic PivotTable แล้วเลือกคอลัมน์ Lead Source, Status และ Status Reason</li>
+      <li>เปิดไฟล์ใน Excel กด Insert แล้วเลือก PivotTable</li>
+      <li>ลาก Lead Source ไปที่ Rows ลาก Status ไปที่ Columns แล้วนับจำนวน Lead ใน Values</li>
+      <li>หารจำนวน Qualified ด้วยจำนวนที่ปิดแล้วของแต่ละช่องทาง</li>
+    </ol>
+  </div>
+  <p>ข้อมูลของร้านเฟอร์นิเจอร์ออกมาเป็นตารางนี้</p>
+  <table class="fig">
+    <tr><th>ช่องทาง</th><th class="num"><span class="wide">Lead </span>ทั้งหมด</th><th class="num">ปิดแล้ว</th><th class="num">Qualified</th><th class="num">อัตรา<span class="wide"> Qualify</span></th></tr>
+    <tr><td>เว็บไซต์</td><td class="num">104</td><td class="num">75</td><td class="num">12</td><td class="num">16%</td></tr>
+    <tr><td>ลูกค้าแนะนำ</td><td class="num">52</td><td class="num">42</td><td class="num">21</td><td class="num">50%</td></tr>
+    <tr><td>งานแสดงสินค้า</td><td class="num">49</td><td class="num">40</td><td class="num">8</td><td class="num">20%</td></tr>
+    <tr><td>คู่ค้า</td><td class="num">28</td><td class="num">20</td><td class="num">9</td><td class="num">45%</td></tr>
+    <tr><td>รวม</td><td class="num">233</td><td class="num">177</td><td class="num">50</td><td class="num">28%</td></tr>
+  </table>
+  <p>ตัวหารคือ Lead ที่ปิดแล้ว ไม่ใช่ทั้งหมด เพราะอีก <span class="nb">56 ราย</span>ยังคุยไม่จบ ถ้านำมาหารด้วย ช่องทางที่เพิ่งมี Lead เข้ามามากจะดูแย่กว่าความจริง</p>
+  <div class="note">
+    <b>จำนวนน้อย แกว่งง่าย</b>
+    <p>คู่ค้าปิดไปแค่ <span class="nb">20 ราย</span> ได้เพิ่มอีกงานเดียวอัตราก็ขยับจาก 45% เป็น 50% ช่องทางที่ยังมีไม่กี่สิบรายควรดูย้อนหลังให้ยาวขึ้นก่อน<span class="nb">ตัดสินใจ</span></p>
+  </div>
+
+  <h2 id="reasons">Lead จากเว็บไซต์<span class="ph">หายไปเพราะอะไร</span></h2>
+  <p>เว็บไซต์มี Lead ที่ถูกคัดออก <span class="nb">63 ราย</span> เมื่อแยกตามเหตุผลจะเห็นว่าปัญหาอยู่ที่ตรงไหน</p>
+  <figure class="scene" style="--l:#DCEAF8">
+    <div class="says">
+      <p><b>พนักงานขาย</b>เบอร์นี้ก็<br class="m">โทรไม่ติดอีกแล้ว</p>
+    </div>
+    <img src="/img/article-sales-cannot-contact.webp" width="1520" height="700" alt="พนักงานขายโทรหา Lead แต่ติดต่อไม่ได้" loading="lazy" decoding="async">
+  </figure>
+  <figure class="draw">
+    <figcaption>เหตุผลที่ Disqualify Lead <span class="nb">จากเว็บไซต์</span> <span class="nb">63 ราย</span></figcaption>
+    <ul class="bars" style="--c:var(--src1)">
+      <li><b>Cannot Contact</b><i><u style="--w:100"></u></i><span class="v"><span class="nb">38 ราย</span></span><small>ติดต่อไม่ได้ เบอร์ผิด หรือโทรไปช้าเกินไป</small></li>
+      <li><b>No Longer Interested</b><i><u style="--w:36.8"></u></i><span class="v"><span class="nb">14 ราย</span></span><small>เปลี่ยนใจ หรือแค่หาข้อมูล</small></li>
+      <li><b>Lost</b><i><u style="--w:21.1"></u></i><span class="v"><span class="nb">8 ราย</span></span><small>ซื้อกับเจ้าอื่นไปแล้ว</small></li>
+      <li><b>Canceled</b><i><u style="--w:7.9"></u></i><span class="v"><span class="nb">3 ราย</span></span><small>ลูกค้ายกเลิกโครงการ</small></li>
+    </ul>
+  </figure>
+  <p>38 จาก <span class="nb">63 ราย</span>ติดต่อไม่ได้ แปลว่าคนสนใจมีอยู่ แต่ทีมไปไม่ถึงตัว ก่อนเพิ่มงบโฆษณาจึงควรแก้แบบฟอร์มให้กรอกเบอร์โทรถูกต้อง และโทรกลับให้เร็วขึ้น</p>
+  <p>ระบบมีสี่เหตุผลนี้มาให้ แต่ไม่ได้กำหนดว่าใช้ตอนไหน ทีมขายควรเขียนความหมายไว้ให้ตรงกันแบบในภาพ</p>
+
+  <h2 id="meeting">ประชุมสิ้นเดือน: <span class="ph">เห็นตัวเลขแล้วทำอะไรต่อ</span></h2>
+  <figure class="scene" style="--l:#DCEAF8">
+    <div class="says">
+      <p><b>ฝ่ายการตลาด</b>ลูกค้าแนะนำ<br class="m">ได้งานถึง 50% ค่ะ</p>
+      <p><b>ผู้จัดการฝ่ายขาย</b>เดือนหน้า<br class="m">ขอให้ลูกค้าเก่า<br>ช่วยแนะนำเพิ่มครับ</p>
+    </div>
+    <img src="/img/article-sales-month-end.webp" width="1520" height="720" alt="ฝ่ายการตลาดชี้กราฟอัตรา Qualify ของสี่ช่องทางให้ผู้จัดการฝ่ายขายดู" loading="lazy" decoding="async">
+  </figure>
+  <table>
+    <tr><th>เห็นแบบนี้</th><th>ลองทำแบบนี้</th></tr>
+    <tr><td>Lead เยอะ <span class="nb">อัตราต่ำ</span></td><td>ดูเหตุผลที่คัดออกก่อน แล้วแก้ข้อที่มากที่สุดข้อเดียว</td></tr>
+    <tr><td>Lead น้อย <span class="nb">อัตราสูง</span></td><td>เพิ่มจำนวน เช่น ขอให้ลูกค้าที่ปิดงานไปแล้วช่วยแนะนำ</td></tr>
+    <tr><td>Hot ยังไม่มี<span class="nb">คนโทร</span></td><td>แบ่งรายชื่อให้พนักงานขายในที่ประชุม และกำหนดวันโทร</td></tr>
+    <tr><td>Lead Source ว่างเกิน 1 ใน 10</td><td>ยังไม่ต้องสรุปผล ให้เติมข้อมูลย้อนหลังก่อน</td></tr>
+    <tr><td>Lead เปิดค้างเกิน <span class="nb">60 วัน</span></td><td>โทรอีกครั้ง ถ้าไม่ไปต่อให้ Disqualify พร้อมเหตุผล</td></tr>
+  </table>
+  <p>ตัวเลข 1 ใน 10 และ <span class="nb">60 วัน</span>เป็นจุดเริ่มต้น ปรับตามรอบการขายของคุณได้ สินค้าที่ลูกค้า<span class="nb">ตัดสินใจ</span>นานควรให้เวลามากกว่านี้</p>
+
+  <h2 id="scoring">Lead scoring ใช้ได้เมื่อไร</h2>
+  <p>เมื่อปิด Lead ไปมากพอ Dynamics 365 Sales จะให้คะแนน Lead ที่ยังเปิดอยู่ได้ว่ารายไหนมีโอกาสไปต่อมากกว่า เงื่อนไขคือต้องมี Lead ที่ <a href="https://learn.microsoft.com/en-us/dynamics365/sales/configure-predictive-lead-scoring#prerequisites">Qualified อย่างน้อย <span class="nb">40 ราย</span> และ Disqualified อย่างน้อย <span class="nb">40 ราย</span></a> ในช่วงเวลาที่เลือก ซึ่งย้อนได้ไม่เกินสองปี</p>
+  <p>ร้านในตัวอย่างมี Qualified <span class="nb">50 ราย</span> และ Disqualified <span class="nb">127 ราย</span> จึงเริ่มใช้ได้แล้ว License แบบ Sales Enterprise ให้คะแนนได้ <a href="https://learn.microsoft.com/en-us/dynamics365/sales/digital-selling-scoring"><span class="nb">1,500 ราย</span>การต่อเดือน</a> ส่วนทีมที่ยังมีไม่ถึง ใช้ Rating ที่พนักงานขายเลือกเองไปก่อนได้</p>
+  <p class="source-note">ค่าเริ่มต้นของ Lead Source, Rating และเหตุผลที่ Disqualify อ้างอิงจาก<a href="https://learn.microsoft.com/en-us/dynamics365/developer/reference/entities/lead">เอกสารตาราง Lead ของ Microsoft</a> และวิธีส่งออกจาก <a href="https://learn.microsoft.com/en-us/power-apps/user/export-excel-pivottable">Export to an Excel PivotTable</a> ตัวเลขของร้านเฟอร์นิเจอร์เป็นตัวอย่าง</p>
+
+
+  <div class="article-cta">
+    <h2>อยากรู้ว่า Lead ของคุณหายไปตรงไหน</h2>
+    <p>เล่าให้ฟังว่าตอนนี้เก็บรายชื่อลูกค้าไว้ที่ไหน แล้วรับใบเสนอราคาวางระบบ Dynamics 365 Sales ตามขอบเขตงานของคุณ</p>
+    <div class="cta-row">
+      <a href="/dynamics-365-sales/#contact">ขอใบเสนอราคา</a>
+      <a class="alt" href="https://line.me/ti/p/~0841487480" rel="noopener">คุยทาง LINE</a>
+      <a class="alt" href="tel:0841487480">โทร 084-148-7480</a>
+    </div>
+  </div>
+
+  <div class="more">
+    <h2>บทความอื่น</h2>
+    <ul>
+      <li><a href="/articles/sales-terms.html">Lead, Opportunity, <span class="nb">Pipeline คืออะไร:</span> <span class="nb">คำที่ทีมขายต้องรู้</span><span class="nb">ก่อนใช้ CRM</span></a></li>
+      <li><a href="/articles/quotation-sales-order-invoice.html">Quotation, <span class="nb">Sales Order,</span> <span class="nb">Invoice คืออะไร:</span> <span class="nb">จากใบเสนอราคา</span><span class="nb">ถึงวันรับเงิน</span></a></li>
+      <li><a href="/dynamics-365-sales/">ดูหน้า Dynamics 365 Sales</a></li>
+    </ul>
+  </div>
+
+</article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><strong>JWIC Consulting</strong> Honest Advice, Practical Solution</div>
+    <div class="foot-reach"><a href="tel:0841487480">084-148-7480</a><a href="https://line.me/ti/p/~0841487480" rel="noopener">LINE 0841487480</a><a href="mailto:jirapat@jwicconsulting.com">jirapat@jwicconsulting.com</a></div>
+    <div><a href="/">jwicconsulting.com</a><button type="button" class="cookie-manage" hidden>จัดการคุกกี้</button></div>
+  </div>
+</footer>
+
+</body>
+</html>
