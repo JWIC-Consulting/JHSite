@@ -352,6 +352,12 @@
   }
   .brand { display: flex; align-items: center; }
   section { scroll-margin-top: 0; }
+  /* แต่ละ section วาดแยกขาดจากกัน: เมนูหรือคำถามที่กางดันเนื้อหาข้างล่างลง เบราว์เซอร์จึงเลื่อนของที่วาดไว้แล้ว ไม่วาดใหม่ทั้งหน้าทุกเฟรม
+     (มือถือ CPU 4× ต่อเฟรม ช้าสุด 29 เหลือ 8ms) · ของใน section ยื่นเลยขอบ section ไม่ได้ · หน้าแรกกับหน้า Dynamics 365 Sales ใช้เหมือนกัน */
+  @media screen {
+    main > *, footer { contain: layout paint; }
+    footer { margin-top: -1px; }   /* section สูงไม่เต็มพิกเซล เหลือเส้นขาวก่อนท้ายหน้า */
+  }
   h2::after { content: ""; width: 56px; height: 3px; margin-top: 10px; border-radius: 2px;
     background: linear-gradient(135deg, var(--accent), var(--mint)); }
   .contact-grid {
@@ -683,7 +689,7 @@
     .topnav .wrap { row-gap: 0; }
     .topnav .brand { min-height: 52px; }
     .topnav .links { margin-top: -1px; transition: max-height .22s ease, margin-top .22s ease, opacity .16s ease, padding .22s ease, border-color .22s ease; }
-    .topnav .links.open { margin-top: 6px; max-height: 460px; }
+    .topnav .links.open { margin-top: 6px; }
   }
   @media (max-width: 1100px) and (prefers-reduced-motion: reduce) {
     .topnav .links { transition: none; }
@@ -794,7 +800,7 @@
     .np > button { padding-inline: 6px; }
   }
   @media (max-width: 1100px) {
-    .topnav .links.open { max-height: min(640px, calc(100vh - 80px)); overflow-y: auto; }
+    .topnav .links.open { max-height: min(calc(var(--h, 640px) + 16px), calc(100vh - 80px)); overflow-y: auto; }   /* --h = ความสูงรายการจริง สคริปต์วัดตอนเปิด: เป้าสูงเกินจริงเมนูจะหยุดกึกกลางทาง · 16px = ขอบกับ padding ตอนเปิด */
     .topnav .links > a:last-child { margin-top: 16px; }
   }
   @media (max-width: 800px) {
@@ -2319,7 +2325,7 @@
   // เมนูที่พับ และเมนู ผลิตภัณฑ์ (ชุดเดียวกับหน้าแรก)
   const tog = document.querySelector('.menu-toggle'), nav = document.getElementById('primary-nav'), folded = () => tog.getAttribute('aria-expanded') === 'true';
   const menuLabel = (on) => document.documentElement.lang === 'en' ? (on ? 'Close menu' : 'Open menu') : (on ? 'ปิดเมนู' : 'เปิดเมนู');
-  const setMenu = (on) => { tog.setAttribute('aria-expanded', String(on)); tog.setAttribute('aria-label', menuLabel(on)); nav.classList.toggle('open', on); };
+  const setMenu = (on) => { if (on) nav.style.setProperty('--h', nav.scrollHeight + 'px'); tog.setAttribute('aria-expanded', String(on)); tog.setAttribute('aria-label', menuLabel(on)); nav.classList.toggle('open', on); };
   const np = document.querySelector('.np'), npBtn = np.querySelector('button'), npList = np.querySelector('.np-list');
   const setProducts = (on) => { npBtn.setAttribute('aria-expanded', String(on)); npList.hidden = !on; };
   tog.addEventListener('click', (e) => { setMenu(!folded()); if (e.detail === 0 && folded()) [...nav.querySelectorAll('a')].find((a) => a.offsetParent).focus(); });
@@ -2333,6 +2339,20 @@
     if (!npList.hidden) { setProducts(false); npBtn.focus(); } else if (folded()) { setMenu(false); tog.focus(); }
   });
   matchMedia('(min-width: 1101px)').addEventListener('change', () => { setMenu(false); setProducts(false); });
+  addEventListener('resize', () => { if (folded()) setMenu(true); });   // หมุนจอ: รายการสูงเปลี่ยน วัด --h ใหม่
+
+  // ลิงก์ในหน้า: เบราว์เซอร์เลื่อนไปเองตามปกติ ตรงนี้แค่เตรียมก่อนมันเริ่ม · scroll-padding-top = ความสูงแถบตอนกด เพราะเมนูที่กางอยู่กำลังหุบ ไม่งั้นเลยหัวข้อไปเท่าความสูงเมนู
+  // overflow-anchor กับระยะเกินสองจอที่ข้ามไปก่อนถึงหนึ่งจอ: เหตุผลเดียวกับ scrollPageTo ในหน้าแรก
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => {
+    const to = document.getElementById(a.hash.slice(1)), root = document.documentElement.style, bar = document.querySelector('.topnav').getBoundingClientRect().height;
+    if (!to) return;
+    const far = to.getBoundingClientRect().top - bar;
+    root.scrollPaddingTop = bar + 'px'; root.overflowAnchor = 'none';
+    setTimeout(() => { root.scrollPaddingTop = root.overflowAnchor = ''; }, 300);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && Math.abs(far) > innerHeight * 2) scrollBy({ top: far - Math.sign(far) * innerHeight, behavior: 'instant' });
+    const from = scrollY;
+    setTimeout(() => { if (scrollY === from) to.scrollIntoView({ behavior: 'instant' }); }, 700);
+  }));
 
   // ไฮไลต์เมนูตาม section ที่กำลังดู
   const links = new Map([...document.querySelectorAll('.topnav .links > a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
@@ -2584,12 +2604,15 @@
   const draw = () => {
     const d = 'M' + rise.map((v, i) => (100 + 200 * i) + ' ' + (1 - v) * 100).join('L');
     ldArea.querySelector('path[fill]').setAttribute('d', d + 'V100H100Z'); ldArea.querySelector('path:not([fill])').setAttribute('d', d);
-    marks.forEach((m, i) => m.style.setProperty('--v', rise[i]));
+    marks.forEach((m, i) => { m.style.bottom = rise[i] * 100 + '%'; });
   };
+  // bottom กับ top ตั้งตรงๆ และ --x ตั้งเฉพาะตอนเปลี่ยน: ตัวแปร CSS สืบทอดลงไปถึงตัวเลขกลิ้งทุกหลัก เปลี่ยนทุกเฟรม = คิดสไตล์ใหม่ทั้งกราฟทุกเฟรม
+  const tip = ldArea.querySelector('.ld-tip'); let edge;
   // ปลายเส้นอยู่ที่เดือน p (0 ถึง 4 มีเศษได้) จุดที่ผ่านแล้วจึงขึ้น
   const reach = (p) => {
     const i = Math.min(3, Math.floor(p)), v = rise[i] + (rise[i + 1] - rise[i]) * (p - i);
-    ldArea.style.setProperty('--x', 10 + p * 20); ldArea.style.setProperty('--y', 1 - v);
+    if (edge !== p) ldArea.style.setProperty('--x', 10 + (edge = p) * 20);
+    tip.style.top = (1 - v) * 100 + '%';
     marks.forEach((m, k) => m.classList.toggle('on', k <= p + .001));
   };
   // เรียกใหม่ก่อนจบ = งานเก่าหยุด

@@ -503,6 +503,12 @@
   /* กระโดดไปที่ section ให้ขอบบนชนใต้แถบเมนูพอดี — ค่าเดียวกับที่สคริปต์เลื่อนหน้าใช้ (ความสูงจริงของ .topnav ≈ 69px)
      เดิม scroll-margin 58 + scroll-padding 76 = ลงต่ำกว่าเมนู 134px ถ้ามาจากลิงก์ /#pricing ในบทความ แต่คลิกในหน้าลง 58 */
   section { scroll-margin-top: 0; }
+  /* แต่ละ section วาดแยกขาดจากกัน: เมนูหรือคำถามที่กางดันเนื้อหาข้างล่างลง เบราว์เซอร์จึงเลื่อนของที่วาดไว้แล้ว ไม่วาดใหม่ทั้งหน้าทุกเฟรม
+     (มือถือ CPU 4× ต่อเฟรม ช้าสุด 29 เหลือ 8ms) · ของใน section ยื่นเลยขอบ section ไม่ได้ · หน้าแรกกับหน้า Dynamics 365 Sales ใช้เหมือนกัน */
+  @media screen {
+    main > *, footer { contain: layout paint; }
+    footer { margin-top: -1px; }   /* section สูงไม่เต็มพิกเซล เหลือเส้นขาวก่อนท้ายหน้า */
+  }
   h2::after { content: ""; width: 56px; height: 3px; margin-top: 10px; border-radius: 2px;
     background: linear-gradient(135deg, var(--accent), var(--mint)); }
   .sub { color: var(--muted); }
@@ -1493,10 +1499,6 @@
     box-shadow: 0 12px 24px -14px rgba(1,74,65,.72);
   }
   .feature-tab[aria-selected="true"]::after { background: var(--brand-plum-light); }
-  .feature-panel::before {
-    content: ""; position: absolute; z-index: 3; inset: 0 0 auto; height: 3px;
-    background: linear-gradient(90deg, var(--brand-teal), var(--brand-plum) 56%, var(--brand-burgundy));
-  }
   .feature-visual {
     background:
       radial-gradient(circle at 72% 24%, rgba(224,140,162,.22), transparent 32%),
@@ -2616,7 +2618,7 @@
     .topnav .wrap { row-gap: 0; }
     .topnav .brand { min-height: 52px; }
     .topnav .links { margin-top: -1px; transition: max-height .22s ease, margin-top .22s ease, opacity .16s ease, padding .22s ease, border-color .22s ease; }
-    .topnav .links.open { margin-top: 6px; max-height: 460px; }  /* เดิม 420 ตัดขอบล่างปุ่มติดต่อเราไป 10px ตอนมีแถว TH/EN ในเมนู */
+    .topnav .links.open { margin-top: 6px; }
   }
   @media (max-width: 1100px) and (prefers-reduced-motion: reduce) { .topnav .links { transition: none; } }
   .dbd:focus-visible { outline: 2px solid var(--brand-pink); outline-offset: 3px; }
@@ -3487,7 +3489,7 @@
       grid-area: auto; display: block; min-height: 0; padding: 10px 12px; overflow: visible;
       opacity: 1; visibility: visible; transform: none; break-inside: avoid;
     }
-    .feature-panel::before, .feature-panel-icon { display: none; }
+    .feature-panel-icon { display: none; }
     .feature-panel h3 { font-size: 14px; margin-bottom: 4px; }
     .feature-panel p, .feature-panel li { font-size: 11.5px; line-height: 1.55; }
 
@@ -3563,7 +3565,7 @@
   @media (min-width: 1101px) and (max-width: 1179px) { .topnav .social { display: none; } .topnav .wrap > .np { margin-left: 18px; } .topnav .links { margin-left: -8px; } .np > button { padding-inline: 6px; } }
   /* จอที่เมนูพับ ผลิตภัณฑ์ ยังอยู่บนแถบ */
   @media (max-width: 1100px) {
-    .topnav .links.open { max-height: min(640px, calc(100vh - 80px)); overflow-y: auto; }
+    .topnav .links.open { max-height: min(calc(var(--h, 640px) + 16px), calc(100vh - 80px)); overflow-y: auto; }   /* --h = ความสูงรายการจริง สคริปต์วัดตอนเปิด: เป้าสูงเกินจริงเมนูจะหยุดกึกกลางทาง · 16px = ขอบกับ padding ตอนเปิด */
     .topnav .links > a:last-child { margin-top: 16px; }
   }
   @media (max-width: 800px) { .topnav .social a[href^="mailto"] { display: none; } }
@@ -4976,6 +4978,7 @@
     if (!menuToggle || !primaryNav) return;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', menuLabel(open));
+    if (open) primaryNav.style.setProperty('--h', primaryNav.scrollHeight + 'px');
     primaryNav.classList.toggle('open', open);
   }
   window.syncMenuLabel = () => { if (menuToggle) menuToggle.setAttribute('aria-label', menuLabel(menuToggle.getAttribute('aria-expanded') === 'true')); };
@@ -4990,6 +4993,7 @@
     });
     window.addEventListener('resize', () => {
       if (window.innerWidth > 760) setMobileMenu(false);
+      else if (primaryNav.classList.contains('open')) setMobileMenu(true);   // หมุนจอ: รายการสูงเปลี่ยน วัด --h ใหม่
     });
   }
 
@@ -5129,34 +5133,15 @@
   });
   // ── จบ ui กลาง ──
 
-  // เลื่อนหน้าแบบควบคุมระยะเวลา ไม่ให้ CSS smooth ซ้อนกับ requestAnimationFrame
-  let pageScrollFrame = 0;
-  function stopPageScroll() {
-    if (pageScrollFrame) cancelAnimationFrame(pageScrollFrame);
-    pageScrollFrame = 0;
-    document.documentElement.style.scrollBehavior = '';
-  }
+  // เลื่อนหน้าด้วย smooth ของเบราว์เซอร์: วิ่งบน compositor จึงไม่สะดุดตอนสคริปต์ทำงาน (requestAnimationFrame เดิมได้ราว 20 เฟรม/วินาทีบนมือถือ)
+  // เบราว์เซอร์ใช้เวลาตามระยะทาง ไกลเกินสองจอจึงข้ามไปก่อนถึงหนึ่งจอแล้วเลื่อนต่อ กดไปไกลแค่ไหนก็ใช้เวลาราวครึ่งวินาที · ผู้ใช้เลื่อนเองกลางทาง = เบราว์เซอร์หยุดให้
   function scrollPageTo(targetY) {
-    stopPageScroll();
-    const root = document.documentElement;
+    const distance = targetY - window.scrollY, smooth = !reducePageMotion.matches;
+    if (smooth && Math.abs(distance) > innerHeight * 2) window.scrollTo({ top: targetY - Math.sign(distance) * innerHeight, behavior: 'instant' });
     const from = window.scrollY;
-    const distance = targetY - from;
-    root.style.scrollBehavior = 'auto';
-    if (reducePageMotion.matches || Math.abs(distance) < 2) {
-      window.scrollTo(0, targetY);
-      root.style.scrollBehavior = '';
-      return;
-    }
-    const duration = Math.min(520, Math.max(320, Math.abs(distance) * .085));
-    const start = performance.now();
-    function step(now) {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      window.scrollTo(0, from + distance * eased);
-      if (progress < 1) pageScrollFrame = requestAnimationFrame(step);
-      else { pageScrollFrame = 0; root.style.scrollBehavior = ''; }
-    }
-    pageScrollFrame = requestAnimationFrame(step);
+    window.scrollTo({ top: targetY, behavior: smooth ? 'smooth' : 'instant' });
+    // ตอนเครื่องหนักมาก Chrome เคยทิ้งการเลื่อนนี้ไปเฉยๆ หน้าจึงค้างก่อนถึงหนึ่งจอ: ยังไม่ขยับเลย = ไปที่หมายทันที
+    setTimeout(() => { if (window.scrollY === from) window.scrollTo({ top: targetY, behavior: 'instant' }); }, 700);
   }
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
@@ -5166,12 +5151,12 @@
       // ให้ขอบบนของ section ชนใต้แถบเมนูพอดี (ความสูงจริงของ .topnav) — ตรงกับ scroll-padding-top ใน CSS
       const navH = document.querySelector('.topnav')?.getBoundingClientRect().height || 0;
       const targetY = target.id === 'top' ? 0 : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - navH));
+      // เมนูที่พับหุบอยู่ข้างบน: ไม่ปิดไว้ เบราว์เซอร์จะชดเชยความสูงที่หายไป ระยะสั้นๆ จึงหยุดก่อนถึงหัวข้อ
+      document.documentElement.style.overflowAnchor = 'none'; setTimeout(() => { document.documentElement.style.overflowAnchor = ''; }, 300);
       scrollPageTo(targetY);
       history.replaceState(null, '', a.getAttribute('href'));
     });
   });
-  window.addEventListener('wheel', stopPageScroll, { passive: true });
-  window.addEventListener('touchstart', stopPageScroll, { passive: true });
 
   // ponytail: vanilla IntersectionObserver reveal, no lib
   const io = new IntersectionObserver((entries) => {
