@@ -1718,18 +1718,18 @@
   .so .hero-copy, .so .so-shot { position: relative; z-index: 2; }
   .so .kpi, .so .so-deal { z-index: 2; }  /* การ์ดตัวเลขอยู่หน้าของตกแต่ง */
   /* ฉากเต็ม hero ต้องจบที่ขอบ hero พอดี: top และ bottom เท่ากับ padding ของ .so ในแต่ละความกว้าง */
-  @media (min-width: 901px) {
+  @media screen and (min-width: 901px) {
     .so .sn-desk, .so .season-sky:not(:empty) { top: -84px; bottom: -96px; }
     .so:has(.season > svg) .kpi { top: auto; bottom: -44px; }  /* ขอบบนว่างให้ตัวละครทั้งซ้ายและขวา */
   }
-  @media (min-width: 901px) and (max-width: 1040px) {
+  @media screen and (min-width: 901px) and (max-width: 1040px) {
     .so:has(.season > svg) .so-grid { gap: 128px; }  /* ตัวละครบนภาพจอไม่ทับปุ่ม */
     .so:has(.season > .snN-y) .so-grid { gap: 144px; }  /* เลข 2027 สูงกว่าชิ้นอื่น */
   }
-  @media (min-width: 701px) and (max-width: 900px) {
+  @media screen and (min-width: 701px) and (max-width: 900px) {
     .so:has(.season > .snN-y) .kpi { top: 32px; }  /* การ์ดไม่บังคำว่า YEAR บนป้าย */
   }
-  @media (min-width: 1041px) {
+  @media screen and (min-width: 1041px) {
     .so .sn-desk, .so .season-sky:not(:empty) { bottom: -136px; }
     /* ตัวละครยืนบนขอบบนของภาพจอ: เพิ่มที่ว่างด้านบนให้พ้นแถบเมนู ปีใหม่มีป้าย HAPPY NEW YEAR เหนือเลขปีอีกชั้น */
     .so:has(.season > svg) { padding-top: 132px; }
@@ -1737,17 +1737,19 @@
     .so:has(.season > .snN-y) { padding-top: 204px; }
     .so:has(.season > .snN-y) :is(.sn-desk, .season-sky:not(:empty)) { top: -204px; }
   }
-  @media (max-width: 900px) {
+  @media screen and (max-width: 900px) {
     .so .season { bottom: -64px; }  /* ตัวละครยืนที่ขอบล่างของ hero ใต้การ์ด */
     .so .sn-phone { bottom: -96px; }
     .so .season-sky:not(:empty) { top: -28px; }  /* หิมะไม่ตกทับปุ่ม */
     .so .sn-phone .snN-bu { top: -6px; }  /* ป้ายไม่บังหัวตารางในภาพจอ */
     .so .sn-phone .snN-pp { translate: 0 48px; }  /* พลุกระดาษอยู่ต่ำ สายรุ้งไม่พาดตัวหนังสือ */
   }
-  @media (max-width: 700px) {
+  @media screen and (max-width: 700px) {
     .so .season { bottom: -40px; }
     .so .sn-phone { bottom: -72px; }
   }
+  /* พิมพ์: ไม่มีของตกแต่ง และเว้นที่เท่าวันธรรมดา (กฎข้างบนจึงเป็น screen) */
+  @media print { .season, .season-sky, .sn-wide { display: none !important; } }
 </style>
 </head>
 <body>

@@ -171,7 +171,6 @@ td:first-child { font-weight: 700; color: var(--h1); }
 /* จอแคบกว่ามือถือทั่วไป: ยอมให้คำพูดตัดบรรทัดเอง */
 @media (max-width: 359px) { .says { white-space: normal; } .says br.m { display: none; } }
 @media print {
-  .cookie-bar { display: none !important; }
   .scene { max-width: 72%; margin-inline: auto; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .draw, .note, .steps-box, .article-cta, .route li, table, tr { break-inside: avoid; }
   .draw:has(.route) { break-inside: auto; }
@@ -183,7 +182,6 @@ td:first-child { font-weight: 700; color: var(--h1); }
   .article-cta { margin-block: 20px; padding: 18px 24px; }
   .more { margin-top: 16px; }
   footer { margin-top: 12px; padding: 14px 0; }
-  .cookie-manage { display: none; }
   .draw { box-shadow: none; }
   #glossary + table { break-inside: auto; }
   article h2, tr:first-child, #glossary { break-after: avoid; }

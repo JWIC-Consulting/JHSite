@@ -238,6 +238,8 @@ footer .cookie-manage:hover { background: rgba(255,255,255,.08); }
   .cookie-bar p { font-size: .8rem; }
   .cookie-bar button { padding: 8px 12px; }
 }
+/* พิมพ์: แถบคุกกี้เป็น fixed จึงทับตัวหนังสือซ้ำทุกแผ่น */
+@media print { .cookie-bar, footer .cookie-manage { display: none !important; transition: none !important; } } /* transition ของ display ทำให้แถบค้างอยู่ตอนพิมพ์ */
 
 /* คำที่ห้ามตัดกลาง เช่น ค่าใช้|จ่าย — ตัวตัดคำไทยของเบราว์เซอร์ตัดตามพจนานุกรม ไม่รู้ว่าเป็นคำเดียว */
 .nb { white-space: nowrap; }
