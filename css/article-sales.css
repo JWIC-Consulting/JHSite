@@ -20,21 +20,10 @@ body {
 .article-head .meta { color: #A9BEDC; }
 article > h2 { display: flex; align-items: center; gap: 14px; }
 
-/* ไอคอน Tabler: คำศัพท์หนึ่งคำใช้ไอคอนกับสีเดียวกันทั้งในตาราง หัวข้อ และภาพ จึงกวาดตาหาเจอ
-   c1 ถึง c4 คือช่องทางของ Lead สีเดียวกับกราฟ */
-.t-n { --c: #13294B; } .t-b { --c: #2F6BD0; } .t-t { --c: #12807A; } .t-v { --c: #7A52C4; } .t-a { --c: #A8660F; } .t-g { --c: #1B7F49; } .t-s { --c: #54657C; }
+/* ไอคอนประจำคำ (.ic .t-* .i .pill .ilist) อยู่ใน article.css · c1 ถึง c4 คือช่องทางของ Lead สีเดียวกับกราฟ */
 .t-c1 { --c: var(--src1); } .t-c2 { --c: #168A83; } .t-c3 { --c: var(--src3); } .t-c4 { --c: #1C84B4; }
-.ic { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 12px; background: color-mix(in srgb, var(--c) 13%, #fff); color: var(--c); }
-.ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-article > h2 .ic { width: 46px; height: 46px; background: var(--c); color: #fff; }
+article > h2 .ic { width: 46px; height: 46px; }
 article > h2 .ic svg { width: 26px; height: 26px; }
-.i { position: relative; height: 54px; padding-left: 62px; }
-.i .ic { position: absolute; left: 14px; top: 50%; translate: 0 -50%; }
-.i small { display: block; font-size: .92rem; font-weight: 400; color: var(--muted); }
-.pill { display: inline-block; padding: 2px 14px 3px; border-radius: 999px; background: color-mix(in srgb, var(--c) 15%, #fff); color: color-mix(in srgb, var(--c) 75%, #0B1B33); font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; white-space: nowrap; }
-/* รายการสั้น ใช้ไอคอนแทนจุด */
-article .ilist { display: grid; gap: 10px; margin: 0 0 22px; list-style: none; }
-article .ilist li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; margin: 0; }
 /* สี่คำถามของการคัดกรอง */
 article .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0; list-style: none; }
 article .cards li { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 14px; margin: 0; padding: 16px 18px; border-radius: 16px; background: var(--bg-soft); }
@@ -194,7 +183,6 @@ td:first-child { font-weight: 700; color: var(--h1); }
   .wide { display: none; }
   .fig { font-size: .88rem; }
   .fig th, .fig td { padding: 9px 7px; }
-  .i { padding-left: 54px; } .i .ic { left: 8px; }
   .fig .i { padding-left: 32px; } .fig .ic { left: 4px; width: 22px; height: 22px; background: none; } .fig .ic svg { width: 19px; height: 19px; }
   /* ตาราง 3 คอลัมน์ขึ้นไปเรียงเป็นแถวตั้ง ชื่อคอลัมน์มาจาก data-l */
   .stack, .stack tbody, .stack tr, .stack td { display: block; }
@@ -221,7 +209,7 @@ td:first-child { font-weight: 700; color: var(--h1); }
   .pair li > span { grid-template-columns: minmax(0, 1fr) 42px; gap: 8px; }
 }
 /* จอแคบกว่ามือถือทั่วไป: ยอมให้คำพูดตัดบรรทัดเอง */
-@media (max-width: 359px) { .says { white-space: normal; } .says br.m { display: none; } .fig th, .fig td { padding-inline: 4px; } .fig .i { padding-left: 4px; } .fig .ic { display: none; } }
+@media (max-width: 359px) { .cast em { font-size: .66rem; } .says { white-space: normal; } .says br.m { display: none; } .fig th, .fig td { padding-inline: 4px; } .fig .i { padding-left: 4px; } .fig .ic { display: none; } }
 @media print {
   .scene, .cast { max-width: 72%; margin-inline: auto; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .draw, .note, .steps-box, .article-cta, .route li, table, tr { break-inside: avoid; }

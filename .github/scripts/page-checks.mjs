@@ -13,7 +13,8 @@
 //   8. articles without the LINE/phone CTA (except those in NO_CTA) or with fewer than two related links
 //   9. print (A4) longer than the page budget
 //  11. a product page (PRODUCT_PAGES): checks 1, 2, 6 and 7, plus a :root that differs from the homepage's; TH and EN, so checks 3 and 4 too
-//  10. an article in articles/ that #articles on the homepage doesn't link to
+//  10. an article in articles/ missing from #articles on the homepage, sitemap.xml or llms.txt, or without its row picture
+//  13. an article without a ที่มา section (except those in NO_SOURCES), or with a section heading that has no icon
 //  12. a link in the top menu, phone or desktop, that does not stop on its section
 //
 // Run locally:  npm i --no-save --prefix .github/scripts playwright-core && node .github/scripts/page-checks.mjs
@@ -78,6 +79,20 @@ const i18nSelectors = i18nOf(html, 'index.html');
   const linked = new Set([...sec.matchAll(/href="articles\/([^"#?]+\.html)"/g)].map(m => m[1]));
   const orphans = fs.readdirSync(path.join(ROOT, 'articles')).filter(f => f.endsWith('.html') && !linked.has(f));
   if (orphans.length) fail('index.html #articles', `articles not linked from the homepage: ${orphans.join(', ')}`);
+  const [map, llms] = ['sitemap.xml', 'llms.txt'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  // ---- 13: the owner's rules for every article (28 Dec 2026)
+  // These three cite nothing yet: a source is added when the article is next edited, never invented to pass
+  const NO_SOURCES = new Set(['accounting-to-erp.html', 'billing-note-billing-day.html', 'business-central-vs-accounting-software.html']);
+  for (const f of fs.readdirSync(path.join(ROOT, 'articles')).filter(f => f.endsWith('.html'))) {
+    const where = `articles/${f}`, src = fs.readFileSync(path.join(ROOT, where), 'utf8');
+    if (!map.includes(`/${where}<`)) fail('sitemap.xml', `no <url> for ${where}`);
+    if (!llms.includes(`/${where})`)) fail('llms.txt', `no line for ${where}`);
+    if (!fs.existsSync(path.join(ROOT, `img/thumbs/article-${f.replace('.html', '.webp')}`))) fail(where, 'no row picture img/thumbs/article-<slug>.webp');
+    if (src.includes('source-note') || (!NO_SOURCES.has(f) && !src.includes('<div class="sources">'))) fail(where, 'sources belong in a <div class="sources"> section headed ที่มา, not in small print');
+    const body = src.slice(src.indexOf('<article'), src.search(/<div class="(sources|article-cta|more)">/));
+    const bare = [...body.matchAll(/<h2[\s\S]*?<\/h2>/g)].map(m => m[0]).filter(h => !h.includes('<svg'));
+    if (bare.length) fail(where, `${bare.length} heading(s) without an icon: ${bare.map(h => h.replace(/<[^>]+>/g, '').trim()).join(' | ')}`);
+  }
 }
 
 const thaiLeftInEn = () => {

@@ -18,7 +18,7 @@ Every committed file is served as a real URL on jwicconsulting.com, except folde
 
 | Kind of file | Goes to |
 |---|---|
-| New article | `articles/` |
+| New article | `articles/`, made with skill `site-article` |
 | Page of another product (own folder so the URL is `/<product>/`) | `dynamics-365-sales/` · its pictures `img/sales-*`, film `video/sales.*`, share image `img/og/dynamics-365-sales.png` from `.claude/skills/run-promote-site/og-sales.html` · a new product page goes into `PRODUCT_PAGES` in page-checks.mjs, both workflows, `sitemap.xml` and `llms.txt` |
 | Images on the page | `img/` (logo/brand → `img/brand/`, badges and certificates → `img/credentials/`) |
 | Unwatermarked source images | `img/originals/` — gitignored, never commit them to the host |

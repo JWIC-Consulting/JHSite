@@ -126,9 +126,6 @@ article a { color: var(--wine-2); }
 .article-figure figcaption {
   margin-top: 9px; color: var(--muted); font-size: .82rem; line-height: 1.55;
 }
-.source-note {
-  margin-top: 24px; color: var(--muted); font-size: .82rem; line-height: 1.6;
-}
 .note {
   display: flex; gap: 13px; align-items: flex-start;
   background: var(--ivory); border-left: 3px solid var(--wine-2);
@@ -162,6 +159,31 @@ th { background: var(--bg-soft); color: var(--h1); font-weight: 700; }
   background: linear-gradient(135deg, var(--wine-2), var(--wine));
   box-shadow: 0 16px 32px -16px rgba(166,58,86,.7);
 }
+
+/* ไอคอน Tabler ประจำคำ: คำศัพท์หนึ่งคำใช้ไอคอนกับสีเดียวกันทั้งในตาราง หัวข้อ และภาพ จึงกวาดตาหาเจอ
+   โทน: n หัวข้อที่ไม่ใช่คำศัพท์, s เทา, b น้ำเงิน, t เขียวน้ำทะเล, v ม่วง, a ส้มน้ำตาล, g เขียว */
+.t-n { --c: var(--h1); } .t-b { --c: #2F6BD0; } .t-t { --c: #12807A; } .t-v { --c: #7A52C4; } .t-a { --c: #A8660F; } .t-g { --c: #1B7F49; } .t-s { --c: #54657C; }
+.ic { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 12px; background: color-mix(in srgb, var(--c) 13%, #fff); color: var(--c); }
+.ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+article > h2 .ic { width: 38px; height: 38px; background: var(--c); color: #fff; }
+.i { position: relative; height: 54px; padding-left: 62px; }
+.i .ic { position: absolute; left: 14px; top: 50%; translate: 0 -50%; }
+.i small { display: block; font-size: .92rem; font-weight: 400; color: var(--muted); }
+.pill { display: inline-block; padding: 2px 14px 3px; border-radius: 999px; background: color-mix(in srgb, var(--c) 15%, #fff); color: color-mix(in srgb, var(--c) 75%, #0B1B33); font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; white-space: nowrap; }
+/* รายการสั้น ใช้ไอคอนแทนจุด */
+article .ilist { display: grid; gap: 10px; margin: 0 0 22px; list-style: none; }
+article .ilist li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; margin: 0; }
+@media (max-width: 600px) { article > h2 .ic { width: 32px; height: 32px; } .i { padding-left: 54px; } .i .ic { left: 8px; } }
+
+/* ที่มา: หัวข้อของตัวเองหลังเนื้อหา ตัวหนังสือขนาดเดียวกับเนื้อหา */
+.sources { margin: 44px 0 0; padding-top: 26px; border-top: 1px solid var(--line); break-inside: avoid; }
+.sources h2 { font-size: 1.1rem; margin: 0 0 12px; }
+.sources h3 { margin: 26px 0 6px; font-size: 1rem; color: var(--h1); }
+.sources h2 + h3 { margin-top: 0; }
+.sources p { margin-bottom: 10px; }
+.sources ul { list-style: none; margin: 0; }
+.sources li { margin-bottom: 6px; }
+.sources a { overflow-wrap: anywhere; }
 
 .more { margin: 40px 0 0; padding-top: 26px; border-top: 1px solid var(--line); }
 .more h2 { font-size: 1.1rem; margin: 0 0 14px; }

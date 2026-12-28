@@ -8,7 +8,8 @@ description: Change, look at, check and ship jwicconsulting.com. Use before edit
 **No AI slop**: on this site it looks like a grid of cards that say little, an icon in a tinted tile over every heading,
 icon-and-text lists, numbered steps for things that have no order, a tagline that repeats its heading, a description
 under every item when the headings alone would do, decoration that states nothing. One thing said plainly, with the real
-screen, form or figure beside it, is the house look.
+screen, form or figure beside it, is the house look. Articles differ on purpose: every heading there has its term's icon
+(skill `site-article`, step 4).
 
 Commands run from the repo root.
 
