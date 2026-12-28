@@ -1,6 +1,6 @@
 ---
 name: run-promote-site
-description: Change, look at, check and ship jwicconsulting.com. Use before editing any page, section, article, print page or share image of the site, and to screenshot it, test the cookie consent, export a page to PDF, make an og:image, or encode a film for `video/`.
+description: Change, look at, check and ship jwicconsulting.com. Use before editing any page, section, article, print page or share image of the site, and to screenshot it, time its motion (60 fps), test the cookie consent, export a page to PDF, make an og:image, or encode a film for `video/`.
 ---
 
 # promote-site: change it, look at it, ship it
@@ -27,19 +27,22 @@ Commands run from the repo root.
 5. **Edit.** `index.html` is CRLF: a multi-line search with `\n` finds nothing. Grep a new class name first (`.film` was
    taken). An `<img height>` needs `height: auto` in CSS or it stretches. Line a new element up with the edge of a panel
    that is already there, or it looks like it is hanging.
+   Menus, jumps and motion behave the same on the homepage and the Sales page: change, measure and report both, even where
+   their code differs.
    A name, logo, phone or address change is one sweep: `index.html`, `404.html`, `articles/`, `thai-localization/`, the
    four print pages, `llms.txt`, JSON-LD, PRODUCT.md, `img/og/` and `img/og/home.png`, and the films' end cards.
-6. **Look and check, all at once** (about 35 s):
+6. **Look and check, all at once** (about 70 s):
    ```bash
    node .claude/skills/run-promote-site/shots.mjs --sel "#pricing" --before origin/main &
    node .github/scripts/page-checks.mjs &
-   npx --yes html-validate@11 --config .github/htmlvalidate.json index.html 404.html "articles/*.html" & wait
+   npx --yes html-validate@11 --config .github/htmlvalidate.json index.html 404.html "articles/*.html" "dynamics-365-sales/*.html" & wait
    ```
    `shots.mjs` writes one sheet per width (`output/shots/sheet-1440.png`, `sheet-390.png`), both languages on it, and exits 1 on sideways scroll or a
    console error; its header lists the flags (`--eval` to open a menu or tab, `--reload` for the second visit,
    `--widths`, `--full`, `--url`). A subagent reads the sheets and answers in text: text cut or wrapped badly, Thai left
    in the EN row, spacing, what looks off beside its neighbours. After a fix, send it the new sheets instead of
    briefing another agent. An animation is judged on the second visit too: one that plays once per visitor looks broken.
+   Something that opens, moves or scrolls the page is timed as well, once these are done: see Smoothness.
 7. **Show it**: the sheets and one line on what changed, then stop. A localhost link dies with the session that served it.
 8. **Ship** when told to push. A push to `main` is live at once:
    ```bash
@@ -51,6 +54,25 @@ Commands run from the repo root.
    origin/main`, and remove the branch or worktree.
 9. **DESIGN.md**: once the new look is approved, the section that describes that component changes in the same commit.
    Other sections stay as they are.
+
+## Smoothness
+
+```bash
+node .claude/skills/run-promote-site/smooth.mjs --before origin/main --url dynamics-365-sales/   # and again without --url
+```
+
+It presses every menu, tab, accordion and chart button on a 4x slowed phone, old version and new in turn, and prints the
+slow frames and where each menu link lands; `--press` takes a new control. The owner's PC (RTX 3080, 360 Hz) hides what
+a visitor's phone shows. The design rules that keep it smooth are in DESIGN.md, "Loading and Page Changes".
+
+- **Compare only within one run.** The same code gave 6 slow frames of 1,307 in one run and 137 of 607 in another. A
+  small difference is measured again with more `--rounds` before it is believed or reported.
+- **Time the finished file**, not only the trial CSS or script that was injected to find the cause: a tidier rewrite of
+  the Leads chart fix looked equivalent and gained nothing.
+- **Containment moves things**: `contain: paint` makes a section the parent of any absolute or fixed element inside that
+  had none. After adding it, shoot the open menu, every dialog and the seams between sections.
+- The first run on a new profile hitches while Chrome compiles shaders (up to 133 ms). A visitor's first visit does too,
+  and nothing on the page prevents it.
 
 ## One page, one shot, PDF
 
@@ -111,9 +133,8 @@ ffmpeg -y -hwaccel cuda -hwaccel_output_format cuda -i <master>.mp4 \
 - `driver.mjs` starts a fresh profile each run, so the cookie bar is always there; `shots.mjs` hides it, and blocks every
   outside request (the DBD badge shows its local fallback).
 - **Headless Chrome is wrong about paint timing on desktop.** It often shows no frame until the hero entrance ends
-  (LCP ≈ 1.35 s instead of ≈ 0.3 s). Measure in a real window parked off-screen: `headless: false` +
-  `--window-position=-2600,-2600 --disable-features=CalculateNativeWinOcclusion --lang=th
-  --disable-backgrounding-occluded-windows --disable-renderer-backgrounding`, and interleave the variants you compare.
-  `--lang=th` keeps Chrome's translate bubble off the owner's screen on a Thai page (it lands at 0,0 even with the
+  (LCP ≈ 1.35 s instead of ≈ 0.3 s). Measure in a real window parked off-screen, with the
+  launch flags of `smooth.mjs`, and interleave the variants you compare. `--lang=th` keeps Chrome's translate bubble off the owner's screen on a Thai page (it lands at 0,0 even with the
   window parked away; `--disable-features=Translate` does not stop it). Drop it when measuring EN mode.
+- A full-page shot taller than 16384px wraps: a stray line near that height is not on the page.
 - Under DevTools CPU throttling every film drops 4 to 5 % of its frames, so it says nothing about an encode.

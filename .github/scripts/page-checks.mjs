@@ -14,6 +14,7 @@
 //   9. print (A4) longer than the page budget
 //  11. a product page (PRODUCT_PAGES): checks 1, 2, 6 and 7, plus a :root that differs from the homepage's; TH and EN, so checks 3 and 4 too
 //  10. an article in articles/ that #articles on the homepage doesn't link to
+//  12. a link in the top menu, phone or desktop, that does not stop on its section
 //
 // Run locally:  npm i --no-save --prefix .github/scripts playwright-core && node .github/scripts/page-checks.mjs
 import http from 'node:http';
@@ -169,6 +170,23 @@ for (const [file, budget] of Object.entries(PRODUCT_PAGES)) {
     await ctx.close();
   }
 }
+
+// ---- 12: menu links stop on their section (Sales page, Dec 2026: every one ran 385px past it on phones, the height of the folded menu that was closing)
+await Promise.all(['index.html', ...Object.keys(PRODUCT_PAGES)].flatMap(file => [390, 1440].map(async width => {
+  const { page, ctx } = await open('/' + file.replace(/index\.html$/, ''), width);
+  const links = await page.evaluate(() => [...new Set([...document.querySelectorAll('.topnav .links a[href^="#"]')].filter(a => a.offsetParent).map(a => a.getAttribute('href')))]);
+  if (links.length < 3) fail(`${file} ${width}px`, `only ${links.length} section links found in the top menu`);
+  for (const link of links) {
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+    if (width === 390) { await page.locator('.menu-toggle').click(); await page.waitForTimeout(300); }
+    await page.locator(`.topnav .links a[href="${link}"]`).first().click();
+    // still for 900ms = arrived (the page's own fallback for a dropped glide acts at 700ms)
+    await page.evaluate(() => new Promise(done => { let y = -1, since = 0; const t = setInterval(() => { if (scrollY !== y) { y = scrollY; since = performance.now(); } else if (performance.now() - since > 900) { clearInterval(t); done(); } }, 50); }));
+    const off = await page.evaluate(s => document.querySelector(s).getBoundingClientRect().top - document.querySelector('.topnav').getBoundingClientRect().bottom, link);
+    if (Math.abs(off) > 2) fail(`${file} ${width}px`, `menu link ${link} stops ${Math.round(off)}px off its section`);
+  }
+  await ctx.close();
+})));
 
 // ---- 5: #pricing keeps every Thai line inside its box at every phone and desktop width
 for (const width of [320, 360, 390, 414, 768, 1024, 1280, 1440]) {
