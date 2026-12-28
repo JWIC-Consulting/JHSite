@@ -105,7 +105,7 @@ web
 - วุฒิการศึกษา: MBA (Business Innovation) มหาวิทยาลัยธรรมศาสตร์ · บัญชีบัณฑิต คณะพาณิชยศาสตร์และการบัญชี ธรรมศาสตร์
 - ภาพหน้าจอ Business Central จริงและตัวอย่างรายงาน/เอกสารไทยในส่วน `#reports` และ `#business-central`
 - บทความไทยใน `articles/`
-- ภาพหน้าจอ Forecast และคลิปหน้าจอจริงของ Dynamics 365 Sales (`img/sales-forecast.webp`, `video/sales.mp4`)
+- ภาพหน้าจอ Deal tracker กับ Forecast และคลิปหน้าจอจริงของ Dynamics 365 Sales (`img/sales-deal-tracker.webp`, `img/sales-forecast.webp`, `video/sales.mp4`)
 - LinkedIn profile ของผู้ให้บริการ
 
 **สิ่งที่ยังไม่มี — ห้ามสร้างขึ้นมาเอง:** ไม่มี testimonial จากลูกค้า ไม่มีชื่อลูกค้าอ้างอิง ไม่มี case study ที่เปิดเผยได้ ไม่มีตัวเลข ROI หรือ benchmark ใด ๆ ไม่มี Solutions Partner designation (JWIC เป็นสมาชิก Microsoft AI Cloud Partner Program, Partner ID 7195914 ซึ่งกล่าวถึงได้) งานออกแบบต้องสร้างความน่าเชื่อถือจากหลักฐานที่มีจริงข้างบนเท่านั้น
