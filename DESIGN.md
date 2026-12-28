@@ -410,6 +410,7 @@ Taken from Microsoft's Business Central page (en, measured 28 Nov 2026): the tin
 - **Entrances** use `.rv` (the homepage's `.reveal` under this page's name): each step's date, heading and picture, the dashboard, and the FAQ rows
 - **Every drawn picture names what it shows:** customer, item, quantity with its unit, amount with บาท. An icon next to a bare number was turned down
 - **Icons:** Tabler outline, inline SVG, MIT licence line in the file
+- **On paper** `#contact` is dark text on white like the homepage: its navy circles are off and its icons go Mid Blue. The lead dashboard and the footer never split across two sheets, and the page prints on 7 sheets of A4 in both languages
 
 ### Loading and Page Changes
 The page opens with what the first screen needs; everything else waits until it is near or asked for. The smoothness pass of 21 Oct 2026 measured a 390px phone (Slow 4G, 4× CPU, local HTTP/2, real Chrome window, median of 3): the page used to open with 2.49 MB in 39 files and finish loading at 15 s; it now opens with 0.48 MB in 19 files and finishes at 3.7 s, and the hero poster (LCP) lands at about 2 s instead of 3.1 s. Scrolling was already smooth (no frame over 50 ms at 4× CPU) and stays so.

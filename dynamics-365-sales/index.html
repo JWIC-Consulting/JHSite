@@ -1092,6 +1092,17 @@
   }
   @media print {
     .rv-on .rv { opacity: 1 !important; transform: none !important; }
+    /* contact on paper: dark text on white like the homepage, so the navy circles stay off and the icons go dark */
+    section#contact::before, section#contact::after { display: none; }
+    #contact .ci-list svg { stroke: var(--sales-navy-mid); }
+    section#contact h2 { margin-bottom: 10px; }
+    #contact .ci-list { gap: 0; }
+    #contact .ci-list li { min-height: 30px; }
+    footer .footer-main { padding-bottom: 12px; }
+    footer .footer-bottom { padding-top: 10px; }
+    footer { break-inside: avoid; }
+    .sp h2, .sp .sp-lead { break-after: avoid; }
+    .fq summary { padding-block: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .fq summary::after { transition: none !important; }
