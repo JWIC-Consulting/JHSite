@@ -1824,6 +1824,7 @@
     .so .sn-phone { bottom: -128px; }
     .so .season-sky:not(:empty) { top: -28px; }  /* หิมะไม่ตกทับปุ่ม */
     .so .sn-phone .snN-bu { top: -6px; }  /* ป้ายไม่บังหัวตารางในภาพจอ */
+    .so .season .snN-y { z-index: 3; }  /* เลขปีอยู่หน้าสายรุ้ง ไม่โดนบังตัวท้าย */
     .so .sn-phone .snN-pp { translate: 0 64px; }  /* พลุกระดาษอยู่ต่ำ สายรุ้งไม่พาดตัวหนังสือ */
     .so .sn-phone .snN-pp + .snN-pp { --w: 62px !important; translate: 0 44px; }  /* ตัวซ้ายเล็กลง สายรุ้งไม่ทับคำอธิบายสีใต้กราฟ (--w อยู่ใน style ของฉาก) */
   }
@@ -1833,6 +1834,7 @@
   }
   @media screen and (max-width: 700px) {
     .so .season { bottom: -40px; }
+    .so .season .snN-y { max-width: 206px; }  /* นาฬิกาแทนเลข 0 ไม่ปีนขึ้นการ์ดตัวเลข */
     .so .sn-phone { bottom: -72px; }
     .so .sn-phone .snV:not(.snVi) { --w: 28px !important; --y: calc(100% - 17px) !important; }  /* ลูกโป่งอยู่ใต้ชื่อขั้น */
     .so .season > svg:has(> path[stroke="#B87A0E"]) { translate: 0 -20px; }
