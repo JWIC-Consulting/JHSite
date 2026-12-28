@@ -81,10 +81,11 @@
     <tr><td><a href="#qualify">Qualify</a></td><td>คัดกรองแล้ว ควรขายต่อ</td><td data-l="ตัวอย่าง">รู้งบ คน<span class="nb">ตัดสินใจ</span> และวันที่ต้องใช้</td></tr>
     <tr><td><a href="#qualify">Disqualify</a></td><td>คัดกรองแล้ว ไม่ขายต่อ และบันทึกเหตุผลไว้</td><td data-l="ตัวอย่าง">ถ้าลูกค้าไม่มีงบ งานจะจบตรงนี้</td></tr>
     <tr><td><a href="#opportunity">Account</a></td><td>บริษัทลูกค้า</td><td data-l="ตัวอย่าง">ฟ้าหลังฝนการค้า</td></tr>
-    <tr><td><a href="#opportunity">Contact</a></td><td>คนที่ติดต่อด้วย</td><td data-l="ตัวอย่าง">ธิดารัตน์ บุญเรือง</td></tr>
+    <tr><td><a href="#contact">Contact</a></td><td>คนที่ติดต่อด้วย บริษัทหนึ่งมีได้หลายคน</td><td data-l="ตัวอย่าง">ธิดารัตน์ บุญเรือง</td></tr>
     <tr><td><a href="#opportunity">Opportunity</a></td><td>งานขายหนึ่งงาน มีมูลค่าและวันที่คาดว่าจะปิด</td><td data-l="ตัวอย่าง">โต๊ะกับเก้าอี้ <span class="nb">160 ชุด</span> <span class="nb">3.2 ล้านบาท</span></td></tr>
     <tr><td><a href="#pipeline">Pipeline</a></td><td>งานขายที่ยังไม่ปิดทั้งหมด เรียงตามขั้น</td><td data-l="ตัวอย่าง">งานนี้อยู่ในยอดรวม <span class="nb">19.2 ล้านบาท</span></td></tr>
     <tr><td><a href="#activity">Activity, Timeline</a></td><td>การติดต่อแต่ละครั้ง และประวัติที่เรียงตามเวลา</td><td data-l="ตัวอย่าง">โทรตามลูกค้าวันที่ <span class="nb">9 ธ.ค.</span></td></tr>
+    <tr><td><a href="#competitor">Competitor</a></td><td>คู่แข่งที่เสนอราคางานเดียวกัน</td><td data-l="ตัวอย่าง">ร้าน ก. เสนอ <span class="nb">2.9 ล้านบาท</span></td></tr>
     <tr><td><a href="#forecast">Forecast</a></td><td>ยอดขายที่คาดว่าจะได้ในงวดนั้น</td><td data-l="ตัวอย่าง">เริ่มนับเป็นยอดที่ค่อนข้างแน่วันที่ <span class="nb">18 ธ.ค.</span></td></tr>
     <tr><td><a href="/articles/quotation-sales-order-invoice.html">Quote, Order, Invoice</a></td><td><span class="nb">ใบเสนอราคา</span> ใบสั่งขาย ใบแจ้งหนี้</td><td data-l="ตัวอย่าง">ส่งราคา <span class="nb">24 พ.ย.</span> เปิด Order <span class="nb">22 ธ.ค.</span> อ่านต่อใน<span class="nb">ภาค 2</span></td></tr>
     <tr><td><a href="#won">Won, Lost</a></td><td>ปิดงานแบบได้งาน <span class="nb">หรือไม่</span>ได้งาน</td><td data-l="ตัวอย่าง">Won วันที่ <span class="nb">22 ธ.ค.</span></td></tr>
@@ -139,6 +140,19 @@
   </figure>
   <p>เหตุผลที่ต้องแยกคือสามอย่างนี้เปลี่ยนไม่พร้อมกัน หากคุณธิดารัตน์ลาออก บริษัทก็ยังเป็นลูกค้าเดิม และเมื่อปีหน้าเปิดสาขาใหม่ ก็เปิด Opportunity ใหม่ใต้ Account เดิมได้ ประวัติการซื้อและการคุยยังอยู่ครบ</p>
 
+  <h2 id="contact">Contact: <span class="ph">บริษัทเดียว</span> <span class="ph">ต้องคุยกับหลายคน</span></h2>
+  <p>งานนี้มีคนของฟ้าหลังฝนการค้าเกี่ยวข้องสามคน และแต่ละคนสนใจคนละเรื่อง ถ้าบันทึกไว้แค่<span class="nb">คุณธิดารัตน์</span> พนักงานขายจะไม่รู้ว่าต้องเตรียมอะไรไปคุยกับคนที่<span class="nb">ตัดสินใจ</span></p>
+  <figure class="cast">
+    <img src="/img/article-sales-contacts.webp" width="1520" height="700" alt="คนของลูกค้าสามคนยืนเรียงกัน คุณธิดารัตน์ กรรมการผู้จัดการ และช่างอาคารถือประแจ" loading="lazy" decoding="async">
+    <div>
+      <p><b>คุณธิดารัตน์</b><em>Stakeholder</em>รวบรวมราคา<br class="m">จากทุกร้าน</p>
+      <p><b>กรรมการผู้จัดการ</b><em>Decision Maker</em>ดูงบ<br class="m">และวันย้าย</p>
+      <p><b>ช่างอาคาร</b><em>Technical Buyer</em>ตรวจขนาดโต๊ะ<br class="m">กับพื้นที่</p>
+    </div>
+  </figure>
+  <p>ใน Opportunity มีส่วนที่ชื่อ Stakeholders สำหรับเก็บรายชื่อนี้ คนที่เลือกไว้ในช่อง Contact ระบบจะเพิ่มให้เอง ส่วนคนอื่นพนักงานขายเพิ่มเองแล้ว<a href="https://learn.microsoft.com/en-us/dynamics365/sales/add-stakeholder">เลือกบทบาทให้แต่ละคน</a></p>
+  <p>ก่อนส่ง<span class="nb">ใบเสนอราคา</span> ให้เปิดดูว่ามี Decision Maker ในรายชื่อแล้วหรือยัง ถ้ายังไม่มี แปลว่ายังไม่รู้ว่าใครจะเป็นคนตอบตกลง</p>
+
   <h2 id="pipeline">Pipeline: <span class="ph">งานขายที่ยังไม่ปิด</span> <span class="ph">อยู่ขั้นไหนบ้าง</span></h2>
   <p>งานขายใน Dynamics 365 Sales มีสี่ขั้นมาให้ คือ Qualify, Develop, Propose และ Close เมื่อนำงานที่ยังไม่ปิดทั้งหมดมาเรียงตามขั้น จะเห็นว่างานกองอยู่ตรงไหน</p>
   <figure class="draw">
@@ -162,6 +176,27 @@
     <img src="/img/article-sales-follow-up.webp" width="1520" height="700" alt="พนักงานขายดูประวัติลูกค้าบนโน้ตบุ๊ก ปฏิทินบอกวันที่ 9 ธ.ค. แล้วโทรหาลูกค้า" loading="lazy" decoding="async">
   </figure>
   <p>ในงานนี้ส่ง<span class="nb">ใบเสนอราคา</span>ไปวันที่ 24 พฤศจิกายนแล้วลูกค้าเงียบไปเกิน <span class="nb">14 วัน</span> พนักงานขายเห็นจาก Timeline ว่าไม่มีการติดต่อเลย จึงโทรตามวันที่ 9 ธันวาคม และลูกค้าตกลงราคาในอีก <span class="nb">9 วัน</span>ต่อมา</p>
+
+  <h2 id="competitor">Competitor: <span class="ph">ลูกค้ากำลังเทียบราคา</span><span class="ph">กับใคร</span></h2>
+  <p>สายวันที่ 9 ธันวาคมทำให้รู้ด้วยว่าลูกค้าเงียบไปเพราะอะไร <span class="nb">คุณธิดารัตน์</span>กำลังเทียบราคากับร้าน ก. ซึ่งเสนอมา <span class="nb">2.9 ล้านบาท</span> ถูกกว่า <span class="nb">300,000 บาท</span></p>
+  <figure class="scene" style="--l:#F6E9D3;--r:#DCEAF8">
+    <div class="says">
+      <p><b>คุณธิดารัตน์</b>ร้าน ก. ถูกกว่าค่ะ <br>แต่ไม่รวมติดตั้ง</p>
+      <p><b>พนักงานขาย</b>ของเรารวมติดตั้ง <br>ให้แล้วครับ</p>
+    </div>
+    <img src="/img/article-sales-competitor.webp" width="1520" height="700" alt="คุณธิดารัตน์คุยโทรศัพท์กับพนักงานขาย ตรงกลางมีราคาสองใบ ร้าน ก. 2.9 ล้าน และร้านเรา 3.2 ล้าน" loading="lazy" decoding="async">
+  </figure>
+  <p>Competitor คือข้อมูลของคู่แข่งหนึ่งราย บันทึกครั้งเดียวแล้วเพิ่มเข้า Opportunity ที่แข่งกันอยู่ได้<span class="nb">ทุกงาน</span> อย่างน้อยควรกรอกสองช่องนี้</p>
+  <table>
+    <tr><th>ช่องบนหน้าจอ</th><th>ที่บันทึกไว้ของร้าน ก.</th></tr>
+    <tr><td>Strength <span class="nb">จุดแข็ง</span></td><td>ราคาถูกกว่า และมีของพร้อมส่ง</td></tr>
+    <tr><td>Weakness <span class="nb">จุดอ่อน</span></td><td>ราคาไม่รวมติดตั้ง ลูกค้าต้องหาช่างเอง</td></tr>
+  </table>
+  <p>เมื่อเทียบกันแล้วพนักงานขายจึงไม่ต้องลดราคา แค่ชี้ให้เห็นว่า <span class="nb">3.2 ล้านบาท</span>รวมจัดส่งและติดตั้งแล้ว ครั้งหน้าที่คนอื่นในทีมเจอร้าน ก. อีก ก็เปิดอ่านแล้วใช้คำตอบเดียวกันได้</p>
+  <div class="note">
+    <b>ดูก่อนว่าทีมใช้แอปไหน</b>
+    <p>การเพิ่ม Competitor ใน Opportunity <a href="https://learn.microsoft.com/en-us/dynamics365/sales/add-stakeholder#add-competitors-for-the-opportunity">ทำได้เฉพาะในแอป Sales Hub</a> ถ้าใช้แอป Sales Professional ให้จดชื่อคู่แข่งไว้ในช่อง Description ของงานนั้นแทน</p>
+  </div>
 
   <h2 id="forecast">Forecast: <span class="ph">งานไหนนับเป็นยอดเดือนนี้ได้</span></h2>
   <figure class="scene" style="--l:#DCEAF8">
@@ -193,7 +228,7 @@
     <img src="/img/article-sales-won.webp" width="1520" height="740" alt="พนักงานขายจับมือกับคุณธิดารัตน์" loading="lazy" decoding="async">
   </figure>
   <p>วันที่ 22 ธันวาคม ลูกค้ายืนยันสั่งซื้อ พนักงานขายสร้าง Order จาก Quote ได้ทันที รายการสินค้าและราคายกไปทั้งใบ หน้าต่างเดียวกันนี้เลือกปิด Opportunity เป็น Won ได้ด้วย ระบบจะเก็บมูลค่าจริงและวันที่ปิดไว้ งานหลังจากนี้ ตั้งแต่ใบสั่งซื้อจนเก็บเงินครบ อยู่ใน <a href="/articles/quotation-sales-order-invoice.html">ภาค 2: Quotation, Sales Order, Invoice</a></p>
-  <p>งานที่ไม่ได้ก็ต้องปิดเป็น Lost และบันทึกว่าแพ้ใครหรือแพ้เรื่องอะไร งานที่เงียบไปหลายเดือนแต่ยังเปิดค้างไว้จะทำให้ Pipeline ดูสูง ทั้งที่ไม่มีใครกำลังจะซื้อ</p>
+  <p>งานที่ไม่ได้ก็ต้องปิดเป็น Lost และเลือก Competitor ที่ได้งานไปในหน้าต่างปิดงาน ถ้าเลือกไว้ทุกครั้ง สิ้นปีจะนับได้ว่าเสียงานให้ร้านไหนกี่งาน ส่วนงานที่เงียบไปหลายเดือนแต่ยังเปิดค้างไว้จะทำให้ Pipeline ดูสูง ทั้งที่ไม่มีใครกำลังจะซื้อ</p>
 
   <h2 id="agree"><span class="ph">ก่อนเริ่มใช้</span> <span class="ph">ทีมขายควรตกลงกันเรื่องอะไร</span></h2>
   <p>คำศัพท์ชุดนี้จะใช้ได้จริงเมื่อทุกคนในทีมเข้าใจตรงกัน ตารางนี้เป็นตัวอย่างข้อตกลงของร้านเฟอร์นิเจอร์ คัดลอกไปปรับตัวเลขให้ตรงกับงานของคุณได้</p>
@@ -203,10 +238,11 @@
     <tr><td>กด Qualify เมื่อ</td><td>รู้ครบสี่ข้อ คือความต้องการ งบ คน<span class="nb">ตัดสินใจ</span> และวันที่ต้องใช้</td></tr>
     <tr><td>ย้ายไป Propose เมื่อ</td><td>ส่ง<span class="nb">ใบเสนอราคา</span>ให้ลูกค้าแล้ว ไม่ใช่ตอนเริ่มทำราคา</td></tr>
     <tr><td>เลือก Committed เมื่อ</td><td>ลูกค้าตกลงราคาแล้ว เหลือแค่เอกสารสั่งซื้อ</td></tr>
+    <tr><td>รู้ว่าลูกค้าเทียบราคา</td><td>เพิ่ม Competitor ในงานนั้นภายในวันเดียวกัน</td></tr>
     <tr><td>งานที่เงียบ</td><td>ไม่มีการติดต่อเกิน <span class="nb">14 วัน</span> เจ้าของงานต้องโทรตาม</td></tr>
     <tr><td>ปิดเป็น Lost เมื่อ</td><td>ลูกค้าเลือกเจ้าอื่น หรือโทรตามสามครั้งแล้วไม่ตอบ</td></tr>
   </table>
-  <p class="source-note">อ้างอิงจากเอกสารของ Microsoft: <a href="https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales">Qualify and convert a lead to opportunity</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/move-opportunity-stages">ขั้นของงานขาย</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/close-opportunity-won-lost-sales">Close opportunities as won or lost</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-order-sales">Create or edit orders</a> ชื่อลูกค้าและตัวเลขเป็นตัวอย่าง</p>
+  <p class="source-note">อ้างอิงจากเอกสารของ Microsoft: <a href="https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales">Qualify and convert a lead to opportunity</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/move-opportunity-stages">ขั้นของงานขาย</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/add-stakeholder">Add stakeholders and competitors</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/close-opportunity-won-lost-sales">Close opportunities as won or lost</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-order-sales">Create or edit orders</a> ชื่อลูกค้าและตัวเลขเป็นตัวอย่าง</p>
 
 
   <div class="article-cta">

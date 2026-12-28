@@ -47,6 +47,15 @@ footer .foot-reach a { margin-right: 14px; }
 .says p::after { content: ""; position: absolute; left: 50%; bottom: -10px; translate: -50% 0; border: 10px solid transparent; border-bottom: 0; border-top-color: #fff; }
 .says b { display: block; font-size: .86rem; font-weight: 600; color: #2F5F9E; }
 
+/* คนของลูกค้าเรียงกันสามคน: ชื่อ บทบาทบนหน้าจอ และเรื่องที่ต้องคุย อยู่ใต้ตัวคนพอดี */
+.cast { margin: 28px 0; border-radius: 16px; overflow: hidden; background: var(--bg-soft); }
+.cast img { display: block; width: 100%; height: auto; }
+.cast div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cast p { margin: 0; padding: 16px 8px 20px; text-align: center; font-family: "Anuphan", "Segoe UI", sans-serif; font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--muted); white-space: nowrap; }
+.cast b { display: block; font-weight: 600; color: var(--h1); }
+.cast em { display: block; font-style: normal; font-weight: 600; color: var(--teal-2); }
+.cast br.m { display: none; }
+
 /* ตารางเต็มคอลัมน์เสมอ ขอบขวาจึงตรงกันทั้งหน้า */
 @media (min-width: 601px) { table { display: table; } }
 /* ตาราง: คอลัมน์แรกเป็นคำบนหน้าจอหรือชื่อเรื่อง */
@@ -130,7 +139,9 @@ td:first-child { font-weight: 700; color: var(--h1); }
 @media (max-width: 600px) {
   article h2 { margin-top: 44px; font-size: 1.36rem; }
   .draw { padding: 18px 16px; }
-  .scene, .draw { margin: 22px 0; }
+  .scene, .cast, .draw { margin: 22px 0; }
+  .cast p { padding: 12px 0 14px; font-size: min(.8rem, 3.8vw); line-height: 1.45; }
+  .cast br.m { display: inline; }
   .says { gap: 8px; padding: 16px 8px 13px; }
   .says br.m { display: inline; }
   .says p { padding: 7px 11px 9px; border-radius: 13px; font-size: .94rem; line-height: 1.45; }
@@ -171,7 +182,7 @@ td:first-child { font-weight: 700; color: var(--h1); }
 /* จอแคบกว่ามือถือทั่วไป: ยอมให้คำพูดตัดบรรทัดเอง */
 @media (max-width: 359px) { .says { white-space: normal; } .says br.m { display: none; } }
 @media print {
-  .scene { max-width: 72%; margin-inline: auto; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .scene, .cast { max-width: 72%; margin-inline: auto; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .draw, .note, .steps-box, .article-cta, .route li, table, tr { break-inside: avoid; }
   .draw:has(.route) { break-inside: auto; }
   .ph { display: inline; }
