@@ -412,7 +412,7 @@ Taken from Microsoft's Business Central page (en, measured 28 Nov 2026): the tin
 - **Entrances** use `.rv` (the homepage's `.reveal` under this page's name): each step's date, heading and picture, the dashboard, and the FAQ rows
 - **Every drawn picture names what it shows:** customer, item, quantity with its unit, amount with บาท. An icon next to a bare number was turned down
 - **Icons:** Tabler outline, inline SVG, MIT licence line in the file
-- **On paper** `#contact` is dark text on white like the homepage: its navy circles are off and its icons go Mid Blue. A step of the deal, the lead dashboard and the footer never split across two sheets, and the page prints on 8 sheets of A4 in both languages
+- **On paper** `#contact` is dark text on white like the homepage: its navy circles are off and its icons go Mid Blue. A step of the deal, the lead dashboard and the footer never split across two sheets, and the page prints on 10 sheets of A4 in both languages
 
 ### Sales Articles
 `css/article-sales.css` loads after `css/article.css` on the four articles about sales work (28 Dec 2026) and turns them navy, the colours of the Dynamics 365 Sales page. Everything drawn in them is HTML and CSS, so a phone reflows it and a search engine reads it; only the people are pictures.
