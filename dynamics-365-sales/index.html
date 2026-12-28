@@ -875,12 +875,9 @@
   .so .s1 { right: -190px; top: -210px; width: 760px; height: 760px; }
   .so .s2 { left: 57%; bottom: 0; width: 330px; height: 250px; border-radius: 0 72px 0 0; }
   .so .s3 { left: -260px; bottom: -330px; width: 620px; height: 620px; background: rgba(255,255,255,.5); }
-  .kpi { position: absolute; right: -14px; top: -46px; display: flex; align-items: center; gap: 16px; padding: 14px 24px 14px 14px; border-radius: 18px; background: #fff; box-shadow: var(--lift); text-align: left; }
-  .kpi svg { width: 74px; height: 74px; fill: none; stroke-width: 9; transform: rotate(-90deg); }
-  .kpi circle { stroke: var(--sales-navy-pale); }
-  .kpi circle + circle { stroke: var(--sure); stroke-linecap: round; stroke-dasharray: 78 100; }
-  .kpi circle:last-child { stroke: var(--won); stroke-dasharray: 55 100; } /* closed so far: 6.67 of the 12.2 million target */
+  .kpi { position: absolute; right: -14px; top: -46px; display: flex; align-items: center; gap: 20px; padding: 14px 24px; border-radius: 18px; background: #fff; box-shadow: var(--lift); text-align: left; }
   .kpi p { line-height: 1.45; font-size: .95rem; color: var(--ui-muted); }
+  .kpi p + p { padding-left: 20px; border-left: 1px solid var(--sales-navy-pale); }
   .kpi b { display: block; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 2rem; line-height: 1.1; letter-spacing: -.02em; color: var(--sales-ink); font-variant-numeric: tabular-nums; }
   .sum { margin: 0; font-variant-numeric: tabular-nums; color: var(--sales-ink); }
   .frag.sum { padding: 16px 22px; }
@@ -1041,8 +1038,7 @@
   @media (max-width: 700px) {
     .so { padding-bottom: 72px !important; }
     .so-grid { gap: 40px; }
-    .kpi { position: relative; right: auto; top: auto; margin: -26px 14px 0; padding: 12px 16px 12px 12px; }
-    .kpi svg { width: 62px; height: 62px; }
+    .kpi { position: relative; right: auto; top: auto; margin: -22px 14px 0; padding: 12px 20px; }
     .so .s1 { right: -170px; bottom: -60px; width: 440px; height: 440px; }
     .so .s2 { height: 130px; width: 46%; border-radius: 0 48px 0 0; }
     #sales-thailand .s1 { right: -200px; top: auto; bottom: 160px; width: 520px; height: 520px; }
@@ -1077,8 +1073,7 @@
   }
   @media (min-width: 1041px) and (max-width: 1240px) {
     .so-grid { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; }
-    .kpi { top: -62px; padding: 10px 18px 10px 10px; }
-    .kpi svg { width: 58px; height: 58px; }
+    .kpi { top: -62px; padding: 10px 20px; }
   }
   /* thailand */
   #sales-thailand h2 { font-size: clamp(1.8rem, 2.55vw, 2.3rem); }
@@ -1549,8 +1544,6 @@
     .rv-on .ff-dash:not(.drawn) .t { clip-path: inset(0 100% 0 0 round 6px); }
     .rv-on .ff-dash:not(.drawn) .ff-bar i { width: 0; }
     .rv-on .ff-dash:not(.drawn) :is(.ff-pct, dd) { opacity: 0; }
-    .kpi circle + circle { transition: stroke-dasharray .9s var(--ease) .6s; }
-    .rv-on .kpi.rv:not(.in) circle + circle { stroke-dasharray: 0 100; }
     /* the four answers are ticked off one after the other */
     .pc-ask .ic { transition: opacity .15s ease calc(var(--i) * .2s), scale .35s var(--ease) calc(var(--i) * .2s); }
     .pc-ask path { stroke-dasharray: 1 1; transition: stroke-dashoffset .3s var(--ease) calc(var(--i) * .2s + .12s); }
@@ -1687,6 +1680,7 @@
     .so:has(.season > svg) .kpi { top: auto; bottom: -44px; }  /* ขอบบนว่างให้ตัวละครทั้งซ้ายและขวา */
   }
   @media screen and (min-width: 901px) and (max-width: 1040px) {
+    .so .sn-desk, .so .season-sky:not(:empty) { bottom: -128px; }
     .so:has(.season > svg) .so-grid { gap: 128px; }  /* ตัวละครบนภาพจอไม่ทับปุ่ม */
     .so:has(.season > .snN-y) .so-grid { gap: 144px; }  /* เลข 2027 สูงกว่าชิ้นอื่น */
   }
@@ -1702,8 +1696,8 @@
     .so:has(.season > .snN-y) :is(.sn-desk, .season-sky:not(:empty)) { top: -204px; }
   }
   @media screen and (max-width: 900px) {
-    .so .season { bottom: -64px; }  /* ตัวละครยืนที่ขอบล่างของ hero ใต้การ์ด */
-    .so .sn-phone { bottom: -96px; }
+    .so .season { bottom: -96px; }  /* ตัวละครยืนที่ขอบล่างของ hero ใต้การ์ด */
+    .so .sn-phone { bottom: -128px; }
     .so .season-sky:not(:empty) { top: -28px; }  /* หิมะไม่ตกทับปุ่ม */
     .so .sn-phone .snN-bu { top: -6px; }  /* ป้ายไม่บังหัวตารางในภาพจอ */
     .so .sn-phone .snN-pp { translate: 0 48px; }  /* พลุกระดาษอยู่ต่ำ สายรุ้งไม่พาดตัวหนังสือ */
@@ -1785,7 +1779,7 @@
     <div class="so-shot">
       <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-deal-tracker-m.webp"><img src="/img/sales-deal-tracker.webp" width="1800" height="1125" alt="กราฟ Deal tracker ใน Dynamics 365 Sales แสดงงานขาย 16 งาน มูลค่ารวม 19.66 ล้านบาท ตามวันที่คาดว่าจะปิดการขายและโอกาสที่จะปิดได้"></picture>
         <a class="so-film" href="/video/sales.mp4" data-film="film-sales" aria-label="เล่นคลิป ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ (1 นาที 11 วินาที)"><span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span></a></div>
-      <div class="kpi rv" style="--d:.35s"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" pathLength="100"/><circle cx="40" cy="40" r="34" pathLength="100"/></svg><p><b>78%</b>ยอดคาดการณ์<br>เทียบเป้าไตรมาสนี้</p></div>
+      <div class="kpi rv" style="--d:.35s"><p><b>16</b>งานขาย</p><p><b>19.66</b>ล้านบาท</p></div>
       <div class="pc-deal so-deal rv" style="--d:.5s" role="img" aria-label="งานขายเฟอร์นิเจอร์สำนักงาน มูลค่า 3.2 ล้านบาท"><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้านบาท</bdi></div>
       <!-- ธีมเทศกาล: สำเนาของหน้าแรก -->
       <div class="season" id="season" aria-hidden="true" hidden></div>
@@ -2333,7 +2327,7 @@
   }
 
   const kpi = document.querySelector('.kpi');
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target === kpi) roll(kpi.querySelector('b'), '78%', '00%', 600); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target === kpi) kpi.querySelectorAll('b').forEach((n) => roll(n, n.textContent, zero(n.textContent), 600)); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
   // ── TH/EN แบบเดียวกับหน้าแรก (key site_lang เดียวกัน) ──
@@ -2350,7 +2344,8 @@
     ['.topnav .links > a[href="#contact"]', 'Contact us'],
     ['.so .sp-lead', '<span class="nb">Microsoft\'s CRM for managing sales,</span> <span class="nb">analysing performance</span> <span class="nb">and issuing quotations in Thai</span>'],
     ['.so .sb > span', 'Free consultation and demo'],
-    ['.kpi p', '<b>78%</b>forecast against<br>this quarter\'s target'],
+    ['.kpi p:first-child', '<b>16</b>deals'],
+    ['.kpi p:last-child', '<b>19.66</b>million baht'],
     ['.so-deal > bdi', 'million baht'],
     ['.ff-intro h2', '<span class="nb">One sale, start to finish:</span><wbr> <span class="nb">office furniture</span>'],
     ['.ff-this', 'Worth 3.2 million baht'],
