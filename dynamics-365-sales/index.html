@@ -2642,16 +2642,20 @@
     if (key === ld.dataset.src) return;
     ld.querySelectorAll('.ld-src button').forEach((x) => x.setAttribute('aria-pressed', x === b));
     ld.classList.remove('ld-wait', 'ld-run', 'ld-go'); ld.dataset.src = key;
+    // เลขใหญ่กับ % กลิ้ง อีกแปดตัวนับไปพร้อมเส้น: กลิ้งพร้อมกันสิบตัวกินเวลาเกินครึ่งของทุกเฟรม มือถือช้าจึงกระตุก
     roll(fig('now'), String(a.n[4])); roll(fig('up'), ups(a.n));
-    marks.forEach((m, i) => roll(m.firstChild, String(a.n[i])));
+    const counts = [...marks.map((m, i) => [m.firstChild, a.n[i]]), ...['hot', 'warm', 'cold'].map((k, i) => [fig(k), a.rate[i]])]
+      .map(([el, to]) => { const v = parseInt(reels.get(el)?.text ?? el.textContent, 10); if (reels.delete(el)) el.textContent = v; return [el, v, to]; });
     ld.querySelectorAll('.ld-axis span').forEach((s, i) => { s.textContent = i ? a.top : 0; });
     let sum = 0;
     ['hot', 'warm', 'cold'].forEach((k, i) => {
       const c = ld.querySelector('circle.' + k);
       c.style.setProperty('--part', a.rate[i] / all * 100); c.style.setProperty('--from', sum / all * 100); sum += a.rate[i];
-      roll(fig(k), String(a.rate[i]));
     });
-    run(900, (k) => { rise = from.map((v, i) => v + (a.n[i] / a.top - v) * k); draw(); reach(4); });
+    run(900, (k) => {
+      rise = from.map((v, i) => v + (a.n[i] / a.top - v) * k); draw(); reach(4);
+      counts.forEach(([el, v, to]) => { const t = String(Math.round(v + (to - v) * k)); if (el.textContent !== t) el.textContent = t; });
+    });
     ga('lead_source', { source: key });
   }));
   // เห็นครั้งแรก: เส้นไต่ผ่านทีละเดือน ตัวเลขใหญ่กลิ้งตามเดือนที่ผ่าน พักที่ พ.ย. แล้วพุ่งขึ้น ธ.ค.
