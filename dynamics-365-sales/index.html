@@ -1155,9 +1155,17 @@
     .ff-stops { padding-bottom: 21vh; }
   }
   /* room for the dashboard to stay put through the last stop */
-  .ff-stop { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 56vh; padding: 28px 0; }
+  .ff-stop { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 56vh; padding: 32px 0 44px; }   /* 44: the paper's shadow ends above the branch */
+  /* one day ends, the next begins: a branch off the rail, in its colour, drawn out from it as the day comes in */
+  .ff-stop { position: relative; }
+  .ff-stop + .ff-stop::before { content: ""; position: absolute; left: -35px; right: 0; top: 0; height: 2px; background: #B9CDE3; }
+  .ff-rail { z-index: 1; }   /* the marker passes over the branches */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .rv-on .ff-stop::before { transform-origin: 0 50%; transition: transform .8s var(--ease); }
+    .rv-on .ff-stop:has(> time.rv:not(.in))::before { transform: scaleX(0); }
+  }
   @media print { .ff-stop { break-inside: avoid; } }   /* a step never splits across two sheets */
-  .ff-stop time { font-weight: 500; font-size: 1rem; color: var(--sales-navy-mid); font-variant-numeric: tabular-nums; }
+  .ff-stop time { font-weight: 600; font-size: 1rem; color: var(--sales-navy); font-variant-numeric: tabular-nums; }
   .ff-stop h3 { margin: 6px 0 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.75rem; line-height: 1.35; letter-spacing: -.01em; color: var(--sales-ink); }
   /* one picture a stop. amber is the page's only warm colour: days without contact, and the bell that counts them */
   .ff-pic { position: relative; max-width: 480px; margin-top: 26px; color: var(--sales-ink); }
@@ -1601,9 +1609,10 @@
     .ff-quiet b { margin-left: auto; }
     .ff-stops { padding-left: 36px; }
     .ff-stops::before { left: 8px; }
+    .ff-stop + .ff-stop::before { left: -27px; }
     .ff-rail { width: 18px; }
     .ff-rail i { top: 62vh; width: 18px; height: 18px; border-radius: 5px; }
-    .ff-stop { min-height: 0; padding: 34px 0 32px; }
+    .ff-stop { min-height: 0; padding: 34px 0 44px; }
     .ff-stop h3 { font-size: 1.375rem; }
     .ff-pic { margin-top: 20px; }
     #sales-follow .s1 { display: none; }
