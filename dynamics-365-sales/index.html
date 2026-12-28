@@ -826,6 +826,8 @@
        The deal has no colour of its own: it takes the stage it is in, then the forecast's.
        Neighbours were measured apart (OKLab, normal and colour-blind sight); amber stays the alert's own */
     --won: #23985A; --sure: #A4DCB4; --st1: #A6C8F7; --st2: #4386E4; --st3: #35B6B4; --st4: #0F7078;
+    /* a second dashboard, counted in leads: mid blue is every lead (as on the first stop), then one colour a source */
+    --lead: var(--sales-navy-mid); --src1: #3B78DE; --src2: #1FA39A; --src3: #8A63D2; --src4: #2FA9DC;
     --mat: 14px; --lift: 0 2px 6px rgba(11,27,51,.08), 0 28px 56px -18px rgba(11,27,51,.38); --ease: cubic-bezier(.2,.75,.2,1);
   }
   ::selection { color: var(--sales-ink); background: var(--sales-navy-light); }
@@ -1294,116 +1296,105 @@
   .ff-dash[data-at="4"] .ff-quiet { background: #F7CC78; }
   .ff-dash[data-at="4"] .ff-quiet > .ic { color: inherit; }
   #sales-follow .s1 { background: var(--sales-navy-pale); right: -260px; top: 380px; width: 820px; height: 820px; }
-  /* ---- the year: one line climbs to its target, and the deal from the section above takes it through ---- */
-  #sales-year { background: #fff; }
-  #sales-year .s1 { right: -150px; top: -120px; width: 640px; height: 640px; }
-  .yr { margin-top: 64px; outline: 1px solid #D3E0EE; }
-  .yr-board { padding: 26px 32px 18px; border-radius: var(--sales-r-shot); background: #fff; color: var(--sales-ink); }
-  .yr-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 28px; white-space: nowrap; }
-  .yr-top > b { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.15rem; }
-  .yr-top ul { display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; font-size: .98rem; color: var(--ui-muted); }
-  .yr-top li { display: flex; align-items: center; gap: 8px; }
-  .yr-top i { width: 20px; height: 4px; border-radius: 2px; background: var(--won); }
-  .yr-top .was { height: 3px; background: #93A9C8; }
-  /* the figures stand in the empty corner a rising line leaves */
-  .yr-board { position: relative; }
-  .yr-now { position: absolute; z-index: 1; left: 32px; top: 146px; pointer-events: none; }
-  .sp .yr-now p { line-height: 1.4; font-size: 1.08rem; color: var(--ui-muted); }
-  .sp .yr-now .yr-sum { margin: 2px 0 6px; font-size: 1.25rem; font-weight: 500; color: var(--sales-ink); }
-  .yr-sum b { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 5rem; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .yr-rate { display: flex; flex-wrap: wrap; gap: 0 24px; }
-  .yr-rate b { color: var(--sales-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-  .yr-time { position: relative; margin-top: 10px; border-radius: 6px; cursor: crosshair; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-  .yr-time:focus-visible { outline: 2px solid var(--sales-navy-mid); outline-offset: 8px; }
-  .yr-plot { position: relative; height: 420px; border-bottom: 1px solid #C3D2E3; }
-  .yr-plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .yr-plot > svg path { fill: none; stroke: var(--won); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .yr-plot > svg path[fill] { fill: url(#yr-fill); stroke: none; }
-  .yr-plot > .yr-was path { stroke: #93A9C8; stroke-width: 3; }
-  .yr-plot > .yr-rest path { stroke: #CFE3D8; stroke-width: 4; }
-  /* what is counted so far: everything left of --x, the month the reader is on */
-  .yr-on { clip-path: inset(-12px calc(100% - var(--x) * 1%) -2px -12px); }
-  .yr-goal { position: absolute; left: 0; right: 0; bottom: calc(100% / 1.2); display: flex; align-items: center; gap: .3em; padding-bottom: 6px; border-bottom: 2px solid var(--sales-ink); pointer-events: none; }
-  .sp .yr-goal { font-size: 1.02rem; line-height: 1.4; }
-  .yr-goal b { font-weight: 600; font-variant-numeric: tabular-nums; }
-  .yr-goal .ic { width: 22px; height: 22px; margin-left: 4px; stroke: var(--won); stroke-width: 3.2; }
-  .yr-goal:not(.hit) .ic { visibility: hidden; }
-  .yr-half { position: absolute; left: 0; right: 0; bottom: calc(50% / 1.2); border-bottom: 1px solid var(--ui-line); text-align: right; font-size: .92rem; line-height: 1.5; color: var(--ui-muted); pointer-events: none; }
-  .yr-line { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); bottom: 0; width: 1px; background: #8FAFD2; }
-  .yr-dot { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 4px solid #fff; border-radius: 50%; box-sizing: border-box; background: var(--won); box-shadow: 0 2px 8px rgba(11,27,51,.35); }
-  .yr-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: var(--won); opacity: 0; }
-  .yr-dot.was { top: calc(var(--y2) * 1%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-width: 2px; background: #93A9C8; box-shadow: none; }
-  .yr-dot.was::after { content: none; }
-  .yr-cols, .yr-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .yr-cols { align-items: end; height: 96px; padding-top: 14px; box-sizing: border-box; border-bottom: 1px solid #C3D2E3; }
-  .yr-cols i { justify-self: center; width: 44%; height: calc(var(--h) * 1%); border-radius: 4px 4px 0 0; background: #DCE5EF; transform-origin: 50% 100%; transition: height .7s var(--ease), background .2s ease, transform .45s var(--ease); }
-  .yr-cols .on { background: var(--won); }
-  .sp .yr-each { position: absolute; left: 0; margin-top: 12px; font-size: .95rem; line-height: 1.4; color: var(--ui-muted); }
-  .yr-months { padding-top: 8px; text-align: center; font-size: .98rem; line-height: 1.5; color: var(--ui-muted); }
-  .yr-months .on { font-weight: 700; color: var(--sales-ink); }
-  /* the deal, the same navy card as in the opening, hangs over the frame right where the line ends, never lower than the target */
-  .yr-board .yr-deal { position: absolute; left: 95.83%; top: calc(min(var(--end), 12.5) * 4.2px - 26px); width: 144px; box-sizing: border-box; translate: -50% -100%; outline: 4px solid #fff; pointer-events: none; transition: opacity .25s ease, transform .55s var(--ease); }
-  .yr-deal span { height: 80px; }
-  .yr-board:not(.has-deal) .yr-deal { opacity: 0; transform: translateY(-34px); }
-  .yr-areas { isolation: isolate; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 22px -14px 0; padding-top: 16px; border-top: 1px solid var(--ui-line); }
-  .yr-areas button { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; align-items: baseline; padding: 14px; border: 0; border-radius: 12px; background: none; color: var(--sales-ink); font: inherit; font-size: 1.02rem; line-height: 1.4; text-align: left; cursor: pointer; }
-  /* the ground of the chosen one slides under every tile's words: a pressed button shrinks, which would lift its ground over its neighbours */
-  .yr-areas button > * { position: relative; z-index: 1; }
-  .yr-areas button::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; right: 0; border-radius: 12px; background: var(--sales-ice); opacity: 0; }
-  .yr-areas button:hover::before { opacity: .55; }
-  .yr-areas button[aria-pressed="true"]::before { opacity: 1; }
-  .yr-areas b { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
-  .yr-areas :is(i, small) { grid-column: 1 / -1; }
-  .yr-areas i { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(var(--won), var(--won)) 0 0 / calc(var(--v) / 1.25 * 1%) 100% no-repeat #DCE5EF; }
-  .yr-areas i::after { content: ""; position: absolute; left: 80%; top: -4px; bottom: -4px; width: 2px; background: var(--sales-ink); box-shadow: 0 0 0 1.5px #fff; }
-  .yr-areas small { font-size: .95rem; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+  /* ---- leads: three standard charts of Dynamics 365 Sales on one dashboard, the line first ----
+     Lead Generation Rate is drawn as Microsoft ships it: new leads by month, five months, straight lines, square markers, a figure on every point */
+  #sales-leads { background: #fff; }
+  #sales-leads .s1 { right: -170px; top: -130px; width: 620px; height: 620px; }
+  .ld { margin-top: 48px; outline: 1px solid #D3E0EE; }
+  .ld-board { --line: var(--lead); display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); border-radius: var(--sales-r-shot); background: #fff; color: var(--sales-ink); }
+  .ld-board[data-src="all"] { --wash: var(--sales-blue); }
+  .ld-board[data-src="web"], .ld-src [data-src="web"], [data-part="web"] { --line: var(--src1); }
+  .ld-board[data-src="ref"], .ld-src [data-src="ref"], [data-part="ref"] { --line: var(--src2); }
+  .ld-board[data-src="fair"], .ld-src [data-src="fair"], [data-part="fair"] { --line: var(--src3); }
+  .ld-board[data-src="partner"], .ld-src [data-src="partner"], [data-part="partner"] { --line: var(--src4); }
+  .ld-rate { padding: 28px 32px 22px; }
+  .ld-side { display: grid; grid-template-rows: auto 1fr; border-left: 1px solid var(--ui-line); }
+  .ld-side > div { padding: 28px 24px 20px; }
+  .ld-side > div + div { border-top: 1px solid var(--ui-line); }
+  .ld-board h3 { margin: 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.15rem; line-height: 1.5; color: var(--sales-ink); }
+  .ld-now { display: flex; align-items: center; gap: 18px; margin-top: 8px; }
+  .ld-now > b { min-width: 1.15em; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 5.4rem; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .sp .ld-now p { font-size: 1.12rem; line-height: 1.5; font-weight: 500; }
+  .ld-up { font-weight: 400; color: var(--ui-muted); }
+  .ld-up b { font-weight: 600; color: var(--sales-ink); font-variant-numeric: tabular-nums; }
+  .ld-plot { position: relative; margin: 22px 0 0; padding-left: 38px; }
+  .ld-area { position: relative; height: 330px; }
+  .ld-axis { position: absolute; left: 0; right: 0; top: 0; height: 330px; }
+  .ld-axis span { position: absolute; left: 0; right: 0; bottom: calc(var(--v) * 100%); height: 0; font-size: .92rem; line-height: 0; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+  .ld-axis span::after { content: ""; position: absolute; left: 38px; right: 0; top: 0; height: 1px; background: var(--sales-grid); }
+  .ld-axis span:first-child::after { background: #B9C7D8; }
+  .ld-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; clip-path: inset(-12px calc(100% - var(--x) * 1%) -2px -12px); }
+  .ld-area path { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke .5s ease; }
+  .ld-area path[fill] { fill: url(#ld-fill); stroke: none; }
+  .ld-area stop { stop-color: var(--wash, var(--line)); transition: stop-color .5s ease; }
+  .ld-pt { position: absolute; left: calc(10% + var(--i) * 20%); bottom: calc(var(--v) * 100%); width: 0; height: 0; }
+  .ld-pt::before, .ld-tip { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; box-sizing: border-box; border: 3px solid #fff; border-radius: 5px; background: var(--line); box-shadow: 0 1px 5px rgba(11,27,51,.3); transition: background .5s ease; }
+  .ld-pt b { position: absolute; right: 12px; bottom: 9px; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .ld-tip { left: calc(var(--x) * 1%); top: calc(var(--y) * 100%); margin: -9px 0 0 -9px; }
+  .ld-tip::after { content: ""; position: absolute; inset: -3px; border-radius: 5px; background: var(--line); opacity: 0; }
+  .ld-months { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 12px; text-align: center; font-size: 1rem; line-height: 1.5; color: var(--ui-muted); }
+  .ld-months span:last-child { font-weight: 700; color: var(--sales-ink); }
+  .ld-src { display: grid; gap: 2px; margin: 10px -12px 0; }
+  .ld-src button { display: grid; grid-template-columns: 104px minmax(0, 1fr) 2.1em; gap: 12px; align-items: center; min-height: 44px; padding: 4px 12px; border: 0; border-radius: 10px; background: none; color: var(--sales-ink); font: inherit; font-size: 1.02rem; line-height: 1.3; text-align: left; cursor: pointer; transition: background .2s ease; }
+  .ld-src button:hover { background: #F5F9FD; }
+  .ld-src button[aria-pressed="true"] { background: #E3EEF9; font-weight: 600; }
+  .ld-src b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ld-src i { display: flex; gap: 2px; height: 16px; }
+  .ld-src u { flex: none; width: calc((100% - 6px) * var(--w) / 233); border-radius: 3px; background: var(--line); }
+  .ld-mix { display: flex; align-items: center; gap: 26px; margin-top: 16px; }
+  .ld-mix svg { flex: none; width: 136px; height: 136px; rotate: -90deg; }
+  .ld-mix circle { fill: none; stroke: var(--c); stroke-width: 32; stroke-dasharray: calc(var(--part) - .7) 100; stroke-dashoffset: calc(var(--from) * -1); }
+  .hot { --c: #1E3F73; } .warm { --c: #5B9BE0; } .cold { --c: #C3DAF2; }
+  .ld-mix ul { flex: 1; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 1.02rem; }
+  .ld-mix li { display: flex; align-items: center; gap: 10px; }
+  .ld-mix li i { width: 13px; height: 13px; border-radius: 3px; background: var(--c); }
+  .ld-mix li b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
   @media (max-width: 1040px) {
-    #sales-year .s1 { right: -400px; }
-    .yr-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #sales-leads .s1 { right: -470px; }
+    .ld-side > div { padding-inline: 32px; }
+    .ld-board { grid-template-columns: minmax(0, 1fr); }
+    .ld-side { grid-template-rows: none; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; border-top: 1px solid var(--ui-line); }
+    .ld-side > div + div { border-top: 0; border-left: 1px solid var(--ui-line); }
   }
   @media (max-width: 700px) {
-    #sales-year .s1 { right: -190px; top: auto; bottom: -60px; width: 420px; height: 420px; }
-    .yr { --mat: 8px; margin-top: 44px; }
-    .yr-board { padding: 18px 14px 10px; }
-    .yr-top { gap: 2px 16px; }
-    .yr-top ul { gap: 14px; }
-    .yr-now { position: static; margin-top: 14px; }
-    .yr-sum b { display: block; font-size: 3.6rem; }
-    .sp .yr-now .yr-sum { font-size: 1.1rem; }
-    .yr-rate { flex-direction: column; }
-    .yr-plot { height: 250px; }
-    .yr-plot > svg path { stroke-width: 4; }
-    .yr-cols { height: 68px; padding-top: 10px; }
-    .yr-half { text-align: left; }
-    .yr-cols i { width: 56%; border-radius: 3px 3px 0 0; }
-    .sp .yr-each { margin-top: 8px; font-size: .9rem; }
-    /* twelve names do not fit: the quarters' ends, and the month being read */
-    .yr-months { font-size: .9rem; }
-    .yr-months span { white-space: nowrap; }
-    .yr-months span:not(:nth-child(3n)) { visibility: hidden; }
-    .yr-board .yr-deal { left: auto; right: -14px; top: calc(min(var(--end), 12.5) * 2.5px - 20px); width: 100px; padding: 5px 5px 7px; translate: 0 -100%; font-size: .95rem; }
-    .yr-deal bdi { display: block; }
-    .yr-deal span { height: 58px; margin-bottom: 5px; }
-    .yr-deal .gd { width: 58px; height: 44px; }
-    .yr-deal b { font-size: 1.25rem; }
-    .yr-areas { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; margin: 16px -8px 0; padding-top: 8px; }
-    .yr-areas button { grid-column: 1 / -1; grid-template-columns: subgrid; padding: 9px 8px; gap: 2px 14px; font-size: 1rem; white-space: nowrap; } /* the four bars keep one length */
-    .yr-areas b { justify-self: end; font-size: 1.15rem; }
-    .yr-areas :is(i, small) { grid-column: auto; }
-    .yr-areas small { font-size: .9rem; }
+    #sales-leads .s1 { right: -190px; top: auto; bottom: -60px; width: 420px; height: 420px; }
+    .ld { --mat: 8px; margin-top: 40px; }
+    .ld-rate { padding: 18px 14px 14px; }
+    .ld-now { gap: 12px; margin-top: 4px; }
+    .ld-now > b { font-size: 3.9rem; }
+    .sp .ld-now p { font-size: 1rem; line-height: 1.45; }
+    .ld-plot { margin-top: 28px; padding-left: 30px; }
+    .ld-area, .ld-axis { height: 250px; }
+    .ld-axis span::after { left: 30px; }
+    .ld-axis span { font-size: .85rem; }
+    .ld-area path { stroke-width: 4; }
+    .ld-pt b { right: 9px; font-size: 1.1rem; }
+    .ld-months { font-size: .95rem; }
+    .ld-side { grid-template-columns: minmax(0, 1fr); }
+    .ld-side > div { padding: 18px 14px 14px; }
+    .ld-side > div + div { border-left: 0; border-top: 1px solid var(--ui-line); padding-bottom: 20px; }
+    .ld-src { margin-inline: -8px; }
+    .ld-src button { padding-inline: 8px; }
+    .ld-mix { gap: 18px; }
+    .ld-mix svg { width: clamp(92px, 30vw, 116px); height: auto; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .yr-cols i, .yr-board .yr-deal { transition: none; }
+  @media print {
+    .ld { break-inside: avoid; }
+    .ld-area, .ld-axis { height: 230px; }
   }
-  /* seen for the first time the year plays once (script): yr-wait = not yet seen, yr-run = playing. screen only, a printed page has it all */
+  /* seen for the first time the charts fill once (script): ld-wait = not yet seen, ld-run = the line is on its way, ld-go = its last stretch. screen only, a printed page has it all */
   @media screen and (prefers-reduced-motion: no-preference) {
-    .yr-was { clip-path: inset(-12px -12px -12px -12px); transition: clip-path 1.2s var(--ease); }
-    .yr-rest { transition: opacity .3s ease; }
-    .yr-wait .yr-was { clip-path: inset(-12px 100% -12px -12px); }
-    :is(.yr-wait, .yr-run) .yr-rest { opacity: 0; }
-    .yr-wait :is(.yr-now, .yr-dot, .yr-line, .yr-on, .yr-goal .ic) { opacity: 0; }
-    .yr-board.yr-wait .yr-deal { opacity: 0; transform: translateY(-34px); }
-    .yr-wait .yr-cols i, .yr-run .yr-cols i:not(.on) { background: var(--won); transform: scaleY(0); }
+    .ld-src u { transition: width .9s var(--ease); }
+    .ld-mix circle { transition: stroke-dasharray .9s var(--ease), stroke-dashoffset .9s var(--ease); }
+    .ld-pt::before { transition: background .5s ease, scale .35s var(--ease); }
+    .ld-pt b { transition: opacity .25s ease, translate .35s var(--ease); }
+    .ld-wait .ld-src u { width: 0; }
+    .ld-wait .ld-mix circle { stroke-dasharray: 0 100; stroke-dashoffset: 0; }
+    .ld-wait :is(.ld-area svg, .ld-tip, .ld-now, .ld-src b, .ld-mix b) { opacity: 0; }
+    .ld-wait .ld-pt::before, .ld-run .ld-pt:not(.on)::before { scale: 0; }
+    .ld-up { transition: opacity .3s ease; }
+    .ld-wait .ld-up, .ld-run:not(.ld-go) .ld-up { opacity: 0; }
+    .ld-wait .ld-pt b, .ld-run .ld-pt:not(.on) b { opacity: 0; translate: 6px 8px; }
   }
   /* the hero's own card of the same deal */
   .so .so-deal { position: absolute; left: -54px; bottom: -62px; width: 172px; outline: 4px solid #fff; }
@@ -1868,39 +1859,45 @@
   </div>
 </section>
 
-<section class="sp" id="sales-year">
+<section class="sp" id="sales-leads">
   <div class="shape sh-sky s1" aria-hidden="true"></div>
   <div class="wrap">
     <div class="rv">
-      <h2><span class="nb">ยอดขายทั้งปี</span><wbr><span class="nb">ผ่านเป้าในเดือนธันวาคม</span></h2>
-      <p class="sp-lead"><span class="nb">ตัวอย่าง Dashboard จาก Power BI</span> <span class="nb">ที่เปิดดูได้ใน Dynamics 365 Sales</span></p>
+      <h2><span class="nb">Lead เข้ามาเดือนละเท่าไร</span> <span class="nb">มาจากช่องทางไหน</span></h2>
+      <p class="sp-lead"><span class="nb">ตัวอย่าง Dashboard</span> <span class="nb">จากกราฟมาตรฐาน</span><wbr><span class="nb">ของ Dynamics 365 Sales</span></p>
     </div>
-    <div class="mat rv yr" style="--d:.1s"><div class="yr-board has-deal" style="--end:11.07" role="group" aria-label="ตัวอย่าง Dashboard ยอดขายทั้งปี">
-      <div class="yr-top"><b>ยอดขายสะสม</b><ul><li><i></i>ปีนี้</li><li><i class="was"></i>ปีก่อน</li></ul></div>
-      <div class="yr-now">
-        <p><span class="yr-lab">ยอดขาย</span> <span data-yr="span">ม.ค. ถึง ธ.ค.</span></p>
-        <p class="yr-sum"><b data-yr="sum">28.3</b> <span class="yr-unit">ล้านบาท</span></p>
-        <p class="yr-rate"><span><b data-yr="rate">107%</b> <span class="yr-of">ของเป้า</span></span> <span><b data-yr="grow">+32%</b> <span class="yr-vs">จากปีก่อน</span></span></p>
-      </div>
-      <div class="yr-time" style="--x:95.83;--y:11.07;--y2:32.70" role="slider" tabindex="0" aria-label="เลือกเดือนเพื่อดูยอดขายสะสม" aria-valuemin="1" aria-valuemax="12" aria-valuenow="12" aria-valuetext="ม.ค. ถึง ธ.ค. 28.3 ล้านบาท 107%">
-        <div class="yr-plot">
-          <svg class="yr-was" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 96.64C83.3 95.29 116.7 94.05 150 92.60C183.3 91.15 216.7 89.34 250 87.89C283.3 86.44 316.7 85.39 350 83.85C383.3 82.31 416.7 80.26 450 78.47C483.3 76.67 516.7 74.88 550 73.08C583.3 71.29 616.7 69.60 650 67.70C683.3 65.80 716.7 63.77 750 61.64C783.3 59.52 816.7 57.16 850 54.91C883.3 52.67 916.7 50.53 950 48.18C983.3 45.83 1016.7 43.35 1050 40.78C1083.3 38.21 1116.7 35.40 1150 32.70"/></svg>
-          <svg class="yr-rest" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 97.48C83.3 96.44 116.7 95.56 150 94.34C183.3 93.12 216.7 91.32 250 89.94C283.3 88.55 316.7 87.50 350 86.01C383.3 84.52 416.7 82.71 450 80.82C483.3 78.92 516.7 76.72 550 74.53C583.3 72.33 616.7 70.06 650 67.61C683.3 65.16 716.7 62.52 750 59.75C783.3 56.98 816.7 54.04 850 50.94C883.3 47.85 916.7 44.59 950 41.13C983.3 37.67 1016.7 34.75 1050 30.09C1083.3 25.44 1116.7 17.41 1150 11.07"/></svg>
-          <svg class="yr-on" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><linearGradient id="yr-fill" x2="0" y2="1"><stop stop-color="#23985A" stop-opacity=".3"/><stop offset="1" stop-color="#23985A" stop-opacity=".03"/></linearGradient><path fill="url(#yr-fill)" d="M50 97.48C83.3 96.44 116.7 95.56 150 94.34C183.3 93.12 216.7 91.32 250 89.94C283.3 88.55 316.7 87.50 350 86.01C383.3 84.52 416.7 82.71 450 80.82C483.3 78.92 516.7 76.72 550 74.53C583.3 72.33 616.7 70.06 650 67.61C683.3 65.16 716.7 62.52 750 59.75C783.3 56.98 816.7 54.04 850 50.94C883.3 47.85 916.7 44.59 950 41.13C983.3 37.67 1016.7 34.75 1050 30.09C1083.3 25.44 1116.7 17.41 1150 11.07V100H50Z"/><path d="M50 97.48C83.3 96.44 116.7 95.56 150 94.34C183.3 93.12 216.7 91.32 250 89.94C283.3 88.55 316.7 87.50 350 86.01C383.3 84.52 416.7 82.71 450 80.82C483.3 78.92 516.7 76.72 550 74.53C583.3 72.33 616.7 70.06 650 67.61C683.3 65.16 716.7 62.52 750 59.75C783.3 56.98 816.7 54.04 850 50.94C883.3 47.85 916.7 44.59 950 41.13C983.3 37.67 1016.7 34.75 1050 30.09C1083.3 25.44 1116.7 17.41 1150 11.07"/></svg>
-          <p class="yr-goal hit"><span class="yr-aim">เป้าทั้งปี</span> <b data-yr="goal">26.5</b> <span class="yr-unit">ล้านบาท</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10"/></svg></p>
-          <span class="yr-half" aria-hidden="true">50%</span>
-          <i class="yr-line" aria-hidden="true"></i><i class="yr-dot was" aria-hidden="true"></i><i class="yr-dot" aria-hidden="true"></i>
+    <div class="mat rv ld" style="--d:.1s"><div class="ld-board" data-src="all" role="group" aria-label="ตัวอย่าง Dashboard ของ Lead">
+      <div class="ld-rate" role="group" aria-label="Lead Generation Rate: Lead ใหม่รายเดือน ส.ค. ถึง ธ.ค.">
+        <h3>Lead Generation Rate</h3>
+        <div class="ld-now"><b data-ld="now">96</b><p><span class="ld-new"><span class="nb">Lead ใหม่</span><wbr><span class="nb">ในเดือนธันวาคม</span></span><br><span class="ld-up"><b data-ld="up">+66%</b> <span class="ld-vs nb">จากเดือนพฤศจิกายน</span></span></p></div>
+        <div class="ld-plot">
+          <div class="ld-axis" aria-hidden="true"><span style="--v:0">0</span><span style="--v:0.2">20</span><span style="--v:0.4">40</span><span style="--v:0.6">60</span><span style="--v:0.8">80</span><span style="--v:1">100</span></div>
+          <div class="ld-area" style="--x:90;--y:0.04">
+            <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><linearGradient id="ld-fill" x2="0" y2="1"><stop stop-opacity=".28"/><stop offset="1" stop-opacity=".02"/></linearGradient><path fill="url(#ld-fill)" d="M100 82L300 76L500 63L700 42L900 4V100H100Z"/><path d="M100 82L300 76L500 63L700 42L900 4"/></svg>
+            <span class="ld-pt" style="--i:0;--v:0.18"><b>18</b></span><span class="ld-pt" style="--i:1;--v:0.24"><b>24</b></span><span class="ld-pt" style="--i:2;--v:0.37"><b>37</b></span><span class="ld-pt" style="--i:3;--v:0.58"><b>58</b></span><span class="ld-pt" style="--i:4;--v:0.96"><b>96</b></span>
+            <i class="ld-tip" aria-hidden="true"></i>
+          </div>
+          <div class="ld-months" aria-hidden="true"><span>ส.ค.</span><span>ก.ย.</span><span>ต.ค.</span><span>พ.ย.</span><span>ธ.ค.</span></div>
         </div>
-        <p class="yr-each">ยอดแต่ละเดือน</p>
-        <div class="yr-cols" aria-hidden="true"><i class="on" style="--h:13.2"></i><i class="on" style="--h:16.5"></i><i class="on" style="--h:23.1"></i><i class="on" style="--h:20.7"></i><i class="on" style="--h:27.3"></i><i class="on" style="--h:33.1"></i><i class="on" style="--h:36.4"></i><i class="on" style="--h:41.3"></i><i class="on" style="--h:46.3"></i><i class="on" style="--h:51.6"></i><i class="on" style="--h:58"></i><i class="on" style="--h:100"></i></div>
-        <div class="yr-months" aria-hidden="true"><span>ม.ค.</span><span>ก.พ.</span><span>มี.ค.</span><span>เม.ย.</span><span>พ.ค.</span><span>มิ.ย.</span><span>ก.ค.</span><span>ส.ค.</span><span>ก.ย.</span><span>ต.ค.</span><span>พ.ย.</span><span class="on">ธ.ค.</span></div>
-        <div class="pc-deal yr-deal" role="img" aria-label="งานเฟอร์นิเจอร์สำนักงาน 3.2 ล้านบาท ปิดในเดือนธันวาคม"><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้านบาท</bdi></div>
       </div>
-      <div class="yr-areas" role="group" aria-label="เขตการขาย">
-        <button type="button" data-area="all" aria-pressed="true"><span>ทุกเขต</span><b>107%</b><i style="--v:107"></i><small>28.3 จาก 26.5 ล้านบาท</small></button>
-        <button type="button" data-area="bkk" aria-pressed="false"><span>กรุงเทพและปริมณฑล</span><b>114%</b><i style="--v:114"></i><small>14.8 จาก 13.0 ล้านบาท</small></button>
-        <button type="button" data-area="east" aria-pressed="false"><span>ภาคตะวันออก</span><b>90%</b><i style="--v:90"></i><small>7.8 จาก 8.7 ล้านบาท</small></button>
-        <button type="button" data-area="north" aria-pressed="false"><span>ภาคเหนือ</span><b>118%</b><i style="--v:118"></i><small>5.7 จาก 4.8 ล้านบาท</small></button>
+      <div class="ld-side">
+        <div>
+          <h3>Leads by Source</h3>
+          <div class="ld-src" role="group" aria-label="เลือกช่องทางเพื่อกรองกราฟ">
+            <button type="button" data-src="all" aria-pressed="true"><span>ทุกช่องทาง</span><i><u data-part="web" style="--w:104"></u><u data-part="ref" style="--w:52"></u><u data-part="fair" style="--w:49"></u><u data-part="partner" style="--w:28"></u></i><b>233</b></button>
+            <button type="button" data-src="web" aria-pressed="false"><span>เว็บไซต์</span><i><u style="--w:104"></u></i><b>104</b></button>
+            <button type="button" data-src="ref" aria-pressed="false"><span>ลูกค้าแนะนำ</span><i><u style="--w:52"></u></i><b>52</b></button>
+            <button type="button" data-src="fair" aria-pressed="false"><span>งานแสดงสินค้า</span><i><u style="--w:49"></u></i><b>49</b></button>
+            <button type="button" data-src="partner" aria-pressed="false"><span>คู่ค้า</span><i><u style="--w:28"></u></i><b>28</b></button>
+          </div>
+        </div>
+        <div>
+          <h3>Leads by Rating</h3>
+          <div class="ld-mix">
+            <svg viewBox="-32 -32 64 64" aria-hidden="true"><circle class="hot" pathLength="100" r="16" style="--part:26.61;--from:0.00"/><circle class="warm" pathLength="100" r="16" style="--part:43.35;--from:26.61"/><circle class="cold" pathLength="100" r="16" style="--part:30.04;--from:69.96"/></svg>
+            <ul><li><i class="hot"></i>Hot <b data-ld="hot">62</b></li><li><i class="warm"></i>Warm <b data-ld="warm">101</b></li><li><i class="cold"></i>Cold <b data-ld="cold">70</b></li></ul>
+          </div>
+        </div>
       </div>
     </div></div>
   </div>
@@ -2266,117 +2263,80 @@
     me.disconnect(); dash.classList.add('drawn');
     dash.querySelectorAll('[data-pct], [data-stage]').forEach((n) => { const v = reels.get(n)?.text ?? n.textContent; roll(n, v, zero(v), 150); });
   }, { threshold: .5 }).observe(dash);
-  // ── Dashboard ทั้งปี: เส้นอ่านถึงเดือนไหน (pos 0 = ม.ค. 11 = ธ.ค.) ยอด แท่ง และจุดก็อยู่ที่เดือนนั้น ──
-  // ตัวเลขสมมติ หน่วยล้านบาท ทุกเขต = ผลรวมสามเขต · งาน 3.2 ล้านของ #sales-follow อยู่ในเดือน ธ.ค. ของภาคตะวันออก
-  // ภาพสุดท้ายเขียนไว้ใน HTML แล้ว (ปิด JS หรือพิมพ์ก็ครบ) แก้ตัวเลขที่นี่ต้องแก้เส้น แท่ง และช่องเขตใน HTML ด้วย
-  const yr = document.querySelector('.yr-board'), yt = yr.querySelector('.yr-time'), Y = (k) => yr.querySelector('[data-yr="' + k + '"]');
-  const AREAS = {
-    bkk: { goal: 13, was: 11.6, m: [.45, .6, .8, .7, .9, 1.2, 1.3, 1.5, 1.7, 1.7, 1.9, 2.05] },
-    east: { goal: 8.7, was: 6.2, m: [.15, .2, .3, .25, .35, .4, .4, .5, .5, .72, .85, 3.2], deal: true },
-    north: { goal: 4.8, was: 3.6, m: [.2, .2, .3, .3, .4, .4, .5, .5, .6, .7, .76, .8] },
+  // ── Dashboard ของ Lead: กราฟมาตรฐานสามตัว กดช่องทางแล้วทุกกราฟกรองตาม ──
+  // ตัวเลขสมมติ: n = Lead ใหม่รายเดือน ส.ค. ถึง ธ.ค. · rate = Hot, Warm, Cold · top = ค่าบนสุดของแกน (หาร 5 ลงตัว) · all = ผลรวมสี่ช่องทาง
+  // ภาพสุดท้ายของ all เขียนไว้ใน HTML แล้ว (ปิด JS หรือพิมพ์ก็ครบ) แก้ตัวเลขที่นี่ต้องแก้ใน HTML ด้วย
+  const LEADS = {
+    all: { top: 100, n: [18, 24, 37, 58, 96], rate: [62, 101, 70] },
+    web: { top: 50, n: [8, 11, 17, 26, 42], rate: [19, 47, 38] },
+    ref: { top: 20, n: [5, 7, 9, 13, 18], rate: [24, 20, 8] },
+    fair: { top: 30, n: [2, 3, 6, 12, 26], rate: [10, 21, 18] },
+    partner: { top: 10, n: [3, 3, 5, 7, 10], rate: [9, 13, 6] },
   };
-  AREAS.all = { goal: 26.5, was: 21.4, m: AREAS.bkk.m.map((v, i) => v + AREAS.east.m[i] + AREAS.north.m[i]), deal: true };
-  const PACE = [.05, .11, .18, .24, .32, .4, .48, .57, .67, .77, .88, 1];   // ปีก่อนเดินถึงไหนเมื่อสิ้นเดือน
-  for (const a of Object.values(AREAS)) {
-    let sum = 0; a.sum = a.m.map((v) => sum += v);
-    a.line = [a.sum.map((v) => v / a.goal * 100), PACE.map((p) => p * a.was / a.goal * 100)];   // เส้นคิดเป็น % ของเป้า ทุกเขตจึงใช้แกนเดียวกัน
-    a.h = a.m.map((v) => v / Math.max(...a.m) * 100);
-  }
-  const up = (p) => 100 - p / 1.2, months = [...yr.querySelectorAll('.yr-months span')], bars = [...yr.querySelectorAll('.yr-cols i')], aim = yr.querySelector('.yr-goal'), spot = yr.querySelector('.yr-dot:not(.was)');
-  // เส้นโค้งผ่านทุกเดือนพอดีและไม่ย้อนลง (monotone cubic)
-  const lean = (v) => v.map((y, i) => { const a = y - v[i - 1], b = v[i + 1] - y; return i === 0 ? b : i === 11 ? a : a * b <= 0 ? 0 : 2 * a * b / (a + b); });
-  const trace = (v, s) => 'M50 ' + up(v[0]) + v.slice(1).map((p, i) => 'C' + [i * 100 + 83.3, up(v[i] + s[i] / 3), i * 100 + 116.7, up(p - s[i + 1] / 3), i * 100 + 150, up(p)].join(' ')).join('');
-  const at = (v, s, p) => { const i = Math.min(10, Math.floor(p)), t = p - i, u = 1 - t; return u * u * (1 + 2 * t) * v[i] + t * u * u * s[i] + t * t * (3 - 2 * t) * v[i + 1] - t * t * u * s[i + 1]; };
-  let area = 'all', pos = 11, month = 11, seen = AREAS.all.line, tilt = seen.map(lean), turn = 0, played = true;
+  const ld = document.querySelector('.ld-board'), ldArea = ld.querySelector('.ld-area'), marks = [...ld.querySelectorAll('.ld-pt')], fig = (k) => ld.querySelector('[data-ld="' + k + '"]');
+  let rise = LEADS.all.n.map((v) => v / 100), turn = 0;
   const draw = () => {
-    tilt = seen.map(lean);
-    const [now, was] = seen.map((v, i) => trace(v, tilt[i]));
-    yr.querySelector('.yr-was path').setAttribute('d', was);
-    yr.querySelectorAll('.yr-rest path, .yr-on path:not([fill])').forEach((p) => p.setAttribute('d', now));
-    yr.querySelector('.yr-on path[fill]').setAttribute('d', now + 'V100H50Z');
-    yr.style.setProperty('--end', up(seen[0][11]));
+    const d = 'M' + rise.map((v, i) => (100 + 200 * i) + ' ' + (1 - v) * 100).join('L');
+    ldArea.querySelector('path[fill]').setAttribute('d', d + 'V100H100Z'); ldArea.querySelector('path:not([fill])').setAttribute('d', d);
+    marks.forEach((m, i) => m.style.setProperty('--v', rise[i]));
   };
-  const place = (p) => {
-    pos = p;
-    const v = at(seen[0], tilt[0], p), hit = v > 99.99, was = aim.classList.contains('hit');
-    yt.style.setProperty('--x', (p + .5) / 12 * 100); yt.style.setProperty('--y', up(v)); yt.style.setProperty('--y2', up(at(seen[1], tilt[1], p)));
-    bars.forEach((b, i) => b.classList.toggle('on', i <= p + .5));
-    aim.classList.toggle('hit', hit);
-    if (hit && !was) ink(aim.querySelector('.ic path'));
+  // ปลายเส้นอยู่ที่เดือน p (0 ถึง 4 มีเศษได้) จุดที่ผ่านแล้วจึงขึ้น
+  const reach = (p) => {
+    const i = Math.min(3, Math.floor(p)), v = rise[i] + (rise[i + 1] - rise[i]) * (p - i);
+    ldArea.style.setProperty('--x', 10 + p * 20); ldArea.style.setProperty('--y', 1 - v);
+    marks.forEach((m, k) => m.classList.toggle('on', k <= p + .001));
   };
-  // เลื่อนค่าหนึ่งครั้ง: เรียกใหม่ก่อนจบ = งานเก่าหยุด
-  const ease = (t) => 1 - (1 - t) ** 3;
+  // เรียกใหม่ก่อนจบ = งานเก่าหยุด
   const run = (ms, step, end) => {
     const me = ++turn, t0 = performance.now();
     if (reducePageMotion.matches) { step(1); end?.(); return; }
-    const tick = (t) => { if (me !== turn) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); step(ease(k)); if (k < 1) requestAnimationFrame(tick); else end?.(); };
+    const tick = (t) => { if (me !== turn) return; const k = Math.min(1, Math.max(0, (t - t0) / ms)); step(1 - (1 - k) ** 3); if (k < 1) requestAnimationFrame(tick); else end?.(); };
     requestAnimationFrame(tick);
   };
-  const say = () => {
-    const n = (i) => months[i].textContent, a = AREAS[area], text = month ? n(0) + (document.documentElement.lang === 'en' ? ' to ' : ' ถึง ') + n(month) : n(0);
-    Y('span').textContent = text;
-    yt.setAttribute('aria-valuenow', month + 1);
-    yt.setAttribute('aria-valuetext', text + ' ' + a.sum[month].toFixed(1) + ' ' + yr.querySelector('.yr-unit').textContent + ' ' + Math.round(a.line[0][month]) + '%');
-  };
-  const read = (m, ms = 500) => {
-    const a = AREAS[area], sum = a.sum[m].toFixed(1), rate = Math.round(a.line[0][m]) + '%', more = Math.round((a.line[0][m] / a.line[1][m] - 1) * 100);
-    month = m; say();
-    roll(Y('sum'), sum, undefined, 0, ms); roll(Y('rate'), rate, undefined, 0, ms); roll(Y('grow'), (more < 0 ? '−' : '+') + Math.abs(more) + '%', undefined, 0, ms);
-    months.forEach((x, i) => x.classList.toggle('on', i === m));
-  };
-  const deal = () => yr.classList.toggle('has-deal', month === 11 && !!AREAS[area].deal);
-  const visit = (m, ms = 260) => {
-    if (m === month && !yr.matches('.yr-run')) return;
-    yr.classList.remove('yr-wait', 'yr-run'); played = true; read(m); deal();
-    const from = pos; run(ms, (k) => place(from + (m - from) * k));
-  };
-  // เมาส์ชี้ = อ่านเดือนนั้น · นิ้วแตะหรือลากไปด้านข้าง (เลื่อนหน้าผ่านกราฟต้องไม่เปลี่ยนเดือน)
-  let downX = 0;
-  yt.addEventListener('pointerdown', (e) => { downX = e.clientX; });
-  yt.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' ? played : Math.abs(e.clientX - downX) > 8) pointed(e); });
-  yt.addEventListener('click', (e) => pointed(e));
-  const pointed = (e) => { const b = yt.getBoundingClientRect(); visit(Math.max(0, Math.min(11, Math.floor((e.clientX - b.left) / b.width * 12)))); };
-  yt.addEventListener('pointerleave', (e) => { if (played && e.pointerType === 'mouse') visit(11, 600); });
-  yt.addEventListener('keydown', (e) => {
-    const m = { ArrowLeft: month - 1, ArrowDown: month - 1, ArrowRight: month + 1, ArrowUp: month + 1, Home: 0, End: 11 }[e.key];
-    if (m === undefined) return;
-    e.preventDefault(); visit(Math.max(0, Math.min(11, m)));
-  });
-  yr.querySelectorAll('[data-area]').forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.area === area) return;
-    const old = yr.querySelector('[aria-pressed="true"]'), swapTo = () => { old.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-pressed', 'true'); };
-    if (old.offsetTop === b.offsetTop) slideTab(old, b, swapTo); else swapTo();
-    yr.classList.remove('yr-wait', 'yr-run'); played = true;
-    area = b.dataset.area;
-    const a = AREAS[area], from = seen, start = pos;
-    a.h.forEach((h, i) => bars[i].style.setProperty('--h', h));
-    roll(Y('goal'), a.goal.toFixed(1)); read(11, 900); deal();
-    run(900, (k) => { seen = from.map((v, n) => v.map((y, i) => y + (a.line[n][i] - y) * k)); draw(); place(start + (11 - start) * k); });
-    ga('dashboard_area', { area });
+  const ups = (n) => '+' + Math.round((n[4] / n[3] - 1) * 100) + '%';
+  ld.querySelectorAll('.ld-src button').forEach((b) => b.addEventListener('click', () => {
+    const key = b.dataset.src, a = LEADS[key], from = rise, all = a.rate.reduce((x, y) => x + y);
+    if (key === ld.dataset.src) return;
+    ld.querySelectorAll('.ld-src button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    ld.classList.remove('ld-wait', 'ld-run', 'ld-go'); ld.dataset.src = key;
+    roll(fig('now'), String(a.n[4])); roll(fig('up'), ups(a.n));
+    marks.forEach((m, i) => roll(m.firstChild, String(a.n[i])));
+    ld.querySelectorAll('.ld-axis span').forEach((s, i) => { s.textContent = a.top * i / 5; });
+    let sum = 0;
+    ['hot', 'warm', 'cold'].forEach((k, i) => {
+      const c = ld.querySelector('circle.' + k);
+      c.style.setProperty('--part', a.rate[i] / all * 100); c.style.setProperty('--from', sum / all * 100); sum += a.rate[i];
+      roll(fig(k), String(a.rate[i]));
+    });
+    run(900, (k) => { rise = from.map((v, i) => v + (a.n[i] / a.top - v) * k); draw(); reach(4); });
+    ga('lead_source', { source: key });
   }));
-  // เห็นครั้งแรก: เส้นไต่ถึง พ.ย. แล้วหยุดใต้เป้า การ์ดงาน 3.2 ล้านลงมา เส้นจึงพุ่งผ่านเป้าไปหา
+  // เห็นครั้งแรก: เส้นไต่ผ่านทีละเดือน ตัวเลขใหญ่กลิ้งตามเดือนที่ผ่าน พักที่ พ.ย. แล้วพุ่งขึ้น ธ.ค.
   if (!reducePageMotion.matches) {
-    played = false; yr.classList.add('yr-wait');
+    ld.classList.add('ld-wait');
     new IntersectionObserver((es, me) => {
       if (!es.some((e) => e.isIntersecting)) return;
       me.disconnect();
-      if (!yr.matches('.yr-wait')) return;
-      place(0); yr.classList.remove('has-deal'); yr.classList.replace('yr-wait', 'yr-run');
-      for (const k of ['sum', 'rate', 'grow']) { const n = Y(k); n.textContent = zero(n.textContent); }
-      read(10, 1500);
-      run(1500, (k) => place(10 * k), () => {
-        yr.classList.add('has-deal');
+      if (!ld.matches('.ld-wait')) return;
+      reach(0); ld.classList.replace('ld-wait', 'ld-run');
+      ld.querySelectorAll('.ld-src b, .ld-mix b').forEach((n) => roll(n, n.textContent, zero(n.textContent)));
+      const { n } = LEADS.all;
+      fig('now').textContent = n[0]; fig('up').textContent = '+00%';
+      let at = 0;
+      const climb = (p) => { reach(p); if (Math.floor(p + .001) > at) { at = Math.floor(p + .001); roll(fig('now'), String(n[at]), undefined, 0, 450); } };
+      run(1300, (k) => climb(3 * k), () => {
         const now = turn;
         setTimeout(() => {
           if (now !== turn) return;
-          read(11, 800);
-          run(800, (k) => place(10 + k), () => {
-            yr.classList.remove('yr-run'); played = true;
-            spot.animate([{ transform: 'none', opacity: .5 }, { transform: 'scale(3.4)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.2,.75,.2,1)', pseudoElement: '::after' });
+          ld.classList.add('ld-go');
+          roll(fig('now'), String(n[4]), undefined, 0, 800); roll(fig('up'), ups(n), undefined, 0, 800); at = 4;
+          run(750, (k) => climb(3 + k), () => {
+            ld.classList.remove('ld-run', 'ld-go');
+            ldArea.querySelector('.ld-tip').animate([{ transform: 'none', opacity: .5 }, { transform: 'scale(3.6)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.2,.75,.2,1)', pseudoElement: '::after' });
           });
-        }, 520);
+        }, 220);
       });
-    }, { threshold: .6 }).observe(yt);
+    }, { threshold: .7 }).observe(ldArea);
   }
 
   const kpi = document.querySelector('.kpi');
@@ -2457,26 +2417,20 @@
     ['.ff-plot dl > div:nth-child(3) > dt', 'Propose'],
     ['.ff-plot dl > div:nth-child(4) > dt', 'Close'],
     ['.ff-quiet > p', 'No contact in over 14 days'],
-    ['#sales-year h2', '<span class="nb">The year passes its target</span><wbr> <span class="nb">in December</span>'],
-    ['#sales-year .sp-lead', '<span class="nb">A sample Power BI dashboard</span> <span class="nb">you can open in Dynamics 365 Sales</span>'],
-    ['.yr-top > b', 'Sales to date'],
-    ['.yr-top li:nth-child(1)', '<i></i>This year'],
-    ['.yr-top li:nth-child(2)', '<i class="was"></i>Last year'],
-    ['.yr-lab', 'Sales'],
-    ['.yr-unit', 'million baht'],
-    ['.yr-of', 'of target'],
-    ['.yr-vs', 'vs last year'],
-    ['.yr-aim', 'Target'],
-    ['.yr-each', 'Each month'],
-    ['.yr-deal > bdi', 'million baht'],
-    ['[data-area="all"] > span', 'All territories'],
-    ['[data-area="bkk"] > span', 'Greater Bangkok'],
-    ['[data-area="east"] > span', 'East'],
-    ['[data-area="north"] > span', 'North'],
-    ['[data-area="all"] > small', '28.3 of 26.5 million baht'],
-    ['[data-area="bkk"] > small', '14.8 of 13.0 million baht'],
-    ['[data-area="east"] > small', '7.8 of 8.7 million baht'],
-    ['[data-area="north"] > small', '5.7 of 4.8 million baht'],
+    ['#sales-leads h2', '<span class="nb">How many leads come in,</span> <span class="nb">and from where</span>'],
+    ['#sales-leads .sp-lead', '<span class="nb">A sample dashboard of the standard charts</span> <span class="nb">in Dynamics 365 Sales</span>'],
+    ['.ld-new', 'new leads in December'],
+    ['.ld-vs', 'on November'],
+    ['.ld-months span:nth-child(1)', 'Aug'],
+    ['.ld-months span:nth-child(2)', 'Sep'],
+    ['.ld-months span:nth-child(3)', 'Oct'],
+    ['.ld-months span:nth-child(4)', 'Nov'],
+    ['.ld-months span:nth-child(5)', 'Dec'],
+    ['.ld-src [data-src="all"] > span', 'All sources'],
+    ['.ld-src [data-src="web"] > span', 'Website'],
+    ['.ld-src [data-src="ref"] > span', 'Referral'],
+    ['.ld-src [data-src="fair"] > span', 'Trade show'],
+    ['.ld-src [data-src="partner"] > span', 'Partner'],
     ['#sales-thailand .sp-lead', '<span class="nb">Thai-language quotations</span> <span class="nb">from Dynamics 365 Sales</span>'],
     ['#sales-thailand li:nth-child(1)', '<span class="nb">Value added tax</span>'],
     ['#sales-thailand li:nth-child(2)', '<span class="nb">Tax ID</span><wbr> <span class="nb">and branch</span>'],
@@ -2524,10 +2478,9 @@
     ['.ff-stop[data-stop="5"] > .ff-pic', 'aria-label', 'The customer agrees the price; the 3.2 million baht furniture deal moves to Close'],
     ['.ff-stop[data-stop="6"] > .ff-pic', 'aria-label', 'The quotation lines carry over to a 3,200,000 baht order; the customer has confirmed'],
     ['.ff-dash', 'aria-label', 'Sample sales manager dashboard'],
-    ['.yr-board', 'aria-label', 'Sample dashboard of the year\'s sales'],
-    ['.yr-time', 'aria-label', 'Choose a month to see sales to date'],
-    ['.yr-deal', 'aria-label', 'Office furniture deal worth 3.2 million baht, closed in December'],
-    ['.yr-areas', 'aria-label', 'Sales territories'],
+    ['.ld-board', 'aria-label', 'Sample lead dashboard'],
+    ['.ld-rate', 'aria-label', 'Lead Generation Rate: new leads by month, August to December'],
+    ['.ld-src', 'aria-label', 'Choose a source to filter the charts'],
     ['#sales-thailand .mat', 'aria-label', 'Sample quotation in Thai'],
     ['#contact .line-qr img', 'alt', 'QR code to add LINE ID 0841487480'],
     ['.footer-menu', 'aria-label', 'Footer menu'],
@@ -2552,8 +2505,6 @@
     tog.setAttribute('aria-label', menuLabel(folded()));
     $('[data-day]').textContent = stops[dash.dataset.at - 1].querySelector('time').textContent;
     roll($('[data-quiet]'), quiet(Number(dash.dataset.at)));
-    months.forEach((m, i) => { m.textContent = new Date(2026, i, 1).toLocaleDateString(lang, { month: 'short' }); });
-    say();
     markLang(lang, tap);
     try { localStorage.setItem('site_lang', lang); } catch {}
   };
