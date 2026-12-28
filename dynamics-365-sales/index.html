@@ -1113,7 +1113,7 @@
   /* ---- one deal down the page, the dashboard beside it ---- */
   #sales-follow { background: var(--sales-ice); --ui-line: #CBDAEA; }
   #sales-thailand { background: var(--sales-ice); }
-  .sp .ff-this { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 1.15rem; font-weight: 500; color: var(--sales-ink); }
+  .sp .ff-this { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 1.125rem; font-weight: 500; color: var(--sales-ink); }
   .ff { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 72px; margin-top: 24px; }
   .ff-stops { position: relative; margin: 0; padding: 0 0 0 46px; list-style: none; }
   .ff-stops::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: #B9CDE3; }
@@ -1125,8 +1125,8 @@
   /* room for the dashboard to stay put through the last stop */
   .ff-stop { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 56vh; padding: 28px 0; }
   @media print { .ff-stop { break-inside: avoid; } }   /* a step never splits across two sheets */
-  .ff-stop time { font-weight: 500; font-size: 1.05rem; color: var(--sales-navy-mid); font-variant-numeric: tabular-nums; }
-  .ff-stop h3 { margin: 2px 0 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 2.35rem; line-height: 1.3; letter-spacing: -.01em; color: var(--sales-ink); }
+  .ff-stop time { font-weight: 500; font-size: 1rem; color: var(--sales-navy-mid); font-variant-numeric: tabular-nums; }
+  .ff-stop h3 { margin: 6px 0 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.75rem; line-height: 1.35; letter-spacing: -.01em; color: var(--sales-ink); }
   /* one picture a stop. amber is the page's only warm colour: days without contact, and the bell that counts them */
   .ff-pic { position: relative; max-width: 480px; margin-top: 26px; color: var(--sales-ink); }
   .ff-pic :is(b, em, i) { font-style: normal; }
@@ -1134,19 +1134,19 @@
   :is(.ff-pic, .pc-deal) .ic { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .gd { display: block; flex: none; width: 46px; height: 36px; }
   .pc-say { display: flex; align-items: flex-end; gap: 14px; }
-  .pc-face { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--sales-navy-mid); color: #fff; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.8rem; line-height: 1; }
+  .pc-face { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--sales-navy-mid); color: #fff; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.75rem; line-height: 1; }
   .sp .pc-say p { padding: 18px 26px; border-radius: 28px 28px 28px 6px; background: #fff; font-weight: 500; font-size: 1.5rem; line-height: 1.4; color: var(--sales-ink); }
   .pc-down { display: block; margin: 12px 0 12px 21px; color: var(--sales-navy-mid); }
   .pc-lead { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; }
   .pc-lead > .ic { width: 34px; height: 34px; box-sizing: content-box; padding: 15px; border-radius: 14px; background: var(--sales-navy-mid); color: #fff; }
-  .pc-lead b { display: block; font-size: 1.35rem; line-height: 1.4; }
-  .pc-lead span { display: block; color: var(--ui-muted); font-size: 1.05rem; line-height: 1.5; }
+  .pc-lead b { display: block; font-size: 1.25rem; line-height: 1.4; }
+  .pc-lead span { display: block; color: var(--ui-muted); font-size: 1rem; line-height: 1.5; }
   /* the sales board: four lanes, white blocks for the other deals, this deal as the one navy card */
   .pc-asks { padding: 6px 24px; border-radius: 16px; background: #fff; }
-  .pc-ask { display: grid; grid-template-columns: 7.2em minmax(0, 1fr) auto; gap: 0 14px; align-items: center; min-height: 62px; font-size: 1.05rem; line-height: 1.4; }
+  .pc-ask { display: grid; grid-template-columns: 7.2em minmax(0, 1fr) auto; gap: 0 14px; align-items: center; min-height: 62px; font-size: 1rem; line-height: 1.4; }
   .pc-ask + .pc-ask { border-top: 1px solid #E4ECF5; }
   .pc-ask span { color: var(--ui-muted); }
-  .pc-ask b { font-size: 1.2rem; }
+  .pc-ask b { font-size: 1.25rem; }
   .pc-ask b span { color: inherit; }
   .pc-ask .ic { width: 18px; height: 18px; box-sizing: content-box; padding: 5px; border-radius: 50%; background: var(--sales-navy-mid); color: #fff; stroke-width: 3; }
   .pc-lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -1158,7 +1158,7 @@
   :is(.pc-lanes, .ff-plot dl) > :nth-child(4) { --st: var(--st4); }
   .pc-lanes > :first-child { border-radius: 16px 0 0 16px; }
   .pc-lanes > :last-child { border-radius: 0 16px 16px 0; }
-  .pc-lanes > div > em { display: block; margin: 0 -6px 8px; text-align: center; white-space: nowrap; font-size: 1.02rem; line-height: 1.5; color: #3B4C63; }
+  .pc-lanes > div > em { display: block; margin: 0 -6px 8px; text-align: center; white-space: nowrap; font-size: 1rem; line-height: 1.5; color: #3B4C63; }
   .pc-lanes .on > em { font-weight: 600; color: var(--sales-ink); }
   .pc-lanes i { display: block; height: 34px; margin-top: 8px; border-radius: 7px; background: #fff; }
   .pc-deal { padding: 6px 6px 9px; border-radius: 14px; background: var(--sales-navy); color: #fff; text-align: center; font-weight: 500; line-height: 1.3; box-shadow: 0 18px 30px -14px rgba(11,27,51,.65); }
@@ -1172,47 +1172,49 @@
   .pc-deal u .ic { width: 30px; height: 30px; stroke-width: 3; }
   .pc-say + .pc-lanes { margin-top: 34px; }
   .pc-paper { padding: 24px 26px 22px; border-radius: 4px; background: #fff; box-shadow: 0 22px 44px -24px rgba(11,27,51,.5); }
-  .pc-paper > b { display: block; font-size: 1.35rem; line-height: 1.4; }
+  .pc-paper > b { display: block; font-size: 1.25rem; line-height: 1.4; }
   .pc-paper > p { margin: 2px 0 16px; font-size: 1rem; line-height: 1.5; color: var(--ui-muted); }
   .pc-paper small { font-size: 1rem; font-weight: 600; }
   .is-sent .pc-paper { width: 400px; max-width: 100%; box-sizing: border-box; }
   .ff-pic.is-sent { width: fit-content; }
-  .pc-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid #E4ECF5; font-size: 1.05rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .pc-row { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 0 16px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid #E4ECF5; font-size: 1rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
   .pc-row > :last-child { text-align: right; white-space: nowrap; }
-  .is-sent .pc-row > span > small { display: block; font-size: .95rem; font-weight: 400; color: var(--ui-muted); }
+  .is-sent .pc-row > span > small { display: block; font-size: .9375rem; font-weight: 400; color: var(--ui-muted); }
   .pc-row.is-sum { grid-template-columns: auto minmax(0, 1fr); border-top: 2px solid var(--sales-ink); font-weight: 600; }
   .pc-row.is-sum b { font-size: 1.5rem; }
   .pc-cal { --quiet: #F7CC78; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; font-variant-numeric: tabular-nums; }
-  .pc-cal > * { display: grid; place-items: center; min-height: 52px; border-radius: 10px; font-size: 1.05rem; line-height: 1; color: #5C6E86; transition: background .25s ease, color .25s ease, box-shadow .25s ease; transition-delay: calc(var(--i, 0) * 55ms); }
-  .pc-cal .wd { min-height: 24px; color: var(--ui-muted); font-size: .95rem; }
+  .pc-cal > * { display: grid; place-items: center; min-height: 52px; border-radius: 10px; font-size: 1rem; line-height: 1; color: #5C6E86; transition: background .25s ease, color .25s ease, box-shadow .25s ease; transition-delay: calc(var(--i, 0) * 55ms); }
+  .pc-cal .wd { min-height: 24px; color: var(--ui-muted); font-size: .9375rem; }
   .pc-cal .sent { background: var(--sales-navy-mid); color: #fff; }
   .pc-cal:not(.hold) .still { background: var(--quiet); color: #3F2B00; font-weight: 500; }
   .pc-cal:not(.hold) .call { background: var(--sales-navy-mid); color: #fff; }
   .pc-cal .ic { width: 26px; height: 26px; }
   .pc-pair { display: grid; grid-template-columns: minmax(0, .78fr) auto minmax(0, 1fr); gap: 14px; align-items: center; }
   .pc-pair .pc-paper { padding: 18px 18px 16px; }
-  .pc-pair .pc-row { grid-template-columns: 38px minmax(0, 1fr); gap: 0 10px; margin-top: 9px; padding-top: 9px; }
+  .pc-pair .pc-row { grid-template-columns: 38px minmax(0, 1fr); gap: 0 10px; margin-top: 10px; padding-top: 10px; line-height: 1.5; }
   .pc-pair .gd { grid-row: span 2; width: 38px; height: 30px; }
   .pc-pair .pc-row:not(.is-sum) > :last-child { grid-column: 2; text-align: left; color: var(--ui-muted); }
   .pc-pair .pc-row.is-sum { grid-template-columns: minmax(0, 1fr); }
   .pc-pair .was { box-shadow: none; }
   .pc-pair .was > * { opacity: .6; }
+  .pc-pair .was .pc-row > :last-child { display: none; } /* quantity and total stand once, on the Order */
+  .pc-pair .was .gd { grid-row: auto; }
   .pc-pair > .ic { width: 34px; height: 34px; color: var(--sales-navy); }
   .pc-won { position: absolute; right: -14px; top: -20px; padding: 4px 18px; border-radius: 10px; background: var(--sales-navy-mid); color: #fff; font-size: 1.5rem; line-height: 1.45; rotate: 6deg; }
   /* ลูกค้ายืนยัน: ตรายางประทับลงบนใบ Order ข้างหัวเอกสาร หมึกน้ำเงิน กรอบสองชั้น */
   .pc-pair .pc-paper { position: relative; }
-  .pc-ok { position: absolute; right: 8px; top: 9px; padding: 1px 14px; border: 3px solid; border-radius: 6px; outline: 1.5px solid; outline-offset: -7px; color: var(--sales-navy-mid); font: 600 1.3rem/1.95 "Anuphan", "Segoe UI", sans-serif; rotate: -9deg; }
+  .pc-ok { position: absolute; right: 8px; top: 4px; padding: 1px 14px; border: 3px solid; border-radius: 6px; outline: 1.5px solid; outline-offset: -7px; color: var(--sales-navy-mid); font: 600 1.3rem/1.95 "Anuphan", "Segoe UI", sans-serif; rotate: -9deg; }
   html[lang="en"] .pc-ok { font-size: 1.02rem; line-height: 2.15; }
   .ff-pic .pc-fly { position: absolute; z-index: 2; right: -8px; top: -26px; width: 48px; height: 48px; fill: #fff; stroke: var(--sales-navy-mid); opacity: 0; }
   .ff-side { align-self: start; position: sticky; top: max(93px, calc(50vh - 282px)); }
   .ff-side .mat { --mat: 12px; }
   .ff-dash { padding: 24px 28px 26px; border-radius: var(--sales-r-shot); background: #fff; color: var(--sales-ink); }
   .ff-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ui-line); }
-  .ff-top b { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.15rem; }
+  .ff-top b { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.125rem; }
   .ff-top span { white-space: nowrap; color: var(--sales-navy-mid); font-weight: 500; font-variant-numeric: tabular-nums; }
   .ff-goal { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 18px; align-items: center; padding-top: 18px; }
-  .ff-pct { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 4.6rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .sp .ff-goal p { font-size: 1.1rem; line-height: 1.4; color: var(--ui-muted); }
+  .ff-pct { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 4.5rem; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .sp .ff-goal p { font-size: 1.125rem; line-height: 1.4; color: var(--ui-muted); }
   .ff-bar { position: relative; grid-column: 1 / -1; display: flex; height: 30px; margin: 36px 0 12px; border-radius: 6px; background: var(--sales-grid); }
   .ff-bar i { height: 100%; transition: width .9s var(--ease), background .4s ease; }
   .ff-bar i:first-child { border-radius: 6px 0 0 6px; }
@@ -1229,7 +1231,7 @@
   .ff-bar .f-deal .ic { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s ease .2s; }
   .ff-dash[data-at="7"] .f-deal .ic { opacity: 1; }
   /* agreed: the forecast's pale green grows by the deal · ordered: that part turns green and gets its tick */
-  .ff-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: .95rem; color: var(--ui-muted); }
+  .ff-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: .9375rem; color: var(--ui-muted); }
   .ff-legend li { display: flex; align-items: center; gap: 8px; }
   .ff-legend i { width: 12px; height: 12px; border-radius: 3px; }
   .ff-stage { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--ui-line); }
@@ -1295,34 +1297,35 @@
   .ld-side { display: grid; grid-template-rows: auto 1fr; border-left: 1px solid var(--ui-line); }
   .ld-side > div { padding: 28px 24px 20px; }
   .ld-side > div + div { border-top: 1px solid var(--ui-line); }
-  .ld-board h3 { margin: 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.15rem; line-height: 1.5; color: var(--sales-ink); }
-  .ld-now { display: flex; align-items: center; gap: 18px; margin-top: 8px; }
-  .ld-now > b { min-width: 1.15em; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 5.4rem; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-  .sp .ld-now p { font-size: 1.12rem; line-height: 1.5; font-weight: 500; }
+  .ld-board h3 { margin: 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.125rem; line-height: 1.5; color: var(--sales-ink); }
+  .ld-now { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+  .ld-now > b { min-width: 1.15em; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 4.5rem; line-height: 1.05; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .sp .ld-now p { font-size: 1.125rem; line-height: 1.5; font-weight: 500; }
   .ld-up { font-weight: 400; color: var(--ui-muted); }
   .ld-up b { font-weight: 600; color: var(--sales-ink); font-variant-numeric: tabular-nums; }
   .ld-plot { position: relative; margin: 22px 0 0; padding-left: 38px; }
   .ld-area { position: relative; height: 330px; }
   .ld-axis { position: absolute; left: 0; right: 0; top: 0; height: 330px; }
-  .ld-axis span { position: absolute; left: 0; right: 0; bottom: calc(var(--v) * 100%); height: 0; font-size: .92rem; line-height: 0; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+  .ld-axis span { position: absolute; left: 0; right: 0; bottom: calc(var(--v) * 100%); height: 0; font-size: .9375rem; line-height: 0; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
   .ld-axis span::after { content: ""; position: absolute; left: 38px; right: 0; top: 0; height: 1px; background: var(--sales-grid); }
   .ld-axis span:first-child::after { background: #B9C7D8; }
+  .ld-board:not(.dt-board) .ld-axis span:last-child:not(:first-child)::after { content: none; } /* the last figure would stand on it */
   .ld-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; clip-path: inset(-12px calc(100% - var(--x) * 1%) -2px -12px); }
   .ld-area path { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: stroke .5s ease; }
   .ld-area path[fill] { fill: url(#ld-fill); stroke: none; }
   .ld-area stop { stop-color: var(--wash, var(--line)); transition: stop-color .5s ease; }
   .ld-pt { position: absolute; left: calc(10% + var(--i) * 20%); bottom: calc(var(--v) * 100%); width: 0; height: 0; }
   .ld-pt::before, .ld-tip { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; background: var(--line); box-shadow: 0 1px 5px rgba(11,27,51,.3); transition: background .5s ease; }
-  .ld-pt b { position: absolute; right: 12px; bottom: 9px; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .ld-pt b { position: absolute; right: 12px; bottom: 9px; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 500; font-size: 1.25rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .ld-tip { left: calc(var(--x) * 1%); top: calc(var(--y) * 100%); margin: -9px 0 0 -9px; }
   .ld-tip::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: var(--line); opacity: 0; }
   .ld-months { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-top: 12px; text-align: center; font-size: 1rem; line-height: 1.5; color: var(--ui-muted); }
   .ld-months span:last-child { font-weight: 700; color: var(--sales-ink); }
   .ld-src { display: grid; gap: 2px; margin: 10px -12px 0; }
-  .ld-src button { display: grid; grid-template-columns: 104px minmax(0, 1fr) 2.1em; gap: 12px; align-items: center; min-height: 44px; padding: 4px 12px; border: 0; border-radius: 10px; background: none; color: var(--sales-ink); font: inherit; font-size: 1.02rem; line-height: 1.3; text-align: left; cursor: pointer; transition: background .2s ease; }
+  .ld-src button { display: grid; grid-template-columns: 104px minmax(0, 1fr) 2.1em; gap: 12px; align-items: center; min-height: 44px; padding: 4px 12px; border: 0; border-radius: 10px; background: none; color: var(--sales-ink); font: inherit; font-size: 1rem; line-height: 1.3; text-align: left; cursor: pointer; transition: background .2s ease; }
   .ld-src button:hover { background: #F5F9FD; }
   .ld-src button[aria-pressed="true"] { background: #E3EEF9; font-weight: 600; }
-  .ld-src b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ld-src b { text-align: right; font-weight: inherit; font-variant-numeric: tabular-nums; }
   .ld-src i { display: flex; gap: 2px; height: 16px; }
   .ld-src u { flex: none; width: calc((100% - 6px) * var(--w) / 233); border-radius: 3px; background: var(--line); }
   .ld-mix { display: flex; align-items: center; gap: 26px; margin-top: 16px; }
@@ -1331,7 +1334,7 @@
   /* Deal tracker, as Microsoft draws it: a bubble a deal, date across, probability up, value as the area, colour as the phase */
   .dt-area { --max: 96px; }
   .dt-board :is(.ld-area, .ld-axis), .wl-board :is(.ld-area, .ld-axis) { height: 304px; } /* the line under the months is the board's own: both boards stay one height */
-  .sp :is(.dt-how, .wl-key) { margin: 4px 0 -4px; text-align: center; font-size: .95rem; line-height: 1.6; color: var(--ui-muted); }
+  .sp :is(.dt-how, .wl-key) { margin: 4px 0 -4px; text-align: center; font-size: .9375rem; line-height: 1.6; color: var(--ui-muted); }
   .dt-dot { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--y) * 1%); z-index: calc(30 - var(--k) * 20); width: calc(var(--k) * var(--max)); height: calc(var(--k) * var(--max)); padding: 0; border: 0; border-radius: 50%; translate: -50% 50%; background: none; cursor: pointer; }
   .dt-dot::before { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--e); border-radius: 50%; background: var(--c); }
   /* the four phases in the colours the product draws them, read off our own screen: half-clear fill, full edge, so a crowd stays readable */
@@ -1340,12 +1343,12 @@
   .dt-dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--sales-ink); }
   .dt-months { grid-template-columns: 31fr 31fr 28fr 31fr; }
   .sp :is(.dt-months, .wl-months) span:last-child { font-weight: 400; color: inherit; }
-  .sp :is(.dt-v, .wl-v) { margin: 2px 0 0; font-size: 1.12rem; font-weight: 500; }
-  :is(.dt-v, .wl-v) b { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 2.6rem; line-height: 1.2; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .sp :is(.dt-v, .wl-v) { margin: 8px 0 0; font-size: 1.125rem; font-weight: 500; }
+  :is(.dt-v, .wl-v) b { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; margin-right: 4px; font-size: 2.5rem; line-height: 1.2; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
   :is(.dt-deal, .wl-now) dl { display: grid; gap: 6px; margin: 12px 0 0; }
   :is(.dt-deal, .wl-now) dl div { display: flex; justify-content: space-between; gap: 12px; }
   :is(.dt-deal, .wl-now) dt { color: var(--ui-muted); }
-  :is(.dt-deal, .wl-now) dd { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  :is(.dt-deal, .wl-now) dd { display: flex; align-items: center; gap: 8px; margin: 0; font-variant-numeric: tabular-nums; }
   .dt-deal i, .dt-ph i { flex: none; box-sizing: border-box; width: 14px; height: 14px; border: 1.5px solid var(--e); border-radius: 50%; background: var(--c); }
   .dt-ph { display: grid; gap: 11px; margin: 14px 0 0; padding: 0; list-style: none; }
   .dt-ph li { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto 3.2em; align-items: center; gap: 10px; }
@@ -1353,15 +1356,17 @@
   .dt-unit, .wl-unit { font-weight: 400; font-size: 1rem; }
   .dt-ph .dt-all { grid-template-columns: minmax(0, 1fr) auto 3.2em; padding-top: 11px; border-top: 1px solid var(--ui-line); font-weight: 600; }
   .dt-all .dt-n { font-weight: 400; }
-  .dt-ph b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .dt-ph b { text-align: right; font-weight: inherit; font-variant-numeric: tabular-nums; }
   /* Deals Won vs. Deals Lost: columns by quarter as the product draws them, in its two colours. A quarter is a button, the panel beside it follows */
   .wl-won { --c: #5B97D5; } .wl-lost { --c: #ED7D31; }
+  .wl-board .ld-plot { padding-left: 0; } /* no axis: every column carries its value */
+  .wl-board .ld-axis span::after { left: 0; }
   .wl-area { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .wl-area button { display: flex; justify-content: center; align-items: flex-end; gap: 5px; min-width: 0; padding: 0 8px; border: 0; border-radius: 10px 10px 0 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: background .2s ease; }
+  .wl-area button { display: flex; justify-content: center; align-items: flex-end; gap: 8px; min-width: 0; padding: 0 8px; border: 0; border-radius: 10px 10px 0 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: background .2s ease; }
   @media (hover: hover) { .wl-area button:hover { background: rgb(67 134 228 / .06); } }
   .wl-area button[aria-pressed="true"] { background: rgb(67 134 228 / .13); }
   .wl-area i { position: relative; flex: 0 1 46px; height: calc(var(--v) / 8 * 100%); border-radius: 3px 3px 0 0; background: var(--c); transform-origin: bottom; }
-  .wl-area b { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-style: normal; font-weight: 600; font-size: 1.25rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .wl-area b { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-style: normal; font-weight: 500; font-size: 1.25rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
   .wl-months { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sp .wl-months .on:nth-child(n) { font-weight: 700; color: var(--sales-ink); }
   .wl-board h3 { text-wrap: balance; }
@@ -1374,13 +1379,14 @@
   @media (min-width: 1041px) { .wl-by { gap: 30px; margin-top: 22px; } }
   .wl-by li { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 0 10px; }
   .wl-by li > span { grid-row: span 2; }
-  .wl-by p { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .95rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .wl-by p { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .9375rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .wl-by b { font-weight: 400; }
   .wl-by u { flex: none; width: calc((100% - 2.2em) * var(--v) / 3); height: 13px; border-radius: 0 3px 3px 0; background: var(--c); }
   .hot { --c: #ED7D31; } .warm { --c: #A074A6; } .cold { --c: #5B97D5; }   /* the colours this chart has in Dynamics 365 Sales */
-  .ld-mix ul { flex: 1; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 1.02rem; }
+  .ld-mix ul { flex: 1; display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 1rem; }
   .ld-mix li { display: flex; align-items: center; gap: 10px; }
   .ld-mix li i { width: 13px; height: 13px; border-radius: 3px; background: var(--c); }
-  .ld-mix li b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ld-mix li b { margin-left: auto; font-weight: 400; font-variant-numeric: tabular-nums; }
   @media (max-width: 1040px) {
     #sales-leads .s1 { right: -470px; }
     .ld-side > div { padding-inline: 32px; }
@@ -1398,34 +1404,36 @@
     .ch-track > .ld { flex-basis: calc(100% - 28px); } /* any narrower and the lead board wraps a line more */
     .dt-area { --max: 76px; }
     .dt-board :is(.ld-area, .ld-axis), .wl-board :is(.ld-area, .ld-axis) { height: 224px; } /* no taller than the lead board, or the page grows */
-    .sp :is(.dt-how, .wl-key) { margin-inline: -30px 0; font-size: .86rem; }
-    :is(.dt-deal, .wl-now) dl { gap: 4px; }
-    .dt-ph { gap: 6px; margin-top: 10px; }
+    .sp :is(.dt-how, .wl-key) { margin-inline: -30px 0; font-size: .875rem; }
+    :is(.dt-deal, .wl-now) dl { gap: 8px; }
+    .dt-ph { gap: 8px; margin-top: 10px; }
     .dt-ph .dt-all { padding-top: 6px; }
-    .wl-area button { gap: 3px; }
-    .wl-area b { font-size: .95rem; }
+    .wl-area button { gap: 6px; padding-inline: 6px; }
+    .sp .wl-key { margin-inline: 0; }
+    .wl-board .ld-plot { padding-left: 0; }
+    .wl-area b { font-size: .9375rem; }
     .wl-by { gap: 10px; margin-top: 10px; }
   }
   @media (max-width: 359px) {
     .dt-area { --max: 64px; }
-    .dt-ph li { gap: 7px; font-size: .92rem; }
-    :is(.dt-unit, .wl-unit) { font-size: .88rem; }
-    .wl-area button { padding-inline: 4px; }
+    .dt-ph li { gap: 7px; font-size: .9375rem; }
+    :is(.dt-unit, .wl-unit) { font-size: .875rem; }
+    .wl-area button { gap: 4px; padding-inline: 4px; }
     .wl-area b { font-size: .78rem; }
     .wl-by { gap: 8px; }
   }
   @media (max-width: 700px) {
     .ld-rate { padding: 18px 14px 14px; }
-    .ld-now { gap: 12px; margin-top: 4px; }
-    .ld-now > b { font-size: 3.9rem; }
-    .sp .ld-now p { font-size: 1rem; line-height: 1.45; }
+    .ld-now { gap: 12px; margin-top: 10px; }
+    .ld-now > b { font-size: 3.5rem; }
+    .sp .ld-now p { font-size: 1rem; line-height: 1.55; }
     .ld-plot { margin-top: 28px; padding-left: 30px; }
     .ld-area, .ld-axis { height: 250px; }
     .ld-axis span::after { left: 30px; }
-    .ld-axis span { font-size: .85rem; }
+    .ld-axis span { font-size: .875rem; }
     .ld-area path { stroke-width: 4; }
-    .ld-pt b { right: 9px; font-size: 1.1rem; }
-    .ld-months { font-size: .95rem; }
+    .ld-pt b { right: 9px; font-size: 1.125rem; }
+    .ld-months { font-size: .9375rem; }
     .ld-side { grid-template-columns: minmax(0, 1fr); }
     .ld-side > div { padding: 18px 14px 14px; }
     .ld-side > div + div { border-left: 0; border-top: 1px solid var(--ui-line); padding-bottom: 20px; }
@@ -1471,7 +1479,7 @@
   .so-deal span { height: 92px; }
   /* the quotation: only what the solution adds stays in words, the rest of the paper is grey lines */
   #sales-faq .fq summary { grid-template-columns: minmax(0, 1fr) 24px; font-size: 1.25rem; }
-  #sales-faq .fq details p { padding-left: 0; font-size: 1.12rem; color: #3B4C63; }
+  #sales-faq .fq details p { padding-left: 0; font-size: 1.125rem; color: #3B4C63; }
   #sales-faq .fq details p a { color: var(--sales-navy-mid); text-underline-offset: 4px; }
   .qd-sign { width: 34%; padding-top: 22px; }
   /* articles: a cartoon scene and the title under it, the whole of it one link */
@@ -1524,16 +1532,15 @@
     .ff-side { order: -1; align-self: stretch; top: 69px; z-index: 3; margin-inline: -24px; padding: 10px 24px 0; background: var(--sales-ice); }
     .ff-side .mat { padding: 0; border: 0; border-radius: 16px; background: none; box-shadow: 0 14px 28px -20px rgba(11,27,51,.5); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .ff-dash { position: relative; padding: 10px 14px 12px; border-radius: 14px; }
-    .ff-top b { display: none; }
-    .ff-top { position: absolute; right: 14px; top: 9px; padding: 0; border: 0; }
+    .ff-top { display: none; } /* the stop beside it carries the date */
     .ff-goal { gap: 0 10px; padding-top: 0; }
-    .ff-pct { font-size: 2.3rem; }
+    .ff-pct { font-size: 2.125rem; }
     .sp .ff-goal p { font-size: 1rem; }
     .ff-goal p span { display: none; }
     /* the mark on the bar says what it is measured against */
     .ff-bar { height: 16px; margin: 24px 0 10px; }
     .ff-bar em { top: -3px; bottom: -3px; }
-    .ff-bar em::before { font-size: .84rem; line-height: 1.4; }
+    .ff-bar em::before { font-size: .875rem; line-height: 1.4; }
     .ff-bar .f-deal .ic { width: 15px; height: 15px; }
     .ff-legend, .ff-stage > p { display: none; }
     /* the four stages lie side by side and fill up to the one the deal has reached */
@@ -1541,7 +1548,7 @@
     .ff-plot { --bar: 10px; margin: 0; }
     .ff-plot dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .ff-plot dl div { display: block; height: auto; }
-    .ff-plot dt { text-align: center; font-size: .9rem; line-height: 1.6; }
+    .ff-plot dt { text-align: center; font-size: .875rem; line-height: 1.6; }
     .ff-plot dd { display: none; }
     .ff-plot .t { width: 100% !important; border-radius: 4px; background: var(--sales-grid); }
     .ff-plot .t::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--st); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease); }
@@ -1558,25 +1565,25 @@
     .ff-rail { width: 18px; }
     .ff-rail i { top: 62vh; width: 18px; height: 18px; border-radius: 5px; }
     .ff-stop { min-height: 0; padding: 44px 0 40px; }
-    .ff-stop h3 { font-size: 1.8rem; }
+    .ff-stop h3 { font-size: 1.375rem; }
     .ff-pic { margin-top: 20px; }
     #sales-follow .s1 { display: none; }
   }
   @media (max-width: 480px) {
     .pc-say { gap: 10px; }
-    .pc-face { width: 52px; height: 52px; font-size: 1.45rem; }
-    .sp .pc-say p { padding: 14px 18px; border-radius: 22px 22px 22px 5px; font-size: 1.2rem; }
+    .pc-face { width: 52px; height: 52px; font-size: 1.5rem; }
+    .sp .pc-say p { padding: 14px 18px; border-radius: 22px 22px 22px 5px; font-size: 1.125rem; }
     .pc-lead { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; }
     .pc-lead > .ic { width: 28px; height: 28px; padding: 12px; }
     .pc-down { margin: 8px 0 8px 15px; }
     .pc-asks { padding: 4px 18px; }
-    .pc-ask { grid-template-columns: minmax(0, 1fr) auto; padding: 9px 0; min-height: 0; font-size: 1rem; }
+    .pc-ask { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 0; min-height: 0; }
     .pc-ask > span { grid-area: 1 / 1; }
-    .pc-ask > b { grid-area: 2 / 1; font-size: 1.15rem; }
+    .pc-ask > b { grid-area: 2 / 1; font-size: 1.125rem; }
     .pc-ask .ic { grid-area: 1 / 2 / 3; }
     .pc-lanes { gap: 4px; }
     .pc-lanes > div { padding: 11px 5px 10px; }
-    .pc-lanes > div > em { margin-inline: -4px; font-size: .9rem; }
+    .pc-lanes > div > em { margin-inline: -4px; font-size: .875rem; }
     .pc-lanes .from { height: 104px; margin-top: 0; }
     .pc-deal .in { left: -15px; width: 26px; height: 26px; }
     .pc-deal .in .ic { width: 17px; height: 17px; }
@@ -1585,6 +1592,7 @@
     .pc-lanes .pc-deal span { height: 60px; margin-bottom: 6px; }
     .pc-lanes .pc-deal .gd { width: 60px; height: 45px; }
     .pc-lanes .pc-deal b { font-size: 1.25rem; }
+    .pc-lanes .pc-deal bdi { display: block; font-size: .9375rem; }
     .pc-lanes > :last-child .pc-deal { margin-right: -4px; }
     .pc-deal u { right: 50%; top: auto; bottom: -38px; width: 44px; height: 44px; translate: 50% 0; }
     .pc-deal u .ic { width: 24px; height: 24px; }
@@ -1596,14 +1604,16 @@
     .pc-cal > * { min-height: 42px; font-size: 1rem; }
     .pc-pair { gap: 6px; grid-template-columns: minmax(0, .85fr) auto minmax(0, 1fr); }
     .pc-pair .pc-paper { padding: 12px 11px 11px; }
-    .pc-pair .pc-paper > b { font-size: 1.05rem; }
+    .pc-pair .pc-paper > b { font-size: 1rem; }
     .pc-pair > .ic { width: 22px; height: 22px; }
     .pc-pair .gd { width: 30px; height: 23px; }
-    .pc-pair .pc-row { grid-template-columns: 30px minmax(0, 1fr); gap: 0 6px; font-size: .95rem; }
-    .pc-pair .pc-row.is-sum b { font-size: 1.2rem; }
-    .pc-won { right: -6px; top: -18px; padding: 3px 13px; font-size: 1.2rem; }
+    .pc-pair .pc-row { grid-template-columns: 30px minmax(0, 1fr); gap: 0 6px; font-size: .9375rem; }
+    .pc-pair .pc-row.is-sum b { font-size: 1.125rem; }
+    .pc-pair .pc-row.is-sum small { font-size: .875rem; }
+    .pc-won { right: -6px; top: -18px; padding: 3px 13px; font-size: 1.25rem; }
     .pc-ok { right: 3px; top: 5px; padding: 0 9px; border-width: 2.5px; outline-width: 1px; outline-offset: -5.5px; font-size: 1.02rem; line-height: 1.9; }
     html[lang="en"] .pc-ok { padding: 0 8px; font-size: .8rem; line-height: 2.2; }
+    @media (max-width: 374px) { .pc-pair .pc-row.is-sum b { font-size: 1rem; } }
     @media (max-width: 374px) { html[lang="en"] .pc-ok { right: -7px; top: 1px; padding: 0 5px; border-width: 2px; outline: 0; font-size: .68rem; } }
   }
   @media (max-width: 380px) {
@@ -1620,11 +1630,12 @@
   .ff-quiet :is(p, b) { white-space: nowrap; }
   /* one line at every width: a taller dashboard would jump at stop 4 */
   @media (min-width: 901px) and (max-width: 1040px) {
-    .ff-quiet { gap: 10px; padding-inline: 12px; font-size: .92rem; }
+    .ff-quiet { gap: 10px; padding-inline: 12px; font-size: .9375rem; }
   }
   @media (max-width: 380px) {
-    .sp .ff-goal p { font-size: .92rem; }
-    .ff-plot dt { font-size: .84rem; }
+    .sp .ff-goal p { font-size: .9375rem; }
+    .ff-plot dt { font-size: .875rem; }
+    html[lang="en"] .ff-quiet, html[lang="en"] .sp .ff-quiet :is(p, b) { font-size: .875rem; } /* the alert is one line, longer in English */
   }
   @media (prefers-reduced-motion: reduce) {
     .ff-bar i, .ff-lane i, .ff-plot .t::before, .ff-quiet, .pc-cal > * { transition: none !important; }
@@ -1936,7 +1947,7 @@
         <li class="ff-stop" data-stop="4"><time class="rv" datetime="2026-11-24">24 พ.ย.</time><h3 class="rv">ส่งใบเสนอราคา</h3><div class="ff-pic is-sent rv" style="--d:.1s" role="img" aria-label="ใบเสนอราคา โต๊ะ 160 ตัว เก้าอี้ 160 ตัว พร้อมจัดส่งและติดตั้ง รวม 3,200,000 บาท ส่งถึงลูกค้าแล้ว"><div class="pc-paper"><b>ใบเสนอราคา</b><p>ลูกค้า ฟ้าหลังฝนการค้า</p><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน<small>160 ตัว</small></span><span>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้<small>160 ตัว</small></span><span>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span><small>1 งาน</small></span><span>320,000</span></div><div class="pc-row is-sum"><span>รวม</span><b>3,200,000 <small>บาท</small></b></div></div><b class="pc-won">ส่งแล้ว</b><svg class="ic pc-fly" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11 -11" /><path d="M21 3l-6.500 18a.55 .55 0 0 1 -1 0l-3.500 -7l-7 -3.500a.55 .55 0 0 1 0 -1l18 -6.500" /></svg></div></li>
         <li class="ff-stop" data-stop="5"><time class="rv" datetime="2026-12-09">9 ธ.ค.</time><h3 class="rv">โทรตามลูกค้า</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ปฏิทิน ส่งใบเสนอราคา 24 พฤศจิกายน แล้วไม่มีการติดต่อเกิน 14 วัน พนักงานขายจึงโทรหาลูกค้า 9 ธันวาคม"><div class="pc-cal"><i class="wd">จ</i><i class="wd">อ</i><i class="wd">พ</i><i class="wd">พฤ</i><i class="wd">ศ</i><i class="wd">ส</i><i class="wd">อา</i><i class="off">23</i><i class="sent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg></i><i class="still" style="--i:0">25</i><i class="still" style="--i:1">26</i><i class="still" style="--i:2">27</i><i class="still" style="--i:3">28</i><i class="still" style="--i:4">29</i><i class="still" style="--i:5">30</i><i class="still" style="--i:6">1</i><i class="still" style="--i:7">2</i><i class="still" style="--i:8">3</i><i class="still" style="--i:9">4</i><i class="still" style="--i:10">5</i><i class="still" style="--i:11">6</i><i class="still" style="--i:12">7</i><i class="still" style="--i:13">8</i><i class="call" style="--i:14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></svg></i><i class="off">10</i><i class="off">11</i><i class="off">12</i><i class="off">13</i></div></div></li>
         <li class="ff-stop" data-stop="6"><time class="rv" datetime="2026-12-18">18 ธ.ค.</time><h3 class="rv">ลูกค้าตกลงราคา</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ลูกค้าตกลงราคา งานเฟอร์นิเจอร์ 3.2 ล้านบาทย้ายมาอยู่ในขั้นรอสั่งซื้อ"><div class="pc-say"><span class="pc-face">ธ</span><p><span class="nb">ตกลงราคานี้ค่ะ</span></p></div><div class="pc-lanes"><div><em>คัดกรอง</em><i></i><i></i></div><div><em>สรุปสเปก</em><i></i></div><div><em>เสนอราคา</em><i class="from"></i><i></i><i></i></div><div class="on"><em>รอสั่งซื้อ</em><div class="pc-deal"><em class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></em><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้าน</bdi><u><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10" /></svg></u></div><i></i></div></div></div></li>
-        <li class="ff-stop" data-stop="7"><time class="rv" datetime="2026-12-22">22 ธ.ค.</time><h3 class="rv">เปิด Order</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="รายการในใบเสนอราคายกไปเป็น Order มูลค่า 3,200,000 บาท ลูกค้ายืนยันแล้ว"><div class="pc-pair"><div class="pc-paper was"><b>ใบเสนอราคา</b><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg><div class="pc-paper"><b>Order</b><i class="pc-ok">ยืนยัน</i><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div><div class="pc-row is-sum"><b>3,200,000 <small>บาท</small></b></div></div></div></div></li>
+        <li class="ff-stop" data-stop="7"><time class="rv" datetime="2026-12-22">22 ธ.ค.</time><h3 class="rv">เปิด Order</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="รายการในใบเสนอราคายกไปเป็น Order มูลค่า 3,200,000 บาท ลูกค้ายืนยันแล้ว"><div class="pc-pair"><div class="pc-paper was"><b>ใบเสนอราคา</b><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน</span></div></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg><div class="pc-paper"><b>Order</b><i class="pc-ok">ยืนยัน</i><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน</span></div><div class="pc-row is-sum"><b>3,200,000 <small>บาท</small></b></div></div></div></div></li>
       </ol>
       <div class="ff-side"><div class="mat rv"><div class="ff-dash" data-at="6" role="group" aria-label="ตัวอย่าง Dashboard ผู้จัดการฝ่ายขาย">
         <div class="ff-top"><b>Dashboard ผู้จัดการฝ่ายขาย</b><span data-day>18 ธ.ค.</span></div>
@@ -1969,7 +1980,7 @@
         <h3>Lead Generation Rate</h3>
         <div class="ld-now"><b data-ld="now">96</b><p><span class="ld-new"><span class="nb">Lead ใหม่</span><wbr><span class="nb">ในเดือนธันวาคม</span></span><br><span class="ld-up"><b data-ld="up">+66%</b> <span class="ld-vs nb">จากเดือนพฤศจิกายน</span></span></p></div>
         <div class="ld-plot">
-          <div class="ld-axis" aria-hidden="true"><span style="--v:0">0</span><span style="--v:0.2">20</span><span style="--v:0.4">40</span><span style="--v:0.6">60</span><span style="--v:0.8">80</span><span style="--v:1">100</span></div>
+          <div class="ld-axis" aria-hidden="true"><span style="--v:0">0</span><span style="--v:1">100</span></div>
           <div class="ld-area" style="--x:90;--y:0.04">
             <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><linearGradient id="ld-fill" x2="0" y2="1"><stop stop-opacity=".28"/><stop offset="1" stop-opacity=".02"/></linearGradient><path fill="url(#ld-fill)" d="M100 82L300 76L500 63L700 42L900 4V100H100Z"/><path d="M100 82L300 76L500 63L700 42L900 4"/></svg>
             <span class="ld-pt" style="--i:0;--v:0.18"><b>18</b></span><span class="ld-pt" style="--i:1;--v:0.24"><b>24</b></span><span class="ld-pt" style="--i:2;--v:0.37"><b>37</b></span><span class="ld-pt" style="--i:3;--v:0.58"><b>58</b></span><span class="ld-pt" style="--i:4;--v:0.96"><b>96</b></span>
@@ -2001,7 +2012,7 @@
     <div class="mat ld"><div class="ld-board dt-board" role="group" aria-label="ตัวอย่างกราฟ Deal tracker">
       <div class="ld-rate">
         <h3>Deal tracker</h3>
-        <div class="ld-now"><b>16</b><p><span class="dt-sum"><span class="nb">งานขายที่เปิดอยู่</span> <span class="nb">รวม 19.66 ล้านบาท</span></span><br><span class="ld-up dt-tap">กดวงเพื่อดูแต่ละงาน</span></p></div>
+        <div class="ld-now"><b>16</b><p><span class="dt-sum">งานขายที่เปิดอยู่</span><br><span class="ld-up dt-tap">กดวงเพื่อดูแต่ละงาน</span></p></div>
         <div class="ld-plot">
           <div class="ld-axis" aria-hidden="true"><span style="--v:0">0</span><span style="--v:.25">25</span><span style="--v:.5">50</span><span style="--v:.75">75</span><span style="--v:1">100</span></div>
           <div class="ld-area dt-area" role="group" aria-label="งานขาย 16 งาน เรียงตามวันที่คาดว่าจะปิด เลื่อนด้วยปุ่มลูกศร">
@@ -2043,7 +2054,7 @@
         <h3>Deals Won vs. Deals Lost By Fiscal Period</h3>
         <div class="ld-now"><b>42</b><p><span class="wl-sum"><span class="nb">งานที่ได้ในปีนี้</span> <span class="nb">รวม 21.9 ล้านบาท</span></span><br><span class="ld-up wl-tap">กดแท่งเพื่อดูแต่ละไตรมาส</span></p></div>
         <div class="ld-plot">
-          <div class="ld-axis" aria-hidden="true"><span style="--v:0">0</span><span style="--v:.25">2</span><span style="--v:.5">4</span><span style="--v:.75">6</span><span style="--v:1">8</span></div>
+          <div class="ld-axis" aria-hidden="true"><span style="--v:0"></span></div>
           <div class="ld-area wl-area" role="group" aria-label="เลือกไตรมาส">
             <button type="button" data-q="1" aria-pressed="false" aria-label="ไตรมาส 1 ได้งาน 4.2 ล้านบาท ไม่ได้งาน 3.6 ล้านบาท"><i class="wl-won" style="--i:0;--v:4.2"><b>4.2</b></i><i class="wl-lost" style="--i:1;--v:3.6"><b>3.6</b></i></button>
             <button type="button" data-q="2" aria-pressed="false" aria-label="ไตรมาส 2 ได้งาน 5.1 ล้านบาท ไม่ได้งาน 3.1 ล้านบาท"><i class="wl-won" style="--i:2;--v:5.1"><b>5.1</b></i><i class="wl-lost" style="--i:3;--v:3.1"><b>3.1</b></i></button>
@@ -2458,7 +2469,7 @@
     ld.classList.remove('ld-wait', 'ld-run', 'ld-go'); ld.dataset.src = key;
     roll(fig('now'), String(a.n[4])); roll(fig('up'), ups(a.n));
     marks.forEach((m, i) => roll(m.firstChild, String(a.n[i])));
-    ld.querySelectorAll('.ld-axis span').forEach((s, i) => { s.textContent = a.top * i / 5; });
+    ld.querySelectorAll('.ld-axis span').forEach((s, i) => { s.textContent = i ? a.top : 0; });
     let sum = 0;
     ['hot', 'warm', 'cold'].forEach((k, i) => {
       const c = ld.querySelector('circle.' + k);
@@ -2624,9 +2635,9 @@
     ['.pc-pair .pc-row:nth-of-type(1) > span:nth-of-type(1)', 'Desks'],
     ['.pc-pair .pc-row:nth-of-type(2) > span:nth-of-type(1)', 'Chairs'],
     ['.pc-pair .pc-row:nth-of-type(3) > span:nth-of-type(1)', '<span class="nb">Delivery and</span> <span class="nb">installation</span>'],
-    ['.pc-pair .pc-row:nth-of-type(1) > span:nth-of-type(2)', '160 units<br>1,840,000'],
-    ['.pc-pair .pc-row:nth-of-type(2) > span:nth-of-type(2)', '160 units<br>1,040,000'],
-    ['.pc-pair .pc-row:nth-of-type(3) > span:nth-of-type(2)', '1 job<br>320,000'],
+    ['.pc-pair .pc-row:nth-of-type(1) > span:nth-of-type(2)', '160 units'],
+    ['.pc-pair .pc-row:nth-of-type(2) > span:nth-of-type(2)', '160 units'],
+    ['.pc-pair .pc-row:nth-of-type(3) > span:nth-of-type(2)', '1 job'],
     ['.pc-pair .pc-row.is-sum small', 'THB'],
     ['.ff-stop[data-stop="7"] .pc-ok', 'Confirmed'],
     ['.ff-top > b', 'Sales manager dashboard'],
@@ -2642,7 +2653,7 @@
     ['#sales-leads h2', '<span class="nb">New leads, open deals,</span><br><span class="nb">deals won and lost</span>'],
     ['#sales-leads .sp-lead', '<span class="nb">A sample dashboard of the standard charts</span> <span class="nb">in Dynamics 365 Sales</span>'],
     ['.ld-new', 'new leads in December'],
-    ['.dt-sum', '<span class="nb">open deals,</span> <span class="nb">19.66 million baht</span>'],
+    ['.dt-sum', 'open deals'],
     ['.dt-tap', 'Tap a bubble to see its deal'],
     ['.dt-how', '<span class="nb">Size is value,</span> <span class="nb">height is probability (%)</span>'],
     ['.dt-all', '<span>Total</span> <span class="dt-n">16 deals</span> <b>19.66</b>'],
