@@ -421,7 +421,10 @@ Taken from Microsoft's Business Central page (en, measured 28 Nov 2026): the tin
 - **People in a row (`.cast`):** three at one desk with no speech; name, role as the screen spells it and one line each in a three-column grid under the picture, so every person stands over their own column
 - **Line breaks in a bubble are set by hand:** `<br>` everywhere, `<br class="m">` on a phone only. Elsewhere `.ph` holds a phrase that moves to the next line whole
 - **Figures (`.draw`):** `.split` one lead into its three records, `.bars` and `.pair` for charts, `.route` for documents between seller (left, blue) and customer (right, sand), `.slip` for a short quotation. Stage and source colours are the Sales page's
-- **Tables:** `.stack`, for three columns or more, turns each row into a block on a phone, column names from `data-l`
+- **One icon and one colour per term (`.ic` with `.t-*`, owner, 28 Dec 2026):** a term keeps its Tabler icon and tone in the glossary row, its heading and the figures, so a reader finds it by eye. Filled tile in a heading, 13% tint elsewhere. A heading or row that stands for no term is navy (`.t-n`) or slate (`.t-s`); in the Lead article `.t-c1` to `.t-c4` are the four channels and no other heading borrows them
+- **Tables:** horizontal lines only under a tinted header bar. `.stack` turns each row into a block on a phone, column names from `data-l`, everything under the row's icon and name. `.pill` holds a level of confidence
+- **Short lists:** `.ilist` has icons for bullets, `.cards` holds the four qualifying questions on one neutral ground
+- **Length and scope (owner, 28 Dec 2026):** business knowledge, about 2,500 to 3,400 characters an article. No button-by-button steps, status codes, Excel exports or tax rules
 
 ### Loading and Page Changes
 The page opens with what the first screen needs; everything else waits until it is near or asked for. The smoothness pass of 21 Oct 2026 measured a 390px phone (Slow 4G, 4× CPU, local HTTP/2, real Chrome window, median of 3): the page used to open with 2.49 MB in 39 files and finish loading at 15 s; it now opens with 0.48 MB in 19 files and finishes at 3.7 s, and the hero poster (LCP) lands at about 2 s instead of 3.1 s. Scrolling was already smooth (no frame over 50 ms at 4× CPU) and stays so.
