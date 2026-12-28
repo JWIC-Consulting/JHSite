@@ -30,7 +30,7 @@ article p, article li { text-wrap: pretty; }
 .article-cta a { border-radius: 999px; color: #13294B; background: #fff; box-shadow: none; }
 .article-cta .cta-row a:not(.alt):hover { background: #DCEAF8; }
 footer { background: #0B1B33; color: #A9BEDC; }
-footer .foot-reach a { margin-right: 14px; }
+footer .foot-reach a { display: inline-block; margin-right: 14px; }
 .cookie-bar button { border-color: #13294B; color: #13294B; }
 .cookie-bar button.accept { background: #13294B; border-color: #13294B; }
 

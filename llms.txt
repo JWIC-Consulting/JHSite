@@ -29,7 +29,8 @@ Key facts:
 - [ต้นทุนสินค้า 1 กล่องมาจากไหน: ไล่ย้อนใน Business Central ได้ทีละขั้น](https://www.jwicconsulting.com/articles/cost-traceability.html)
 - [อัปเกรด Dynamics NAV เป็น Business Central: ต้องผ่านกี่ขั้น และงานภาษีไทยใน NAV ไปต่ออย่างไร](https://www.jwicconsulting.com/articles/nav-to-business-central.html)
 - [กระทบยอดธนาคารด้วย Copilot ใน Business Central: ช่วยจับคู่อะไรได้บ้าง](https://www.jwicconsulting.com/articles/bank-reconciliation-copilot.html)
-- [Lead, Opportunity, Pipeline คืออะไร: คำที่ทีมขายต้องรู้ก่อนใช้ CRM](https://www.jwicconsulting.com/articles/sales-terms.html)
+- [Lead, Account, Opportunity คืออะไร: คำที่ทีมขายต้องรู้ก่อนใช้ CRM](https://www.jwicconsulting.com/articles/sales-terms.html)
+- [Pipeline, Competitor, Forecast คืออะไร: คำที่ใช้ตอนตามงานขาย](https://www.jwicconsulting.com/articles/pipeline-forecast.html)
 - [Quotation, Sales Order, Invoice คืออะไร: จากใบเสนอราคาถึงวันรับเงิน](https://www.jwicconsulting.com/articles/quotation-sales-order-invoice.html)
 - [วิเคราะห์ Lead: ช่องทางไหนได้ลูกค้าจริง](https://www.jwicconsulting.com/articles/lead-analysis.html)
 
