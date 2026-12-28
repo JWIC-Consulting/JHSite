@@ -103,6 +103,8 @@ ffmpeg -y -hwaccel cuda -hwaccel_output_format cuda -i <master>.mp4 \
   outside request (the DBD badge shows its local fallback).
 - **Headless Chrome is wrong about paint timing on desktop.** It often shows no frame until the hero entrance ends
   (LCP ≈ 1.35 s instead of ≈ 0.3 s). Measure in a real window parked off-screen: `headless: false` +
-  `--window-position=-2600,-2600 --disable-features=CalculateNativeWinOcclusion
+  `--window-position=-2600,-2600 --disable-features=CalculateNativeWinOcclusion --lang=th
   --disable-backgrounding-occluded-windows --disable-renderer-backgrounding`, and interleave the variants you compare.
+  `--lang=th` keeps Chrome's translate bubble off the owner's screen on a Thai page (it lands at 0,0 even with the
+  window parked away; `--disable-features=Translate` does not stop it). Drop it when measuring EN mode.
 - Under DevTools CPU throttling every film drops 4 to 5 % of its frames, so it says nothing about an encode.
