@@ -1164,6 +1164,7 @@
   }
   /* room for the dashboard to stay put through the last stop */
   .ff-stop { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 56vh; padding: 28px 0; }
+  @media print { .ff-stop { break-inside: avoid; } }   /* a step never splits across two sheets */
   .ff-stop time { font-weight: 500; font-size: 1.05rem; color: var(--sales-navy-mid); font-variant-numeric: tabular-nums; }
   .ff-stop h3 { margin: 2px 0 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: 2.35rem; line-height: 1.3; letter-spacing: -.01em; color: var(--sales-ink); }
   /* one picture a stop. amber is the page's only warm colour: days without contact, and the bell that counts them */
@@ -1181,6 +1182,13 @@
   .pc-lead b { display: block; font-size: 1.35rem; line-height: 1.4; }
   .pc-lead span { display: block; color: var(--ui-muted); font-size: 1.05rem; line-height: 1.5; }
   /* the sales board: four lanes, white blocks for the other deals, this deal as the one navy card */
+  .pc-asks { padding: 6px 24px; border-radius: 16px; background: #fff; }
+  .pc-ask { display: grid; grid-template-columns: 7.2em minmax(0, 1fr) auto; gap: 0 14px; align-items: center; min-height: 62px; font-size: 1.05rem; line-height: 1.4; }
+  .pc-ask + .pc-ask { border-top: 1px solid #E4ECF5; }
+  .pc-ask span { color: var(--ui-muted); }
+  .pc-ask b { font-size: 1.2rem; }
+  .pc-ask b span { color: inherit; }
+  .pc-ask .ic { width: 18px; height: 18px; box-sizing: content-box; padding: 5px; border-radius: 50%; background: var(--sales-navy-mid); color: #fff; stroke-width: 3; }
   .pc-lanes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .pc-lanes > div { padding: 14px 8px 14px; background: #D9E6F4 linear-gradient(var(--st), var(--st)) 0 0 / 100% 5px no-repeat; }
   /* a stage has the same colour on the board and in the chart */
@@ -1251,7 +1259,7 @@
   .f-won { width: calc(6.67% / .14); background: var(--won); }
   .f-sure { width: calc(2.81% / .14); background: var(--sure); }
   .f-deal { width: 0; background: var(--sure); }
-  .ff-dash[data-at="6"] .f-deal { background: var(--won); transition: width .9s var(--ease), background .2s ease .42s; } /* as the block lands */
+  .ff-dash[data-at="7"] .f-deal { background: var(--won); transition: width .9s var(--ease), background .2s ease .42s; } /* as the block lands */
   .f-deal, .f-sure { box-shadow: -2px 0 #fff; } /* a white hair between blocks */
   .ff-bar .f-sure { border-radius: 0 6px 6px 0; }
   .ff-bar em { position: absolute; left: calc(12.2% / .14); top: -6px; bottom: -6px; width: 3px; border-radius: 2px; background: var(--sales-ink); box-shadow: 0 0 0 2px #fff; }
@@ -1259,7 +1267,7 @@
   html[lang="en"] .ff-bar em::before { content: "Target"; }
   .ff-bar .f-deal { display: grid; place-items: center; overflow: hidden; }
   .ff-bar .f-deal .ic { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s ease .2s; }
-  .ff-dash[data-at="6"] .f-deal .ic { opacity: 1; }
+  .ff-dash[data-at="7"] .f-deal .ic { opacity: 1; }
   /* agreed: the forecast's pale green grows by the deal · ordered: that part turns green and gets its tick */
   .ff-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; font-size: .95rem; color: var(--ui-muted); }
   .ff-legend li { display: flex; align-items: center; gap: 8px; }
@@ -1286,18 +1294,19 @@
   .ff-quiet > .ic { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--ui-muted); }
   .ff-quiet b { margin-left: auto; text-align: right; font-weight: 600; }
   .ff-quiet [data-quiet] { display: inline-block; }
-  /* the six states: the script writes data-at, everything else follows from here */
+  /* the seven states: the script writes data-at, everything else follows from here */
   .ff-dash { --row: 1; --x: 5.02; --now: var(--st2); }
+  .ff-dash:is([data-at="1"], [data-at="2"]) { --row: 0; --x: 3.28; --now: var(--st1); }
   .ff-dash[data-at="1"] .ff-lane i { --row: -1; opacity: 0; }
-  .ff-dash:is([data-at="3"], [data-at="4"]) { --row: 2; --x: 5.51; --now: var(--st3); }
-  .ff-dash[data-at="5"] { --row: 3; --x: 2.19; --now: var(--st4); }
-  .ff-dash[data-at="6"] { --row: -3.83; --x: 3.67; --now: var(--won); } /* onto its own block in the forecast bar */
-  .ff-dash[data-at="6"] .ff-lane i { opacity: 0; transition-delay: 0s, 0s, 0s, .3s; }
+  .ff-dash:is([data-at="4"], [data-at="5"]) { --row: 2; --x: 5.51; --now: var(--st3); }
+  .ff-dash[data-at="6"] { --row: 3; --x: 2.19; --now: var(--st4); }
+  .ff-dash[data-at="7"] { --row: -3.83; --x: 3.67; --now: var(--won); } /* onto its own block in the forecast bar */
+  .ff-dash[data-at="7"] .ff-lane i { opacity: 0; transition-delay: 0s, 0s, 0s, .3s; }
   /* the stage the deal is in reads in ink */
-  :is(.ff-dash[data-at="2"] dl > :nth-child(2), .ff-dash:is([data-at="3"], [data-at="4"]) dl > :nth-child(3), .ff-dash[data-at="5"] dl > :nth-child(4)) :is(dt, dd) { color: var(--sales-ink); font-weight: 700; }
-  .ff-dash:is([data-at="5"], [data-at="6"]) .f-deal { width: calc(3.2% / .14); }
-  .ff-dash[data-at="4"] .ff-quiet { background: #F7CC78; }
-  .ff-dash[data-at="4"] .ff-quiet > .ic { color: inherit; }
+  :is(.ff-dash[data-at="2"] dl > :nth-child(1), .ff-dash[data-at="3"] dl > :nth-child(2), .ff-dash:is([data-at="4"], [data-at="5"]) dl > :nth-child(3), .ff-dash[data-at="6"] dl > :nth-child(4)) :is(dt, dd) { color: var(--sales-ink); font-weight: 700; }
+  .ff-dash:is([data-at="6"], [data-at="7"]) .f-deal { width: calc(3.2% / .14); }
+  .ff-dash[data-at="5"] .ff-quiet { background: #F7CC78; }
+  .ff-dash[data-at="5"] .ff-quiet > .ic { color: inherit; }
   #sales-follow .s1 { background: var(--sales-navy-pale); right: -260px; top: 380px; width: 820px; height: 820px; }
   /* ---- leads: three standard charts of Dynamics 365 Sales on one dashboard, the line first ----
      Lead Generation Rate is drawn as Microsoft ships it: new leads by month, five months, straight lines, round markers, a figure on every point */
@@ -1482,13 +1491,12 @@
     .ff-plot dd { display: none; }
     .ff-plot .t { width: 100% !important; border-radius: 4px; background: var(--sales-grid); }
     .ff-plot .t::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--st); transform: scaleX(0); transform-origin: 0 50%; transition: transform .45s var(--ease); }
-    .ff-dash:not([data-at="1"]) dl > :nth-child(-n+2) .t::before, .ff-dash:is([data-at="3"], [data-at="4"], [data-at="5"], [data-at="6"]) dl > :nth-child(3) .t::before, .ff-dash:is([data-at="5"], [data-at="6"]) dl > :nth-child(4) .t::before { transform: none; }
-    .ff-dash[data-at="2"] dl > :nth-child(2) .t::before { transition-delay: .3s; }
+    .ff-dash:not([data-at="1"]) dl > :nth-child(1) .t::before, .ff-dash:not([data-at="1"], [data-at="2"]) dl > :nth-child(2) .t::before, .ff-dash:is([data-at="4"], [data-at="5"], [data-at="6"], [data-at="7"]) dl > :nth-child(3) .t::before, .ff-dash:is([data-at="6"], [data-at="7"]) dl > :nth-child(4) .t::before { transform: none; }
     .ff-lane { display: none; }
     /* the bell shows only while it rings, in place of the figure */
     .ff-quiet { position: absolute; left: 14px; right: 14px; top: 7px; gap: 6px; min-height: 0; margin: 0; padding: 3px 12px 3px 8px; border-radius: 999px; opacity: 0; }
-    .ff-dash[data-at="4"] .ff-quiet { opacity: 1; }
-    .ff-dash[data-at="4"] :is(.ff-top, .ff-pct, .ff-goal p) { opacity: 0; }
+    .ff-dash[data-at="5"] .ff-quiet { opacity: 1; }
+    .ff-dash[data-at="5"] :is(.ff-top, .ff-pct, .ff-goal p) { opacity: 0; }
     .ff-quiet > .ic { width: 20px; height: 20px; }
     .ff-quiet b { margin-left: auto; }
     .ff-stops { padding-left: 36px; }
@@ -1507,6 +1515,11 @@
     .pc-lead { grid-template-columns: 52px minmax(0, 1fr); gap: 10px; }
     .pc-lead > .ic { width: 28px; height: 28px; padding: 12px; }
     .pc-down { margin: 8px 0 8px 15px; }
+    .pc-asks { padding: 4px 18px; }
+    .pc-ask { grid-template-columns: minmax(0, 1fr) auto; padding: 9px 0; min-height: 0; font-size: 1rem; }
+    .pc-ask > span { grid-area: 1 / 1; }
+    .pc-ask > b { grid-area: 2 / 1; font-size: 1.15rem; }
+    .pc-ask .ic { grid-area: 1 / 2 / 3; }
     .pc-lanes { gap: 4px; }
     .pc-lanes > div { padding: 11px 5px 10px; }
     .pc-lanes > div > em { margin-inline: -4px; font-size: .9rem; }
@@ -1574,6 +1587,11 @@
     .rv-on .ff-dash:not(.drawn) :is(.ff-pct, dd) { opacity: 0; }
     .kpi circle + circle { transition: stroke-dasharray .9s var(--ease) .6s; }
     .rv-on .kpi.rv:not(.in) circle + circle { stroke-dasharray: 0 100; }
+    /* the four answers are ticked off one after the other */
+    .pc-ask .ic { transition: opacity .15s ease calc(var(--i) * .2s), scale .35s var(--ease) calc(var(--i) * .2s); }
+    .pc-ask path { stroke-dasharray: 1 1; transition: stroke-dashoffset .3s var(--ease) calc(var(--i) * .2s + .12s); }
+    .hold .pc-ask .ic { opacity: 0; scale: .6; }
+    .hold .pc-ask path { stroke-dashoffset: 1; }
     /* the deal card leaves its dashed slot for the next lane at the moment the block on the dashboard changes rows */
     .pc-lanes { --back: calc(-100% + 14px); }
     .pc-lanes .pc-deal { transition: transform .9s var(--ease); }
@@ -1596,18 +1614,18 @@
     /* won: the tick is drawn once the block has grown wide enough to hold it */
     .ff-bar .f-deal .ic { transition: none; }
     .ff-bar .f-deal path { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-    .ff-dash[data-at="6"] .f-deal path { stroke-dashoffset: 0; transition: stroke-dashoffset .4s var(--ease) .55s; }
+    .ff-dash[data-at="7"] .f-deal path { stroke-dashoffset: 0; transition: stroke-dashoffset .4s var(--ease) .55s; }
     /* the bell swings from its top, the clapper answers the other way a moment later */
-    .ff-dash[data-at="4"] .ff-quiet > .ic { overflow: visible; }
-    .ff-dash[data-at="4"] .ff-quiet > .ic path { transform-origin: 12px 3px; animation: ffRing .85s ease-in-out .2s; }
-    .ff-dash[data-at="4"] .ff-quiet > .ic path + path { --k: -1.4; animation-delay: .24s; }
+    .ff-dash[data-at="5"] .ff-quiet > .ic { overflow: visible; }
+    .ff-dash[data-at="5"] .ff-quiet > .ic path { transform-origin: 12px 3px; animation: ffRing .85s ease-in-out .2s; }
+    .ff-dash[data-at="5"] .ff-quiet > .ic path + path { --k: -1.4; animation-delay: .24s; }
   }
   @media screen and (max-width: 900px) and (prefers-reduced-motion: no-preference) {
     /* one place, two texts: the old one is gone before the new one shows */
     .ff-quiet { transition: opacity .12s ease, background 0s .12s; }
     :is(.ff-top, .ff-pct, .ff-goal p) { transition: opacity .15s ease .12s; }
-    .ff-dash[data-at="4"] .ff-quiet { transition: opacity .15s ease .12s, background 0s; }
-    .ff-dash[data-at="4"] :is(.ff-top, .ff-pct, .ff-goal p) { transition: opacity .12s ease; }
+    .ff-dash[data-at="5"] .ff-quiet { transition: opacity .15s ease .12s, background 0s; }
+    .ff-dash[data-at="5"] :is(.ff-top, .ff-pct, .ff-goal p) { transition: opacity .12s ease; }
   }
   @media screen and (max-width: 480px) and (prefers-reduced-motion: no-preference) {
     .pc-lanes { --back: calc(-100% + 6px); }
@@ -1854,13 +1872,14 @@
     <div class="ff">
       <ol class="ff-stops"><li class="ff-rail" aria-hidden="true"><i></i></li>
         <li class="ff-stop" data-stop="1"><time class="rv" datetime="2026-11-16">16 พ.ย.</time><h3 class="rv">ลูกค้าติดต่อมา</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ลูกค้าขอราคาโต๊ะกับเก้าอี้ 160 ชุด พนักงานขายบันทึกเป็น Lead ชื่อ ธิดารัตน์ บุญเรือง บริษัท ฟ้าหลังฝนการค้า"><div class="pc-say"><span class="pc-face">ธ</span><p><span class="nb">ขอราคาโต๊ะกับเก้าอี้</span> <span class="nb">160 ชุดค่ะ</span></p></div><span class="pc-down"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l0 14" /><path d="M18 13l-6 6" /><path d="M6 13l6 6" /></svg></span><div class="pc-lead"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -10" /><path d="M7 10a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 8l2 0" /><path d="M15 12l2 0" /><path d="M7 16l10 0" /></svg><p><b><span class="nb">ธิดารัตน์ บุญเรือง</span></b><span><span class="nb">ฟ้าหลังฝนการค้า</span></span></p></div></div></li>
-        <li class="ff-stop" data-stop="2"><time class="rv" datetime="2026-11-18">18 พ.ย.</time><h3 class="rv">เปิดงานขาย</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="กระดานงานขาย 4 ขั้น คัดกรอง สรุปสเปก เสนอราคา รอสั่งซื้อ งานเฟอร์นิเจอร์ 3.2 ล้านบาทอยู่ในขั้นสรุปสเปก"><div class="pc-lanes"><div><em>คัดกรอง</em><i class="from"></i><i></i><i></i></div><div class="on"><em>สรุปสเปก</em><div class="pc-deal"><em class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></em><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้าน</bdi></div><i></i></div><div><em>เสนอราคา</em><i></i><i></i></div><div><em>รอสั่งซื้อ</em><i></i></div></div></div></li>
-        <li class="ff-stop" data-stop="3"><time class="rv" datetime="2026-11-24">24 พ.ย.</time><h3 class="rv">ส่งใบเสนอราคา</h3><div class="ff-pic is-sent rv" style="--d:.1s" role="img" aria-label="ใบเสนอราคา โต๊ะ 160 ตัว เก้าอี้ 160 ตัว พร้อมจัดส่งและติดตั้ง รวม 3,200,000 บาท ส่งถึงลูกค้าแล้ว"><div class="pc-paper"><b>ใบเสนอราคา</b><p>ลูกค้า ฟ้าหลังฝนการค้า</p><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน<small>160 ตัว</small></span><span>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้<small>160 ตัว</small></span><span>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span><small>1 งาน</small></span><span>320,000</span></div><div class="pc-row is-sum"><span>รวม</span><b>3,200,000 <small>บาท</small></b></div></div><b class="pc-won">ส่งแล้ว</b><svg class="ic pc-fly" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11 -11" /><path d="M21 3l-6.500 18a.55 .55 0 0 1 -1 0l-3.500 -7l-7 -3.500a.55 .55 0 0 1 0 -1l18 -6.500" /></svg></div></li>
-        <li class="ff-stop" data-stop="4"><time class="rv" datetime="2026-12-09">9 ธ.ค.</time><h3 class="rv">โทรตามลูกค้า</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ปฏิทิน ส่งใบเสนอราคา 24 พฤศจิกายน แล้วไม่มีการติดต่อเกิน 14 วัน พนักงานขายจึงโทรหาลูกค้า 9 ธันวาคม"><div class="pc-cal"><i class="wd">จ</i><i class="wd">อ</i><i class="wd">พ</i><i class="wd">พฤ</i><i class="wd">ศ</i><i class="wd">ส</i><i class="wd">อา</i><i class="off">23</i><i class="sent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg></i><i class="still" style="--i:0">25</i><i class="still" style="--i:1">26</i><i class="still" style="--i:2">27</i><i class="still" style="--i:3">28</i><i class="still" style="--i:4">29</i><i class="still" style="--i:5">30</i><i class="still" style="--i:6">1</i><i class="still" style="--i:7">2</i><i class="still" style="--i:8">3</i><i class="still" style="--i:9">4</i><i class="still" style="--i:10">5</i><i class="still" style="--i:11">6</i><i class="still" style="--i:12">7</i><i class="still" style="--i:13">8</i><i class="call" style="--i:14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></svg></i><i class="off">10</i><i class="off">11</i><i class="off">12</i><i class="off">13</i></div></div></li>
-        <li class="ff-stop" data-stop="5"><time class="rv" datetime="2026-12-18">18 ธ.ค.</time><h3 class="rv">ลูกค้าตกลงราคา</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ลูกค้าตกลงราคา งานเฟอร์นิเจอร์ 3.2 ล้านบาทย้ายมาอยู่ในขั้นรอสั่งซื้อ"><div class="pc-say"><span class="pc-face">ธ</span><p><span class="nb">ตกลงราคานี้ค่ะ</span></p></div><div class="pc-lanes"><div><em>คัดกรอง</em><i></i><i></i></div><div><em>สรุปสเปก</em><i></i></div><div><em>เสนอราคา</em><i class="from"></i><i></i><i></i></div><div class="on"><em>รอสั่งซื้อ</em><div class="pc-deal"><em class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></em><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้าน</bdi><u><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10" /></svg></u></div><i></i></div></div></div></li>
-        <li class="ff-stop" data-stop="6"><time class="rv" datetime="2026-12-22">22 ธ.ค.</time><h3 class="rv">เปิด Order</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="รายการในใบเสนอราคายกไปเป็น Order มูลค่า 3,200,000 บาท ลูกค้ายืนยันแล้ว"><div class="pc-pair"><div class="pc-paper was"><b>ใบเสนอราคา</b><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg><div class="pc-paper"><b>Order</b><i class="pc-ok">ยืนยัน</i><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div><div class="pc-row is-sum"><b>3,200,000 <small>บาท</small></b></div></div></div></div></li>
+        <li class="ff-stop" data-stop="2"><time class="rv" datetime="2026-11-17">17 พ.ย.</time><h3 class="rv">พูดคุยคัดกรอง</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="พนักงานขายคุยกับลูกค้าจนรู้ครบ 4 ข้อ ต้องการโต๊ะกับเก้าอี้ 160 ชุด งบไม่เกิน 3.5 ล้านบาท กรรมการผู้จัดการเป็นคนตัดสินใจ และต้องใช้ก่อนปลายเดือนมกราคม"><div class="pc-asks"><div class="pc-ask" style="--i:0"><span>ต้องการอะไร</span><b><span class="nb">โต๊ะกับเก้าอี้</span> <span class="nb">160 ชุด</span></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10" /></svg></div><div class="pc-ask" style="--i:1"><span>มีงบเท่าไร</span><b><span class="nb">ไม่เกิน</span> <span class="nb">3.5 ล้านบาท</span></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10" /></svg></div><div class="pc-ask" style="--i:2"><span>ใครตัดสินใจ</span><b><span class="nb">กรรมการผู้จัดการ</span></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10" /></svg></div><div class="pc-ask" style="--i:3"><span>ต้องใช้เมื่อไร</span><b><span class="nb">ก่อนปลายเดือน</span><wbr><span class="nb">มกราคม</span></b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10" /></svg></div></div></div></li>
+        <li class="ff-stop" data-stop="3"><time class="rv" datetime="2026-11-18">18 พ.ย.</time><h3 class="rv">สรุปสเปก</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="กระดานงานขาย 4 ขั้น คัดกรอง สรุปสเปก เสนอราคา รอสั่งซื้อ งานเฟอร์นิเจอร์ 3.2 ล้านบาทย้ายจากขั้นคัดกรองมาอยู่ในขั้นสรุปสเปก"><div class="pc-lanes"><div><em>คัดกรอง</em><i class="from"></i><i></i><i></i></div><div class="on"><em>สรุปสเปก</em><div class="pc-deal"><em class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></em><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้าน</bdi></div><i></i></div><div><em>เสนอราคา</em><i></i><i></i></div><div><em>รอสั่งซื้อ</em><i></i></div></div></div></li>
+        <li class="ff-stop" data-stop="4"><time class="rv" datetime="2026-11-24">24 พ.ย.</time><h3 class="rv">ส่งใบเสนอราคา</h3><div class="ff-pic is-sent rv" style="--d:.1s" role="img" aria-label="ใบเสนอราคา โต๊ะ 160 ตัว เก้าอี้ 160 ตัว พร้อมจัดส่งและติดตั้ง รวม 3,200,000 บาท ส่งถึงลูกค้าแล้ว"><div class="pc-paper"><b>ใบเสนอราคา</b><p>ลูกค้า ฟ้าหลังฝนการค้า</p><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน<small>160 ตัว</small></span><span>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้<small>160 ตัว</small></span><span>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span><small>1 งาน</small></span><span>320,000</span></div><div class="pc-row is-sum"><span>รวม</span><b>3,200,000 <small>บาท</small></b></div></div><b class="pc-won">ส่งแล้ว</b><svg class="ic pc-fly" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l11 -11" /><path d="M21 3l-6.500 18a.55 .55 0 0 1 -1 0l-3.500 -7l-7 -3.500a.55 .55 0 0 1 0 -1l18 -6.500" /></svg></div></li>
+        <li class="ff-stop" data-stop="5"><time class="rv" datetime="2026-12-09">9 ธ.ค.</time><h3 class="rv">โทรตามลูกค้า</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ปฏิทิน ส่งใบเสนอราคา 24 พฤศจิกายน แล้วไม่มีการติดต่อเกิน 14 วัน พนักงานขายจึงโทรหาลูกค้า 9 ธันวาคม"><div class="pc-cal"><i class="wd">จ</i><i class="wd">อ</i><i class="wd">พ</i><i class="wd">พฤ</i><i class="wd">ศ</i><i class="wd">ส</i><i class="wd">อา</i><i class="off">23</i><i class="sent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></svg></i><i class="still" style="--i:0">25</i><i class="still" style="--i:1">26</i><i class="still" style="--i:2">27</i><i class="still" style="--i:3">28</i><i class="still" style="--i:4">29</i><i class="still" style="--i:5">30</i><i class="still" style="--i:6">1</i><i class="still" style="--i:7">2</i><i class="still" style="--i:8">3</i><i class="still" style="--i:9">4</i><i class="still" style="--i:10">5</i><i class="still" style="--i:11">6</i><i class="still" style="--i:12">7</i><i class="still" style="--i:13">8</i><i class="call" style="--i:14"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></svg></i><i class="off">10</i><i class="off">11</i><i class="off">12</i><i class="off">13</i></div></div></li>
+        <li class="ff-stop" data-stop="6"><time class="rv" datetime="2026-12-18">18 ธ.ค.</time><h3 class="rv">ลูกค้าตกลงราคา</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="ลูกค้าตกลงราคา งานเฟอร์นิเจอร์ 3.2 ล้านบาทย้ายมาอยู่ในขั้นรอสั่งซื้อ"><div class="pc-say"><span class="pc-face">ธ</span><p><span class="nb">ตกลงราคานี้ค่ะ</span></p></div><div class="pc-lanes"><div><em>คัดกรอง</em><i></i><i></i></div><div><em>สรุปสเปก</em><i></i></div><div><em>เสนอราคา</em><i class="from"></i><i></i><i></i></div><div class="on"><em>รอสั่งซื้อ</em><div class="pc-deal"><em class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg></em><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้าน</bdi><u><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10" /></svg></u></div><i></i></div></div></div></li>
+        <li class="ff-stop" data-stop="7"><time class="rv" datetime="2026-12-22">22 ธ.ค.</time><h3 class="rv">เปิด Order</h3><div class="ff-pic rv" style="--d:.1s" role="img" aria-label="รายการในใบเสนอราคายกไปเป็น Order มูลค่า 3,200,000 บาท ลูกค้ายืนยันแล้ว"><div class="pc-pair"><div class="pc-paper was"><b>ใบเสนอราคา</b><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div></div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg><div class="pc-paper"><b>Order</b><i class="pc-ok">ยืนยัน</i><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg><span>โต๊ะทำงาน</span><span>160 ตัว<br>1,840,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 48 48" aria-hidden="true"><path fill="#5B9BE0" d="M16 1h16a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4z"/><path fill="#13294B" d="M12 26h24a3.500 3.500 0 0 1 0 7H12a3.500 3.500 0 0 1 0-7zM22 33h4v7h-4zM12 39h24v3H12z"/><g fill="#2F5F9E"><circle cx="13" cy="44" r="3"/><circle cx="24" cy="44" r="3"/><circle cx="35" cy="44" r="3"/></g></svg><span>เก้าอี้</span><span>160 ตัว<br>1,040,000</span></div><div class="pc-row"><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#5B9BE0" d="M4 8h34a2 2 0 0 1 2 2v26H2V10a2 2 0 0 1 2-2z"/><path fill="#13294B" d="M42 16h11a3 3 0 0 1 2.600 1.500l5.600 9.500a3 3 0 0 1 .4 1.500V36H42z"/><path fill="#DCEAF8" d="M46 20h6.500l4 7H46z"/><g fill="#0B1B33"><circle cx="14" cy="38" r="6"/><circle cx="50" cy="38" r="6"/></g><g fill="#fff"><circle cx="14" cy="38" r="2.200"/><circle cx="50" cy="38" r="2.200"/></g></svg><span><span class="nb">จัดส่ง</span><wbr><span class="nb">และติดตั้ง</span></span><span>1 งาน<br>320,000</span></div><div class="pc-row is-sum"><b>3,200,000 <small>บาท</small></b></div></div></div></div></li>
       </ol>
-      <div class="ff-side"><div class="mat rv"><div class="ff-dash" data-at="5" role="group" aria-label="ตัวอย่าง Dashboard ผู้จัดการฝ่ายขาย">
+      <div class="ff-side"><div class="mat rv"><div class="ff-dash" data-at="6" role="group" aria-label="ตัวอย่าง Dashboard ผู้จัดการฝ่ายขาย">
         <div class="ff-top"><b>Dashboard ผู้จัดการฝ่ายขาย</b><span data-day>18 ธ.ค.</span></div>
         <div class="ff-goal">
           <span class="ff-pct" data-pct>104%</span>
@@ -2269,9 +2288,9 @@
   // Dashboard เปลี่ยนตามวันของงานที่เลื่อนถึง
   const dash = document.querySelector('.ff-dash'), $ = (s) => dash.querySelector(s);
   const stops = [...document.querySelectorAll('.ff-stop')];
-  const REST = { Qualify: 3.28, Develop: 5.02, Propose: 5.51, Close: 2.19 }, AT = [, , 'Develop', 'Propose', 'Propose', 'Close'];
+  const REST = { Qualify: 3.28, Develop: 5.02, Propose: 5.51, Close: 2.19 }, AT = [, , 'Qualify', 'Develop', 'Propose', 'Propose', 'Close'];
   // ภาพที่รอเล่นตอนเลื่อนถึงวันของมัน พร้อมกับที่ Dashboard เปลี่ยน
-  const waits = { 2: stops[1].querySelector('.pc-lanes'), 3: stops[2].querySelector('.ff-pic'), 4: document.querySelector('.pc-cal'), 5: stops[4].querySelector('.pc-lanes'), 6: stops[5].querySelector('.ff-pic') };
+  const waits = { 2: stops[1].querySelector('.ff-pic'), 3: stops[2].querySelector('.pc-lanes'), 4: stops[3].querySelector('.ff-pic'), 5: document.querySelector('.pc-cal'), 6: stops[5].querySelector('.pc-lanes'), 7: stops[6].querySelector('.ff-pic') };
   const zero = (s) => s.replace(/\d/g, '0');
   // วันที่เลื่อนเข้าตามทางที่เลื่อนหน้า: ลงมา = ขึ้นจากข้างล่าง ย้อนขึ้น = ลงจากข้างบน
   const swap = (el, text, down) => {
@@ -2279,12 +2298,12 @@
     el.textContent = text;
     if (!reducePageMotion.matches) el.animate([{ opacity: 0, transform: 'translateY(' + (down ? 70 : -70) + '%)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.2,.75,.2,1)' });
   };
-  const quiet = (n) => document.documentElement.lang === 'en' ? (n === 4 ? '1 deal' : '0 deals') : (n === 4 ? '1 งาน' : '0 งาน');
+  const quiet = (n) => document.documentElement.lang === 'en' ? (n === 5 ? '1 deal' : '0 deals') : (n === 5 ? '1 งาน' : '0 งาน');
   const go = (n) => {
     const was = Number(dash.dataset.at);
     if (was === n) return;
     dash.dataset.at = n;
-    roll($('[data-pct]'), Math.round((6.67 + 2.81 + (n > 4 ? 3.2 : 0)) / 12.2 * 100) + '%');
+    roll($('[data-pct]'), Math.round((6.67 + 2.81 + (n > 5 ? 3.2 : 0)) / 12.2 * 100) + '%');
     for (const k in waits) if (n >= k) waits[k].classList.remove('hold');
     swap($('[data-day]'), stops[n - 1].querySelector('time').textContent, n > was);
     for (const k in REST) roll($('[data-stage="' + k + '"]'), (REST[k] + (AT[n] === k ? 3.2 : 0)).toFixed(1));
@@ -2412,15 +2431,25 @@
     ['.ff-stop[data-stop="1"] .pc-face', 'T'],
     ['.ff-stop[data-stop="1"] .pc-say > p', '<span class="nb">Could you quote for</span> <span class="nb">160 desks and chairs?</span>'],
     ['.ff-stop[data-stop="1"] .pc-lead > p', '<b><span class="nb">Thidarat Boonruang</span></b><span><span class="nb">Fah Lang Fon Trading</span></span>'],
-    ['.ff-stop[data-stop="2"] > time', '18 Nov'],
-    ['.ff-stop[data-stop="2"] > h3', 'Opportunity opened'],
+    ['.ff-stop[data-stop="2"] > time', '17 Nov'],
+    ['.ff-stop[data-stop="2"] > h3', 'Lead qualified'],
+    ['.pc-ask:nth-child(1) > span', 'Need'],
+    ['.pc-ask:nth-child(1) > b', '<span class="nb">160 desks</span> <span class="nb">and chairs</span>'],
+    ['.pc-ask:nth-child(2) > span', 'Budget'],
+    ['.pc-ask:nth-child(2) > b', '<span class="nb">Up to</span> <span class="nb">3.5 million baht</span>'],
+    ['.pc-ask:nth-child(3) > span', 'Decision maker'],
+    ['.pc-ask:nth-child(3) > b', '<span class="nb">Managing director</span>'],
+    ['.pc-ask:nth-child(4) > span', 'Needed by'],
+    ['.pc-ask:nth-child(4) > b', '<span class="nb">End of January</span>'],
+    ['.ff-stop[data-stop="3"] > time', '18 Nov'],
+    ['.ff-stop[data-stop="3"] > h3', 'Spec finalised'],
     ['.pc-lanes > div:nth-child(1) > em', 'Qualify'],
     ['.pc-lanes > div:nth-child(2) > em', 'Develop'],
     ['.pc-lanes > div:nth-child(3) > em', 'Propose'],
     ['.pc-lanes > div:nth-child(4) > em', 'Close'],
     ['.pc-lanes .pc-deal > bdi', 'million'],
-    ['.ff-stop[data-stop="3"] > time', '24 Nov'],
-    ['.ff-stop[data-stop="3"] > h3', 'Quotation sent'],
+    ['.ff-stop[data-stop="4"] > time', '24 Nov'],
+    ['.ff-stop[data-stop="4"] > h3', 'Quotation sent'],
     ['.is-sent .pc-paper > b', 'Quotation'],
     ['.is-sent .pc-paper > p', 'To: Fah Lang Fon Trading'],
     ['.is-sent .pc-row:nth-of-type(1) > span:nth-of-type(1)', 'Desks<small>160 units</small>'],
@@ -2428,9 +2457,9 @@
     ['.is-sent .pc-row:nth-of-type(3) > span:nth-of-type(1)', '<span class="nb">Delivery and</span><wbr> <span class="nb">installation</span><small>1 job</small>'],
     ['.is-sent .pc-row.is-sum > span', 'Total'],
     ['.is-sent .pc-row.is-sum small', 'THB'],
-    ['.ff-stop[data-stop="3"] .pc-won', 'Sent'],
-    ['.ff-stop[data-stop="4"] > time', '9 Dec'],
-    ['.ff-stop[data-stop="4"] > h3', 'Follow-up call'],
+    ['.ff-stop[data-stop="4"] .pc-won', 'Sent'],
+    ['.ff-stop[data-stop="5"] > time', '9 Dec'],
+    ['.ff-stop[data-stop="5"] > h3', 'Follow-up call'],
     ['.pc-cal > .wd:nth-child(1)', 'Mo'],
     ['.pc-cal > .wd:nth-child(2)', 'Tu'],
     ['.pc-cal > .wd:nth-child(3)', 'We'],
@@ -2438,12 +2467,12 @@
     ['.pc-cal > .wd:nth-child(5)', 'Fr'],
     ['.pc-cal > .wd:nth-child(6)', 'Sa'],
     ['.pc-cal > .wd:nth-child(7)', 'Su'],
-    ['.ff-stop[data-stop="5"] > time', '18 Dec'],
-    ['.ff-stop[data-stop="5"] > h3', 'Price agreed'],
-    ['.ff-stop[data-stop="5"] .pc-face', 'T'],
-    ['.ff-stop[data-stop="5"] .pc-say > p', '<span class="nb">We\'re happy</span> <span class="nb">with that price.</span>'],
-    ['.ff-stop[data-stop="6"] > time', '22 Dec'],
-    ['.ff-stop[data-stop="6"] > h3', 'Order created'],
+    ['.ff-stop[data-stop="6"] > time', '18 Dec'],
+    ['.ff-stop[data-stop="6"] > h3', 'Price agreed'],
+    ['.ff-stop[data-stop="6"] .pc-face', 'T'],
+    ['.ff-stop[data-stop="6"] .pc-say > p', '<span class="nb">We\'re happy</span> <span class="nb">with that price.</span>'],
+    ['.ff-stop[data-stop="7"] > time', '22 Dec'],
+    ['.ff-stop[data-stop="7"] > h3', 'Order created'],
     ['.pc-paper.was > b', 'Quotation'],
     ['.pc-pair .pc-row:nth-of-type(1) > span:nth-of-type(1)', 'Desks'],
     ['.pc-pair .pc-row:nth-of-type(2) > span:nth-of-type(1)', 'Chairs'],
@@ -2452,7 +2481,7 @@
     ['.pc-pair .pc-row:nth-of-type(2) > span:nth-of-type(2)', '160 units<br>1,040,000'],
     ['.pc-pair .pc-row:nth-of-type(3) > span:nth-of-type(2)', '1 job<br>320,000'],
     ['.pc-pair .pc-row.is-sum small', 'THB'],
-    ['.ff-stop[data-stop="6"] .pc-ok', 'Confirmed'],
+    ['.ff-stop[data-stop="7"] .pc-ok', 'Confirmed'],
     ['.ff-top > b', 'Sales manager dashboard'],
     ['.ff-goal > p', 'Forecast<span><br>against this quarter\'s target</span>'],
     ['.ff-legend li:nth-child(1)', '<i style="background:var(--won)"></i>Won'],
@@ -2515,11 +2544,12 @@
     ['#film-sales', 'aria-label', 'Clip: will we hit target this quarter?'],
     ['#film-sales .film-close', 'aria-label', 'Close clip'],
     ['.ff-stop[data-stop="1"] > .ff-pic', 'aria-label', 'A customer asks for a price on 160 desks and chairs; the salesperson records a lead: Thidarat Boonruang, Fah Lang Fon Trading'],
-    ['.ff-stop[data-stop="2"] > .ff-pic', 'aria-label', 'Sales board with four stages, Qualify, Develop, Propose and Close; the 3.2 million baht furniture deal is in Develop'],
-    ['.ff-stop[data-stop="3"] > .ff-pic', 'aria-label', 'Quotation for 160 desks and 160 chairs with delivery and installation, 3,200,000 baht in total, sent to the customer'],
-    ['.ff-stop[data-stop="4"] > .ff-pic', 'aria-label', 'Calendar: quotation sent on 24 November, no contact for over 14 days, so the salesperson calls the customer on 9 December'],
-    ['.ff-stop[data-stop="5"] > .ff-pic', 'aria-label', 'The customer agrees the price; the 3.2 million baht furniture deal moves to Close'],
-    ['.ff-stop[data-stop="6"] > .ff-pic', 'aria-label', 'The quotation lines carry over to a 3,200,000 baht order; the customer has confirmed'],
+    ['.ff-stop[data-stop="2"] > .ff-pic', 'aria-label', 'The salesperson talks to the customer until four things are known: 160 desks and chairs, a budget of up to 3.5 million baht, the managing director decides, needed before the end of January'],
+    ['.ff-stop[data-stop="3"] > .ff-pic', 'aria-label', 'Sales board with four stages, Qualify, Develop, Propose and Close; the 3.2 million baht furniture deal moves from Qualify to Develop'],
+    ['.ff-stop[data-stop="4"] > .ff-pic', 'aria-label', 'Quotation for 160 desks and 160 chairs with delivery and installation, 3,200,000 baht in total, sent to the customer'],
+    ['.ff-stop[data-stop="5"] > .ff-pic', 'aria-label', 'Calendar: quotation sent on 24 November, no contact for over 14 days, so the salesperson calls the customer on 9 December'],
+    ['.ff-stop[data-stop="6"] > .ff-pic', 'aria-label', 'The customer agrees the price; the 3.2 million baht furniture deal moves to Close'],
+    ['.ff-stop[data-stop="7"] > .ff-pic', 'aria-label', 'The quotation lines carry over to a 3,200,000 baht order; the customer has confirmed'],
     ['.ff-dash', 'aria-label', 'Sample sales manager dashboard'],
     ['.ld-board', 'aria-label', 'Sample lead dashboard'],
     ['.ld-rate', 'aria-label', 'Lead Generation Rate: new leads by month, August to December'],
