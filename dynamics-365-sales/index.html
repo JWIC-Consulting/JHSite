@@ -162,11 +162,22 @@
 </script>
 <script>
   document.documentElement.classList.add('rv-on');   // .rv เริ่มจางไว้เฉพาะเมื่อมี JS
-  // ฉากปีใหม่โหลดมาทีหลัง: เผื่อที่ใน hero ตั้งแต่ก่อนวาดหน้า หัวเรื่องจะได้ไม่กระโดด (วันเดียวกับ new-year ใน SEASONS)
+  // ฉากเทศกาลขึ้นหลังวาดหน้า: เผื่อที่ใน hero ตั้งแต่ก่อนวาด หัวเรื่องจะได้ไม่กระโดด (วันชุดเดียวกับ SEASONS ท้ายหน้า แก้ที่นั่นต้องแก้ที่นี่)
   {
-    const day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(5, 10);
+    const now = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
     const test = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get('season');
-    if (test ? test === 'new-year' : day >= '12-31' || day <= '01-04') document.documentElement.classList.add('so-ny');
+    const on = (ids, days) => test ? ids.split(' ').includes(test) : days.split(' ').some(x => {
+      const [from, to] = x.split('/'), d = from.length > 5 ? now : now.slice(5);
+      return d >= from && d <= to;
+    });
+    const room = document.documentElement.classList;
+    if (on('new-year', '12-31/12-31 01-01/01-04')) room.add('so-ny');
+    else if (on('chinese-new-year', '2027-02-03/2027-02-07 2028-01-23/2028-01-27 2029-02-10/2029-02-14 2030-01-31/2030-02-04')) room.add('so-fest', 'so-lion');
+    else if (on('christmas valentine songkran easter mothers-day mid-autumn halloween loy-krathong',
+      '12-24/12-30 02-12/02-14 04-11/04-15 08-10/08-12 10-27/10-31' +
+      ' 2027-03-25/2027-03-28 2028-04-13/2028-04-16 2029-03-29/2029-04-01 2030-04-18/2030-04-21' +
+      ' 2027-09-12/2027-09-16 2028-09-30/2028-10-04 2029-09-19/2029-09-23 2030-09-09/2030-09-13' +
+      ' 2027-11-10/2027-11-14 2028-10-29/2028-11-02 2029-11-17/2029-11-21 2030-11-06/2030-11-10')) room.add('so-fest');
   }
   // มาจากลิงก์ที่มี #section: ลงที่ section ทันที ไม่ไถยาวจากหัวหน้า (ชุดเดียวกับหน้าแรก)
   if (location.hash) {
@@ -862,19 +873,21 @@
   .frag { padding: 10px; border-radius: 16px; background: #fff; box-shadow: var(--lift); }
   /* 1. opening: words left, the pipeline funnel right, past the column's edge */
   .so { padding: 72px 0 136px; }
-  .so-grid { display: grid; grid-template-columns: minmax(0, 456px) minmax(0, 1fr); gap: 72px; align-items: center; }
+  /* the film takes the homepage's room: the same columns, the same 16:9 frame (owner, 28 Dec 2026) */
+  .so-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; min-height: 400px; }
   .so h1 { margin: 0; font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 600; font-size: clamp(2.1rem, 4vw, 3.1rem); line-height: 1.24; letter-spacing: -.02em; color: var(--sales-ink); }
   .so .sp-lead { font-size: 1.2rem; }
   .so .sb { margin-top: 34px; }
-  .so-shot { position: relative; margin-right: calc(-1 * clamp(0px, (100vw - 1240px) / 2, 110px)); }
-  .so-shot .mat > picture img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0; }
+  .so-shot { position: relative; }
+  .so-shot .mat { --mat: 14px; }
+  .so-shot .mat > picture img { aspect-ratio: 16 / 9; object-fit: cover; }
   /* the 72 s film (owner approved, 25 Dec 2026): the site's own play button and dialog, over the pipeline funnel, on its tallest band */
   .so-film { position: absolute; inset: 0; border-radius: inherit; }
-  .so-film .hero-play { left: 49%; top: 56%; }
+  .so-film .hero-play { left: 46.4%; top: 55.2%; }
   .so-film:hover .hero-play { background: var(--sales-navy-mid); transform: translate(-50%, -50%) scale(1.06); }
   .so-film:focus-visible { outline: 3px solid var(--sales-navy-mid); outline-offset: 4px; }
   @media (max-width: 700px) {
-    .so-film .hero-play { left: 44.7%; top: 53.5%; width: 42px; height: 42px; }
+    .so-film .hero-play { left: 46.6%; top: 55.5%; width: 42px; height: 42px; }
   }
   .film::backdrop { background: rgba(11,27,51,.86); }
   .film-close, .film-close:hover { background: var(--sales-navy-mid); }
@@ -1003,7 +1016,6 @@
   }
   /* no room: the bar would wrap onto two rows */
   @media (max-width: 700px) {
-    .so-shot .mat > picture img { aspect-ratio: 244 / 227; } /* its own capture from a narrow window, so the whole chart stays readable */
     /* the paper keeps what a phone can read: whose it is, the lines, the sum */
     .qd { padding: 20px 16px 24px; font-size: .84rem; }
     .qd-top { grid-template-columns: 40px minmax(0, 1fr); }
@@ -1025,19 +1037,19 @@
      The hero's shapes move behind the frame and end 32px under it, the line the festival figures stand on */
   @media (max-width: 900px) {
     .so { padding-bottom: 72px; }
-    .so-grid { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+    .so-grid { grid-template-columns: minmax(0, 1fr); gap: 72px; min-height: 0; }
     .so-shot { width: 100%; max-width: 560px; margin-inline: auto; }
     .so .shape { display: none; }
   }
   @media screen and (max-width: 900px) {
     .so-shot { order: -1; }
     .so-shot::before, .so-shot::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
-    .so-shot::before { right: calc(50% - 50vw - 160px); bottom: -172px; width: 620px; height: 620px; clip-path: inset(0 0 140px); border-radius: 50%; background: linear-gradient(205deg, #B9D6F3 8%, var(--sales-blue) 92%); }
-    .so-shot::after { left: calc(50% - 50vw); bottom: -172px; width: 56vw; height: 320px; clip-path: inset(0 0 140px); border-radius: 0 64px 0 0; background: linear-gradient(200deg, #2F5F9E, var(--sales-navy) 70%); }
+    .so-shot::before { right: calc(50% - 50vw - 80px); bottom: -136px; width: 460px; height: 460px; clip-path: inset(0 0 104px); border-radius: 50%; background: linear-gradient(205deg, #B9D6F3 8%, var(--sales-blue) 92%); }
+    .so-shot::after { left: calc(50% - 50vw); bottom: -172px; width: 62vw; height: 320px; clip-path: inset(0 0 140px); border-radius: 0 64px 0 0; background: linear-gradient(200deg, #2F5F9E, var(--sales-navy) 70%); }
   }
-  @media screen and (max-width: 430px) {
-    .so-shot::before { right: calc(50% - 50vw - 170px); bottom: -116px; width: 440px; height: 440px; clip-path: inset(0 0 84px); }
-    .so-shot::after { bottom: -116px; width: 50vw; height: 224px; clip-path: inset(0 0 84px); border-radius: 0 48px 0 0; }
+  @media screen and (max-width: 500px) {
+    .so-shot::before { right: calc(50% - 50vw - 110px); bottom: -125px; width: 320px; height: 320px; clip-path: inset(0 0 93px); }
+    .so-shot::after { bottom: -125px; height: 233px; clip-path: inset(0 0 93px); border-radius: 0 48px 0 0; }
   }
   @media (max-width: 1040px) {
     .adds { gap: 60px; }
@@ -1077,16 +1089,17 @@
   /* hero */
   .so-shot .mat > picture { display: block; overflow: hidden; border-radius: var(--sales-r-shot); }
   @media (min-width: 901px) {
-    .so .s2 { left: 41%; width: 27%; height: 330px; border-radius: 72px 0 0 0; }
+    .so .s2 { left: calc(50% - 8px); width: 27%; height: 330px; border-radius: 72px 0 0 0; }
+  }
+  @media (min-width: 901px) and (max-width: 1100px) {
+    .so-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 82px; }
+    .so .s2 { left: calc(57.5% - 36px); }
+    .so .s1 { right: -300px; }  /* its edge clears the heading */
+    .so-film .hero-play { width: 48px; height: 48px; }
+    .so-film .hero-play svg { width: 21px; height: 21px; }
   }
   @media (min-width: 901px) and (max-width: 1240px) {
-    .so-grid { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; }
     .so h1 { font-size: min(4vw, 2.75rem); }  /* one line in the narrower column */
-  }
-  @media (min-width: 901px) and (max-width: 1040px) {
-    .so-grid { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 40px; }
-    .so h1 { font-size: 2.2rem; }
-    .so .s2 { left: 400px; }
   }
   /* thailand */
   #sales-thailand h2 { font-size: clamp(1.8rem, 2.55vw, 2.3rem); }
@@ -1495,13 +1508,21 @@
     .ld-wait .ld-pt b, .ld-run .ld-pt:not(.on) b { opacity: 0; translate: 6px 8px; }
   }
   /* the hero's own card of the same deal */
-  .so .so-deal { position: absolute; left: -54px; bottom: -112px; width: 172px; outline: 4px solid #fff; }
-  @media (max-width: 1240px) { .so .so-deal { left: -86px; } }  /* clears the funnel's first stage name */
+  .so .so-deal { position: absolute; left: -66px; bottom: -100px; width: 150px; outline: 4px solid #fff; }
   /* the edge parts it from the navy shape behind */
   .rv-on .so-deal.rv { opacity: 1; }
   /* rises into place solid: see-through, the frame behind showed in it */
-  .so-deal .gd { width: 88px; height: 66px; }
-  .so-deal span { height: 92px; }
+  .so-deal .gd { width: 76px; height: 57px; }
+  .so-deal span { height: 76px; }
+  :lang(en) .so-deal bdi { font-size: .9375rem; }
+  @media (max-width: 1100px) {
+    .so .so-deal { left: -68px; width: 128px; }  /* stops short of the legend under the funnel */
+    .so-deal .gd { width: 64px; height: 48px; }
+    .so-deal span { height: 62px; }
+    .so-deal b { font-size: 1.25rem; }
+    .so-deal bdi { font-size: .9375rem; }
+    :lang(en) .so-deal bdi { font-size: .875rem; }
+  }
   /* the quotation: only what the solution adds stays in words, the rest of the paper is grey lines */
   #sales-faq .fq summary { grid-template-columns: minmax(0, 1fr) 24px; font-size: 1.25rem; }
   #sales-faq .fq details p { padding-left: 0; font-size: 1.125rem; color: #3B4C63; }
@@ -1790,6 +1811,7 @@
   }
   @media (max-width: 600px) {
     .so { padding-top: 24px; }
+    .so-shot .mat { --mat: 8px; }
   }
   html.season-muted { filter: saturate(.3); }  /* วันนวมินทรมหาราช · ใส่ที่ html เท่านั้น ถ้าใส่ที่ body แถบเมนูกับแถบคุกกี้จะเลิกเกาะจอ */
   /* ---- ธีมเทศกาลใน hero (.season) ----
@@ -1873,13 +1895,13 @@
   @media screen and (min-width: 901px) {
     .so .sn-desk, .so .season-sky:not(:empty) { top: -84px; bottom: -136px; }
     /* ตัวละครยืนบนขอบบนของภาพจอ: เพิ่มที่ว่างด้านบนให้พ้นแถบเมนู ปีใหม่มีป้าย HAPPY NEW YEAR เหนือเลขปีอีกชั้น */
-    .so:has(.season > svg) { padding-top: 132px; }
+    :is(.so-fest .so, .so:has(.season > svg)) { padding-top: 132px; }
     .so:has(.season > svg) :is(.sn-desk, .season-sky:not(:empty)) { top: -132px; }
-    .so:has(.season > .snN-y, .season > svg > path[stroke="#B87A0E"]) { padding-top: 204px; }  /* สิงโตตรุษจีนสูงเท่าป้ายปีใหม่ */
+    :is(.so-ny .so, .so-lion .so, .so:has(.season > .snN-y, .season > svg > path[stroke="#B87A0E"])) { padding-top: 204px; }  /* สิงโตตรุษจีนสูงเท่าป้ายปีใหม่ */
     .so:has(.season > .snN-y, .season > svg > path[stroke="#B87A0E"]) :is(.sn-desk, .season-sky:not(:empty)) { top: -204px; }
   }
   @media screen and (max-width: 900px) {
-    .so:has(.season > svg) .so-shot { padding-bottom: 44px; }  /* ที่ยืนของตัวละครใต้ภาพ ไม่ทับชื่อขั้นและตัวเลข */
+    :is(.so-fest .so, .so:has(.season > svg)) .so-shot { padding-bottom: 44px; }  /* ที่ยืนของตัวละครใต้ภาพ ไม่ทับชื่อขั้นและตัวเลข */
     .so-ny .so { padding-top: 44px; }  /* ป้ายปีใหม่อยู่ระหว่างแถบเมนูกับกราฟ ไม่โดนตัดและไม่บังกราฟ */
     .so-ny .so:has(.season) .so-shot { padding-bottom: 84px; }  /* เลขปีกับสายรุ้งสูงกว่าชิ้นอื่น */
     .so .sn-phone:has(> .snN-bu) { top: -44px; }
@@ -1888,14 +1910,18 @@
     .so .sn-phone .snN-pp { translate: 0 24px; }  /* พลุกระดาษอยู่ต่ำ สายรุ้งไม่พาดตัวหนังสือ */
     .so .sn-phone .snN-pp + .snN-pp { --w: 62px !important; translate: 0 4px; }  /* ตัวซ้ายเล็กลง สายรุ้งไม่ทับคำอธิบายสีใต้กราฟ (--w อยู่ใน style ของฉาก) */
   }
+  @media screen and (min-width: 400px) and (max-width: 900px) {
+    .so-ny .so { padding-top: 60px; }  /* ธงกว้างตามจอ จึงห้อยต่ำกว่าบนมือถือ */
+    .so .sn-phone:has(> .snN-bu) { top: -60px; }
+  }
   @media screen and (min-width: 431px) and (max-width: 900px) {
-    html:not(.so-ny) .so:has(.season > svg) .so-shot { padding-bottom: clamp(72px, 10vw, 90px); }  /* ฉากกว้างตามจอ ดอกไม้จึงสูงกว่าบนมือถือ */
+    html:not(.so-ny) :is(.so-fest .so, .so:has(.season > svg)) .so-shot { padding-bottom: clamp(72px, 10vw, 90px); }  /* ฉากกว้างตามจอ ดอกไม้จึงสูงกว่าบนมือถือ */
   }
   @media screen and (min-width: 560px) and (max-width: 700px) {
     .so .sn-phone .snN-bu + .snN-pp { display: none; }  /* ข้างกรอบไม่มีที่ จะไปอยู่หลังเลข 7 */
   }
-  @media screen and (max-width: 430px) {
-    .so-ny .so .so-shot::after { height: 304px; }  /* มุมโค้งอยู่หลังกรอบ */
+  @media screen and (max-width: 500px) {
+    .so-ny .so .so-shot::after { height: 313px; }  /* มุมโค้งอยู่หลังกรอบ */
   }
   @media screen and (min-width: 701px) and (max-width: 900px) {
     .so .sn-phone .snN-pp + .snN-pp { --w: 56px !important; --x: calc((100vw - 560px) / 4) !important; translate: 0 4px; }  /* อยู่ในที่ว่างซ้ายมือของกรอบ */
@@ -1980,7 +2006,7 @@
       <a class="sb" href="#contact"><span>นัดปรึกษา พร้อม Demo ระบบฟรี</span><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></i></a>
     </div>
     <div class="so-shot">
-      <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-pipeline-m.webp"><img src="/img/sales-pipeline.webp" width="1680" height="1050" alt="กราฟกรวยงานขายใน Dynamics 365 Sales แสดงงานขาย 16 งาน มูลค่ารวม 19.66 ล้านบาท แยกตามขั้นตอนการขาย"></picture>
+      <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-pipeline-m.webp"><img src="/img/sales-pipeline.webp" width="1760" height="990" alt="กราฟกรวยงานขายใน Dynamics 365 Sales แสดงงานขาย 16 งาน มูลค่ารวม 19.66 ล้านบาท แยกตามขั้นตอนการขาย"></picture>
         <a class="so-film" href="/video/sales.mp4" data-film="film-sales" aria-label="เล่นคลิป ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ (1 นาที 11 วินาที)"><span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span></a></div>
       <div class="pc-deal so-deal rv" style="--d:.5s" role="img" aria-label="งานขายเฟอร์นิเจอร์สำนักงาน มูลค่า 3.2 ล้านบาท"><span><svg class="gd" viewBox="0 0 64 48" aria-hidden="true"><path fill="#9CC3EC" d="M19 1h24a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H19a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"/><path fill="#5B9BE0" d="M29 17h4v5h-4z"/><path fill="#13294B" d="M4 21h56a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM6 28h4v19H6z"/><path fill="#2F5F9E" d="M40 28h18v17a2 2 0 0 1-2 2H42a2 2 0 0 1-2-2z"/><path fill="#DCEAF8" d="M45 33h8v2h-8zM45 40h8v2h-8z"/></svg></span><b>3.2</b> <bdi>ล้านบาท</bdi></div>
       <!-- ธีมเทศกาล: สำเนาของหน้าแรก -->
