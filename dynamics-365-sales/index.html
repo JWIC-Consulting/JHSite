@@ -933,15 +933,7 @@
   .fq summary:hover { color: var(--sales-navy-mid); }
   .fq summary::-webkit-details-marker { display: none; }
   .fq summary::after { content: ""; width: 11px; height: 11px; margin-left: 6px; border: solid var(--sales-navy-mid); border-width: 0 2px 2px 0; translate: 0 -2px; transform: rotate(45deg); transition: transform .4s var(--ease), translate .4s var(--ease); }
-  .fq [open] summary::after { translate: 0 3px; transform: rotate(-135deg); }
-  /* the answer slides open and shut: the homepage's FAQ does the same. a browser without ::details-content opens it at once */
-  @supports selector(::details-content) {
-    @media screen and (prefers-reduced-motion: no-preference) {
-      .fq details { interpolate-size: allow-keywords; }
-      .fq details::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size .4s var(--ease), opacity .3s ease, content-visibility .4s allow-discrete; }
-      .fq details[open]::details-content { block-size: auto; opacity: 1; }
-    }
-  }
+  .fq [open]:not(.shut) summary::after { translate: 0 3px; transform: rotate(-135deg); }
   .fq details p { max-width: 42em; padding: 0 0 22px 42px; color: var(--ui-muted); }
   /* contact: the existing section, drawn as the closing panel */
   section#contact { padding: var(--sec) 0; color: #C9D7EA; background: var(--sales-navy); }
@@ -1878,7 +1870,7 @@
       <p class="sp-lead"><span class="nb">ตัวอย่าง Dashboard</span> <span class="nb">จากกราฟมาตรฐาน</span><wbr><span class="nb">ของ Dynamics 365 Sales</span></p>
     </div>
     <div class="mat rv ld" style="--d:.1s"><div class="ld-board" data-src="all" role="group" aria-label="ตัวอย่าง Dashboard ของ Lead">
-      <div class="ld-rate" role="group" aria-label="Lead Generation Rate: Lead ใหม่รายเดือน ส.ค. ถึง ธ.ค.">
+      <div class="ld-rate" role="group" aria-label="Lead Generation Rate: Lead ใหม่รายเดือน Aug ถึง Dec">
         <h3>Lead Generation Rate</h3>
         <div class="ld-now"><b data-ld="now">96</b><p><span class="ld-new"><span class="nb">Lead ใหม่</span><wbr><span class="nb">ในเดือนธันวาคม</span></span><br><span class="ld-up"><b data-ld="up">+66%</b> <span class="ld-vs nb">จากเดือนพฤศจิกายน</span></span></p></div>
         <div class="ld-plot">
@@ -1888,7 +1880,7 @@
             <span class="ld-pt" style="--i:0;--v:0.18"><b>18</b></span><span class="ld-pt" style="--i:1;--v:0.24"><b>24</b></span><span class="ld-pt" style="--i:2;--v:0.37"><b>37</b></span><span class="ld-pt" style="--i:3;--v:0.58"><b>58</b></span><span class="ld-pt" style="--i:4;--v:0.96"><b>96</b></span>
             <i class="ld-tip" aria-hidden="true"></i>
           </div>
-          <div class="ld-months" aria-hidden="true"><span>ส.ค.</span><span>ก.ย.</span><span>ต.ค.</span><span>พ.ย.</span><span>ธ.ค.</span></div>
+          <div class="ld-months" aria-hidden="true"><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
         </div>
       </div>
       <div class="ld-side">
@@ -2161,6 +2153,22 @@
     dialog.shut = el.animate([now, fromSpot(el, spot)], { duration: 300, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' });
     dialog.shut.onfinish = () => { dialog.close(); still(dialog); };
   };
+  // คำถามและรายละเอียดที่พับไว้ (<details>) เลื่อนเปิดปิด: วัดความสูงเองทั้งสองปลาย เพราะ Safari กับ Firefox เลื่อนไปหา height: auto ด้วย CSS ไม่ได้
+  // กดซ้ำกลางทาง = เลื่อนกลับจากตรงที่เห็นอยู่ · .shut = กำลังปิด (open ยังอยู่จนเลื่อนจบ) · ฟังที่ document ตัวนับ faq_open ที่ summary จึงเห็น open ก่อนเปลี่ยน
+  document.addEventListener('click', (e) => {
+    const d = e.target.closest('summary')?.parentElement;
+    if (!d || e.defaultPrevented || reducePageMotion.matches) return;
+    e.preventDefault();
+    const high = () => parseFloat(getComputedStyle(d).height), body = [...d.children].slice(1), shut = d.open && !d.matches('.shut');
+    const from = high(), seen = body.map((x) => (d.open ? getComputedStyle(x).opacity : 0));
+    d.fold?.forEach((a) => a.cancel());
+    d.classList.remove('shut'); d.open = !shut;
+    const to = high();
+    d.open = true; d.classList.toggle('shut', shut); d.style.overflow = 'clip';
+    d.fold = [d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 400, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' }),
+      ...body.map((x, i) => x.animate([{ opacity: seen[i] }, { opacity: shut ? 0 : 1 }], { duration: 300, easing: 'ease', fill: 'forwards' }))];
+    d.fold[0].onfinish = () => { d.open = !shut; d.classList.remove('shut'); d.style.overflow = ''; d.fold.forEach((a) => a.cancel()); d.fold = null; };
+  });
   // ปุ่ม TH/EN: พื้นของภาษาที่เลือกเลื่อนไปหาปุ่มใหม่ เนื้อหาที่เห็นอยู่ค่อย ๆ ขึ้นเป็นภาษาใหม่ · ตอนโหลดหน้า (tap ไม่มีค่า) ไม่มีอะไรขยับ
   const markLang = (lang, tap) => {
     if (tap && document.querySelector('.lang .on').dataset.lang === lang) return;
@@ -2432,11 +2440,6 @@
     ['#sales-leads .sp-lead', '<span class="nb">A sample dashboard of the standard charts</span> <span class="nb">in Dynamics 365 Sales</span>'],
     ['.ld-new', 'new leads in December'],
     ['.ld-vs', 'on November'],
-    ['.ld-months span:nth-child(1)', 'Aug'],
-    ['.ld-months span:nth-child(2)', 'Sep'],
-    ['.ld-months span:nth-child(3)', 'Oct'],
-    ['.ld-months span:nth-child(4)', 'Nov'],
-    ['.ld-months span:nth-child(5)', 'Dec'],
     ['.ld-src [data-src="all"] > span', 'All sources'],
     ['.ld-src [data-src="web"] > span', 'Website'],
     ['.ld-src [data-src="ref"] > span', 'Referral'],

@@ -1841,7 +1841,7 @@
     border-top: 1px solid rgba(1,74,65,.1);
     color: var(--brand-deep); font-size: 1.05rem;
   }
-  /* ponytail: <details> ล้วน ไม่มี JS — accordion ที่ accessible อยู่แล้วในตัวเบราว์เซอร์ */
+  /* <details> ล้วน accessible อยู่แล้วในตัวเบราว์เซอร์ · การเลื่อนเปิดปิดอยู่ในบล็อกสคริปต์ ui กลาง (ปิด JS = เปิดทันที) */
   .plan-more > summary {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     cursor: pointer; list-style: none;
@@ -1852,25 +1852,9 @@
     border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
     transform: rotate(45deg); transition: transform .4s cubic-bezier(.2,.75,.2,1);
   }
-  .plan-more[open] > summary::after { transform: rotate(-135deg); margin-bottom: -3px; }
-  /* เปิดและปิดจังหวะเดียวกับ FAQ ของหน้า Dynamics 365 Sales: ความสูง .4s เนื้อหาจางเข้าออก .3s
-     เบราว์เซอร์ที่ยังไม่มี ::details-content ได้แค่เนื้อในเลื่อนขึ้นจาง ๆ ตอนเปิด */
-  @supports not selector(::details-content) {
-    .plan-more[open] > :is(.plan-features, .plan-assurance), .faq-list details[open] > p { animation: planReveal .3s ease both; }
-  }
-  @keyframes planReveal { from { opacity: 0; transform: translateY(-8px); } }
-  @supports selector(::details-content) {
-    .plan-more { interpolate-size: allow-keywords; }
-    .plan-more::details-content {
-      block-size: 0; opacity: 0; overflow: clip;
-      transition: block-size .4s cubic-bezier(.2,.75,.2,1), opacity .3s ease, content-visibility .4s allow-discrete;
-    }
-    .plan-more[open]::details-content { block-size: auto; opacity: 1; }
-  }
+  .plan-more[open]:not(.shut) > summary::after { transform: rotate(-135deg); margin-bottom: -3px; }
   @media (prefers-reduced-motion: reduce) {
-    .plan-more > summary::after,
-    .plan-more[open] > .plan-features, .plan-more[open] > .plan-assurance { animation: none; transition: none; }
-    .plan-more::details-content { transition: none; }
+    .plan-more > summary::after { transition: none; }
   }
   .plan-more > summary:hover { color: var(--brand-burgundy-dark); }
   .plan-dark .plan-more > summary:hover { color: var(--brand-pink); }
@@ -1964,12 +1948,12 @@
     /* งอกจากบนลงล่างแทนการเฟด แบบ .bc-item — 28 พ.ย. 2026 */
     transform: scaleY(0); transform-origin: top; transition: transform .34s cubic-bezier(.2,.75,.2,1);
   }
-  .faq-list details:hover, .faq-list details[open] { border-color: var(--brand-mist); }
-  .faq-list details[open]::before { transform: none; }
+  .faq-list details:hover, .faq-list details[open]:not(.shut) { border-color: var(--brand-mist); }
+  .faq-list details[open]:not(.shut)::before { transform: none; }
   .faq-list summary {
     display: flex; align-items: center; gap: 12px;
     cursor: pointer; font-weight: 700; padding: 15px 0;
-    list-style: none; transition: color .2s ease, margin-bottom .4s cubic-bezier(.2,.75,.2,1);
+    list-style: none; transition: color .2s ease;
   }
   .faq-list summary::-webkit-details-marker { display: none; }
   /* ป้ายเลขข้อ — นับจาก counter ไม่ต้องพิมพ์เลขใน HTML เพิ่ม/สลับข้อแล้วเลขไล่เอง */
@@ -1982,37 +1966,27 @@
     border: 1px solid var(--brand-pale);
     transition: background-color .24s ease, color .24s ease, transform .24s ease;
   }
-  .faq-list details[open] summary::before { color: #fff; background: var(--brand-teal); border-color: transparent; }
+  .faq-list details[open]:not(.shut) summary::before { color: #fff; background: var(--brand-teal); border-color: transparent; }
   /* chevron ท้ายคำถาม — สำนวนเดียวกับ .plan-more > summary::after */
   .faq-list summary::after {
     content: ""; flex: 0 0 auto; width: 9px; height: 9px; margin: 0 2px 3px auto;
     border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
     transform: rotate(45deg); opacity: .5; transition: transform .4s cubic-bezier(.2,.75,.2,1), opacity .24s ease;
   }
-  .faq-list details[open] summary::after { transform: rotate(-135deg); margin-bottom: -3px; opacity: 1; }
+  .faq-list details[open]:not(.shut) summary::after { transform: rotate(-135deg); margin-bottom: -3px; opacity: 1; }
   .faq-list summary:hover { color: var(--brand-teal); }
   .faq-list summary:hover::before { transform: translateY(-1px); }
   .faq-list summary:focus-visible { outline: 2px solid var(--brand-burgundy); outline-offset: 4px; border-radius: 8px; }
   .faq-list details[open] summary { border-bottom: 1px solid var(--ui-line); margin-bottom: 12px; }
+  .faq-list .shut summary { border-color: transparent; }
   /* เยื้อง 38px = ป้ายเลข 26 + gap 12 คำตอบจึงตรงคอลัมน์เดียวกับคำถาม (เดิมช่องนี้เป็นป้าย A) */
   .faq-list details > p {
     padding-left: 38px; color: var(--ui-muted); line-height: 1.8;
     padding-bottom: 16px; text-wrap: pretty;
   }
-  /* ไถความสูงตอนเปิดถ้าเบราว์เซอร์รองรับ — ชุดเดียวกับแพ็กเกจ */
-  @supports selector(::details-content) {
-    .faq-list details { interpolate-size: allow-keywords; }
-    .faq-list details::details-content {
-      block-size: 0; opacity: 0; overflow: clip;
-      transition: block-size .4s cubic-bezier(.2,.75,.2,1), opacity .3s ease, content-visibility .4s allow-discrete;
-    }
-    .faq-list details[open]::details-content { block-size: auto; opacity: 1; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .faq-list details, .faq-list details::before, .faq-list summary,
     .faq-list summary::before, .faq-list summary::after { transition: none; }
-    .faq-list details[open] > p { animation: none; }
-    .faq-list details::details-content { transition: none; }
   }
   @media (max-width: 560px) {
     .faq-list details { padding: 2px 16px; }
@@ -3368,10 +3342,6 @@
      (ตัวหนังสืออยู่ที่เดิม เพราะ margin กับ padding หักกันพอดี) */
   .p36-g4.pend { margin: 0; padding-left: 0; padding-right: 0; background: transparent; border-top-color: var(--ui-line); }
   .p36-g4.pend .p36-gl { color: var(--ui-ink); }
-  .p36-note {
-    margin: 20px auto 0; max-width: 760px; text-align: center;
-    font-size: .84rem; line-height: 1.65; color: var(--ui-muted);
-  }
   @media (max-width: 900px) {
     .p36-top { padding: 18px; }
     .p36-step { padding-left: 8px; padding-right: 8px; }
@@ -3565,7 +3535,6 @@
     .plan-price-box { padding: 8px !important; }
     .plan-price-line strong, .plan-price-quote { font-size: 22px !important; }
     .plan-more { margin-top: 6px; }
-    .plan-more::details-content { transition: none !important; }
     .plan-features { gap: 3px; }
     .plan-features li, .plan-assurance, .plan-list-head { font-size: 10.5px !important; line-height: 1.45; }
     .plan-assurance { padding: 6px 8px !important; }
@@ -4172,7 +4141,6 @@
       <div class="p36-narr" id="p36-narr"><div class="p36-narr-now" id="p36-narr-now" aria-live="polite"></div></div>
       <div class="p36-scene" id="p36-scene" aria-hidden="true"></div>
     </div>
-    <p class="p36-note" data-p36="note">ตัวเลขในเดโมเป็นตัวอย่าง คิดด้วยสูตรเดียวกับระบบ ชื่อบริษัทและ<span class="nb">ผู้ให้บริการ</span>เป็นชื่อสมมติ</p>
     </div>
   </div>
 </section>
@@ -5120,6 +5088,22 @@
     dialog.shut = el.animate([now, fromSpot(el, spot)], { duration: 300, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' });
     dialog.shut.onfinish = () => { dialog.close(); still(dialog); };
   };
+  // คำถามและรายละเอียดที่พับไว้ (<details>) เลื่อนเปิดปิด: วัดความสูงเองทั้งสองปลาย เพราะ Safari กับ Firefox เลื่อนไปหา height: auto ด้วย CSS ไม่ได้
+  // กดซ้ำกลางทาง = เลื่อนกลับจากตรงที่เห็นอยู่ · .shut = กำลังปิด (open ยังอยู่จนเลื่อนจบ) · ฟังที่ document ตัวนับ faq_open ที่ summary จึงเห็น open ก่อนเปลี่ยน
+  document.addEventListener('click', (e) => {
+    const d = e.target.closest('summary')?.parentElement;
+    if (!d || e.defaultPrevented || reducePageMotion.matches) return;
+    e.preventDefault();
+    const high = () => parseFloat(getComputedStyle(d).height), body = [...d.children].slice(1), shut = d.open && !d.matches('.shut');
+    const from = high(), seen = body.map((x) => (d.open ? getComputedStyle(x).opacity : 0));
+    d.fold?.forEach((a) => a.cancel());
+    d.classList.remove('shut'); d.open = !shut;
+    const to = high();
+    d.open = true; d.classList.toggle('shut', shut); d.style.overflow = 'clip';
+    d.fold = [d.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 400, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' }),
+      ...body.map((x, i) => x.animate([{ opacity: seen[i] }, { opacity: shut ? 0 : 1 }], { duration: 300, easing: 'ease', fill: 'forwards' }))];
+    d.fold[0].onfinish = () => { d.open = !shut; d.classList.remove('shut'); d.style.overflow = ''; d.fold.forEach((a) => a.cancel()); d.fold = null; };
+  });
   // ปุ่ม TH/EN: พื้นของภาษาที่เลือกเลื่อนไปหาปุ่มใหม่ เนื้อหาที่เห็นอยู่ค่อย ๆ ขึ้นเป็นภาษาใหม่ · ตอนโหลดหน้า (tap ไม่มีค่า) ไม่มีอะไรขยับ
   const markLang = (lang, tap) => {
     if (tap && document.querySelector('.lang .on').dataset.lang === lang) return;
@@ -6481,8 +6465,6 @@
                    en: 'A 150,000-baht overseas consultant: how much VAT do you remit?' },
       demoHint: { th: '<p>ใบแจ้งหนี้ค่าที่ปรึกษาจาก <span class="nb">Overseas Supplier Pte. Ltd.</span> ที่สิงคโปร์ <span class="nb">150,000 บาท</span> ลงบัญชีวันที่ <span class="nb">15 ก.ย. 2569</span> แล้วจ่ายครั้งเดียววันที่ <span class="nb">30 ก.ย. 2569</span></p><p>ตัวเลขทุกตัวคิดด้วยสูตรเดียวกับระบบ</p>',
                   en: "<p>A consulting invoice from <span class=\"nb\">Overseas Supplier Pte. Ltd.</span>, Singapore, for <span class=\"nb\">150,000 baht</span>: posted on <span class=\"nb\">15 Sep 2026</span> and paid in one payment on <span class=\"nb\">30 Sep 2026</span>.</p><p>Every figure uses the system's own formulas.</p>" },
-      note: { th: 'ตัวเลขในเดโมเป็นตัวอย่าง คิดด้วยสูตรเดียวกับระบบ ชื่อบริษัทและผู้ให้บริการเป็นชื่อสมมติ',
-              en: "The figures are an example calculated with the system's own formulas. The company and provider names are fictional." },
       play: { th: 'เล่นทีละขั้น', en: 'Play step by step' },
       stop: { th: 'หยุด', en: 'Stop' },
       step: { th: 'ขั้น', en: 'Step' },
