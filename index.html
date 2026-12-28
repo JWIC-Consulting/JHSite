@@ -735,22 +735,7 @@
   .ci-list svg { width: 20px; height: 20px; flex-shrink: 0; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .ci-list a { text-decoration: none; }
   .ci-list a:hover { text-decoration: underline; }
-  .ci-copy {
-    position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; margin-left: auto; padding: 0 12px 0 10px; white-space: nowrap;
-    font: inherit; font-size: .84rem; cursor: pointer; color: inherit; background: none; border: 1px solid rgba(255,255,255,.34); border-radius: var(--ui-radius-btn); transition: background .125s ease;
-  }
-  .ci-copy::after { content: ""; position: absolute; inset: -5px; }
-  .ci-copy:hover { background: rgba(255,255,255,.1); }
-  #contact .ci-copy svg { width: 17px; height: 17px; stroke: currentColor; }
-  #contact .ci-copy.done svg { stroke-width: 2.6; }
-  .ci-told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (max-width: 1120px) {
-    /* ไม่มีที่ให้คำข้างอีเมล (คำยาวขึ้นตอนกดแล้วด้วย) เหลือไอคอน พอกดแล้วเป็นเครื่องหมายถูก */
-    .ci-copy { flex: 0 0 34px; justify-content: center; width: 34px; padding: 0; }
-    .ci-copy > span { display: none; }
-  }
-  @media (max-width: 374px) { #contact .ci-list { font-size: .92rem; } #contact .cal-line strong { font-size: .95rem; } }   /* อีเมลกับปุ่มคัดลอก และ สอบถามทาง LINE อยู่บรรทัดเดียว */
-  #contact .ci-copy:focus-visible { outline-color: #fff; }
+  @media (max-width: 374px) { #contact .cal-line strong { font-size: .95rem; } }   /* สอบถามทาง LINE อยู่บรรทัดเดียว */
   .contact-form { gap: 16px; }
   /* ปุ่มติดต่อใน #contact (เหลือ LINE ปุ่มเดียวตั้งแต่ถอด Cal.com 27 พ.ย. 2026): ไอคอนนำ ชื่อการกระทำ แล้วบอกว่าใช้ตอนไหน */
   .contact-form .cal-actions { display: grid; gap: 16px; margin-top: 10px; }
@@ -1821,7 +1806,7 @@
   /* รอเล่นตอนเลื่อนถึง (สคริปต์ใส่ .hold): เฉพาะบนจอ พิมพ์ออกมาเห็นครบเสมอ */
   @media screen {
     .plan-price-box.hold .plan-price-was::after { transform: scaleX(0); }
-    .plan-price-box.hold strong, .bx-tbl.hold td:last-child, .ci-arrow.hold { opacity: 0; }
+    .plan-price-box.hold strong, .bx-tbl.hold td:last-child { opacity: 0; }
   }
   .plan-price-line { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; min-width: 0; }
   .plan-price-line strong {
@@ -2093,21 +2078,6 @@
   .line-qr figcaption { line-height: 1.45; }
   .line-qr strong { color: #fff; font-size: 1.15rem; font-weight: 600; }
   @media (max-width: 640px) { .line-qr { display: none; } }
-  /* หัวข้อย้ายมาคอลัมน์ซ้าย + ลูกศรชี้ไปหาปุ่มจองคิวทางขวา */
-  #contact .contact-info .form-heading {
-    display: flex; align-items: center; gap: 18px;
-    margin: 34px 0 0; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.12);
-  }
-  #contact .contact-info .form-heading h3 { margin: 0; color: #fff; font-size: 1.2rem; line-height: 1.5; }
-  .ci-arrow { flex-shrink: 0; color: var(--brand-pink); }
-  .ci-arrow svg {
-    display: block; width: 40px; height: 16px;
-    fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-  }
-  @media (max-width: 900px) {
-    /* คอลัมน์เดียว: ปุ่มไปอยู่ "ข้างล่าง" ไม่ใช่ "ขวา" ลูกศรต้องหมุนตาม */
-    .ci-arrow svg { transform: rotate(90deg); }
-  }
 
   /* ---- topnav บนพื้นสว่าง ---- */
   .topnav { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--ui-line); }
@@ -3490,7 +3460,7 @@
     .topnav .links, .topnav .social, .topnav .lang, .menu-toggle,
     .hero-decor, .season-sky, .sn-wide, .hero-doc, .hero-actions, .hero-learn-link, .hero-partner,
     #business-central .bc-tabs, .feature-tab-scroll, .feature-visual, .feature-link, .tip-film,
-    #reports, .pricing-cta, .plan-more > summary, .form-heading, .contact-form, .ci-copy,
+    #reports, .pricing-cta, .plan-more > summary, .contact-form,
     #pp36, #billing-flow, #vat-service, #bot-rate, #faq, #about, #articles,
     .footer-menu, .footer-app, #cookie-manage, footer a[href="#contact"] { display: none !important; }
 
@@ -4805,12 +4775,6 @@
             <a href="mailto:jirapat@jwicconsulting.com">jirapat@jwicconsulting.com</a>
           </li>
         </ul>
-        <div class="form-heading">
-          <h3><span class="nb">ทักมาถามได้เลย</span> <span class="nb">ไม่ต้องนัดเวลาก่อน</span></h3>
-          <span class="ci-arrow" aria-hidden="true">
-            <svg viewBox="0 0 40 16"><path pathLength="1" d="M0 8h34"/><path pathLength="1" d="M28 2l6 6-6 6"/></svg>
-          </span>
-        </div>
       </div>
       <div class="contact-form">
         <!-- QR = ลิงก์เดียวกับปุ่ม LINE ข้างล่าง (สร้างด้วย D:\Riposte\qr.cjs) — แทนรูปทีมประชุม 28 พ.ย. 2026 -->
@@ -5147,37 +5111,6 @@
     [...document.querySelectorAll('main > * > *, footer > *')].filter((s) => { const r = s.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight; })
       .forEach((s) => s.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 240, easing: 'ease' }));
   };
-  // ปุ่มคัดลอกหลังเบอร์โทร LINE ID และอีเมลใน #contact · สคริปต์สร้างเอง ไม่มี JS ก็ไม่มีปุ่มที่กดไม่ได้
-  // นับเป็น contact_copy ไม่ใช่ contact_click: contact_click ยิง conversion ของ Google Ads
-  const copyButtons = (track) => {
-    const TEXT = { th: ['คัดลอก', 'คัดลอกแล้ว', 'คัดลอกไม่ได้'], en: ['Copy', 'Copied', 'Copy failed'] };
-    const KIND = { tel: ['phone', 'คัดลอกเบอร์โทร', 'Copy phone number'], mai: ['email', 'คัดลอกอีเมล', 'Copy email address'], htt: ['line', 'คัดลอก LINE ID', 'Copy LINE ID'] };
-    const PAGES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg>';
-    const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10"/></svg>';
-    const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>';
-    const list = document.querySelector('#contact .ci-list'), told = document.createElement('p'), all = [];
-    const lang = () => document.documentElement.lang === 'en' ? 'en' : 'th';
-    told.className = 'ci-told'; told.setAttribute('role', 'status'); list.after(told);
-    list.querySelectorAll('a').forEach((a) => {
-      const b = document.createElement('button'), kind = KIND[a.getAttribute('href').slice(0, 3)];
-      b.type = 'button'; b.className = 'ci-copy'; a.closest('li').append(b);
-      const paint = (n) => {
-        b.innerHTML = [PAGES, TICK, CROSS][n] + '<span>' + TEXT[lang()][n] + '</span>';
-        b.setAttribute('aria-label', n ? TEXT[lang()][n] : kind[lang() === 'en' ? 2 : 1]);
-        b.classList.toggle('done', n === 1);
-      };
-      b.addEventListener('click', async () => {
-        let n = 1;
-        try { await navigator.clipboard.writeText(a.textContent.trim()); } catch { n = 2; }
-        clearTimeout(b.back); clearTimeout(told.back);
-        paint(n); told.textContent = TEXT[lang()][n] + ' ' + a.textContent.trim();
-        if (n === 1) { ink(b.querySelector('svg')); track('contact_copy', { method: kind[0], location: 'contact' }); }
-        b.back = setTimeout(paint, 1800, 0); told.back = setTimeout(() => { told.textContent = ''; }, 1800);
-      });
-      paint(0); all.push(paint);
-    });
-    new MutationObserver(() => all.forEach((paint) => paint(0))).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  };
   // ปุ่มยุบลงใต้นิ้วด้านละไม่เกิน 3px ปล่อยแล้วคืนตัว · ชิปในปฏิทินวางบิลไม่ยุบ เพราะลากได้
   document.addEventListener('pointerdown', (e) => {
     const b = e.button === 0 && e.target.closest('button, .cta, .pricing-cta, .sb');
@@ -5240,7 +5173,7 @@
   }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // เล่นครั้งเดียวต่อการเปิดหน้าเมื่อเลื่อนมาถึง: ราคา อัตราแลกเปลี่ยน และลูกศรใน #contact · อยู่ในจอแล้วตอนโหลด = แสดงครบเลย
+  // เล่นครั้งเดียวต่อการเปิดหน้าเมื่อเลื่อนมาถึง: ราคา และอัตราแลกเปลี่ยน · อยู่ในจอแล้วตอนโหลด = แสดงครบเลย
   const onArrive = (el, threshold, play) => {
     if (!el || reducePageMotion.matches) return;
     let first = true;
@@ -5272,8 +5205,6 @@
     });
     setTimeout(say, 2200, 'Ready');
   });
-  const arrow = document.querySelector('.ci-arrow');
-  onArrive(arrow, .9, () => arrow.querySelectorAll('path').forEach((p, i) => ink(p, 200 + i * 330)));
 
   // Microsoft-style pill tabs: accessible click + keyboard navigation
   const featureTabs = Array.from(document.querySelectorAll('.feature-tab'));
@@ -5717,7 +5648,6 @@
     document.getElementById('cookie-accept').focus();
   });
 
-  copyButtons((name, p) => trackSeoEvent(name, p));
 
   // วัดผล Lead หลังได้รับ consent แล้วเท่านั้น
   function trackSeoEvent(eventName, parameters = {}) {
@@ -6916,7 +6846,6 @@
     ['.cal-actions .cal-line .cal-copy', '<strong>Chat on LINE</strong><span>Talk to us right away</span>'],
     ['.line-qr figcaption', '<strong>Scan to add us on LINE</strong>'],
     ['.profile-quote', '<p>I believe ERP implementation has reached a new stage, where businesses can adopt new systems faster and with greater confidence, with AI supporting every step of the journey — from analysis and solution design to development and ongoing support in real-world operations.</p><p>With hands-on experience in ERP consulting and implementation, I am committed to delivering practical solutions that fit your business needs, create measurable value, and make the most of your investment.</p>'],
-    ['.contact-info .form-heading h3', 'Message us — no appointment needed'],
     ['.demo-toggle .dt-open', 'Try the demo'],
     ['.demo-toggle .dt-close', 'Hide the demo'],
     ['#faq h2', 'Frequently Asked Questions'],

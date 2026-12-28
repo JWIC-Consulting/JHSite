@@ -546,19 +546,6 @@
   @media (max-width: 640px) {
     .line-qr { display: none; }
   }
-  #contact .contact-info .form-heading {
-    display: flex; align-items: center; gap: 18px;
-    margin: 34px 0 0; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.12);
-  }
-  #contact .contact-info .form-heading h3 { margin: 0; color: #fff; font-size: 1.2rem; line-height: 1.5; }
-  .ci-arrow { flex-shrink: 0; color: var(--brand-pink); }
-  .ci-arrow svg {
-    display: block; width: 40px; height: 16px;
-    fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
-  }
-  @media (max-width: 900px) {
-    .ci-arrow svg { transform: rotate(90deg); }
-  }
   .topnav { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--ui-line); }
   .topnav .links a, .topnav .links a.is-active { color: var(--ui-ink); }
   .topnav .links a:hover { color: var(--ui-primary); background: rgba(1,47,42,.06); }
@@ -735,7 +722,7 @@
     html { scroll-padding-top: 0; }
     body { background: #fff; color: #10241f; font-size: 13px; }
     *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; }
-    .skip-link, .cookie-bar, .topnav .links, .topnav .social, .topnav .lang, .menu-toggle, .form-heading, .contact-form, .ci-copy, .footer-menu, #cookie-manage, footer a[href="#contact"] { display: none !important; }
+    .skip-link, .cookie-bar, .topnav .links, .topnav .social, .topnav .lang, .menu-toggle, .contact-form, .footer-menu, #cookie-manage, footer a[href="#contact"] { display: none !important; }
     .topnav { position: static; border-bottom: 1px solid #c9d6d2; }
     .topnav .wrap { min-height: 0; padding-block: 0 8px; }
     .wrap { max-width: none; padding-left: 0; padding-right: 0; }
@@ -937,7 +924,6 @@
   .fq details p { max-width: 42em; padding: 0 0 22px 42px; color: var(--ui-muted); }
   /* contact: the existing section, drawn as the closing panel */
   section#contact { padding: var(--sec) 0; color: #C9D7EA; background: var(--sales-navy); }
-  section#contact .contact-info .form-heading { display: none; }
   section#contact .contact-grid { border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   section#contact .contact-info { padding: 0 40px 0 0; border: 0; background: none; }
   section#contact .contact-form { padding: 0; background: none; }
@@ -951,21 +937,6 @@
   section#contact h2 { max-width: 620px; margin-bottom: 36px; font-weight: 600; }
   #contact .ci-list, #contact .ci-list a, #contact .ci-list span { color: var(--sales-on-ink); }
   #contact .ci-role { color: var(--sales-on-ink); }
-  .ci-copy {
-    position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; margin-left: auto; padding: 0 12px 0 10px; white-space: nowrap;
-    font: inherit; font-size: .84rem; cursor: pointer; color: inherit; background: none; border: 1px solid rgba(255,255,255,.34); border-radius: 999px; transition: background .125s ease;
-  }
-  .ci-copy::after { content: ""; position: absolute; inset: -5px; }
-  .ci-copy:hover { background: rgba(255,255,255,.1); }
-  #contact .ci-copy svg { width: 17px; height: 17px; stroke: currentColor; }
-  #contact .ci-copy.done svg { stroke-width: 2.6; }
-  .ci-told { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  @media (max-width: 640px) {
-    /* ไม่มีที่ให้คำข้างอีเมล (คำยาวขึ้นตอนกดแล้วด้วย) เหลือไอคอน พอกดแล้วเป็นเครื่องหมายถูก */
-    .ci-copy { flex: 0 0 34px; justify-content: center; width: 34px; padding: 0; }
-    .ci-copy > span { display: none; }
-  }
-  @media (min-width: 641px) { #contact .ci-list { max-width: 420px; } }   /* ปุ่มคัดลอกอยู่ใกล้ข้อความของมัน */
   @media (min-width: 901px) {
     /* words and details left, the QR and its button in one glass frame right, level with all of them */
     section#contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 72px; }
@@ -2026,12 +1997,6 @@
             <a href="mailto:jirapat@jwicconsulting.com">jirapat@jwicconsulting.com</a>
           </li>
         </ul>
-        <div class="form-heading">
-          <h3><span class="nb">ทักมาถามได้เลย</span> <span class="nb">ไม่ต้องนัดเวลาก่อน</span></h3>
-          <span class="ci-arrow" aria-hidden="true">
-            <svg viewBox="0 0 40 16"><path d="M0 8h34M28 2l6 6-6 6"/></svg>
-          </span>
-        </div>
       </div>
       <div class="contact-form">
         <figure class="line-qr">
@@ -2228,37 +2193,6 @@
     [...document.querySelectorAll('main > * > *, footer > *')].filter((s) => { const r = s.getBoundingClientRect(); return r.height && r.bottom > 0 && r.top < innerHeight; })
       .forEach((s) => s.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 240, easing: 'ease' }));
   };
-  // ปุ่มคัดลอกหลังเบอร์โทร LINE ID และอีเมลใน #contact · สคริปต์สร้างเอง ไม่มี JS ก็ไม่มีปุ่มที่กดไม่ได้
-  // นับเป็น contact_copy ไม่ใช่ contact_click: contact_click ยิง conversion ของ Google Ads
-  const copyButtons = (track) => {
-    const TEXT = { th: ['คัดลอก', 'คัดลอกแล้ว', 'คัดลอกไม่ได้'], en: ['Copy', 'Copied', 'Copy failed'] };
-    const KIND = { tel: ['phone', 'คัดลอกเบอร์โทร', 'Copy phone number'], mai: ['email', 'คัดลอกอีเมล', 'Copy email address'], htt: ['line', 'คัดลอก LINE ID', 'Copy LINE ID'] };
-    const PAGES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg>';
-    const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12l5 5l10 -10"/></svg>';
-    const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>';
-    const list = document.querySelector('#contact .ci-list'), told = document.createElement('p'), all = [];
-    const lang = () => document.documentElement.lang === 'en' ? 'en' : 'th';
-    told.className = 'ci-told'; told.setAttribute('role', 'status'); list.after(told);
-    list.querySelectorAll('a').forEach((a) => {
-      const b = document.createElement('button'), kind = KIND[a.getAttribute('href').slice(0, 3)];
-      b.type = 'button'; b.className = 'ci-copy'; a.closest('li').append(b);
-      const paint = (n) => {
-        b.innerHTML = [PAGES, TICK, CROSS][n] + '<span>' + TEXT[lang()][n] + '</span>';
-        b.setAttribute('aria-label', n ? TEXT[lang()][n] : kind[lang() === 'en' ? 2 : 1]);
-        b.classList.toggle('done', n === 1);
-      };
-      b.addEventListener('click', async () => {
-        let n = 1;
-        try { await navigator.clipboard.writeText(a.textContent.trim()); } catch { n = 2; }
-        clearTimeout(b.back); clearTimeout(told.back);
-        paint(n); told.textContent = TEXT[lang()][n] + ' ' + a.textContent.trim();
-        if (n === 1) { ink(b.querySelector('svg')); track('contact_copy', { method: kind[0], location: 'contact' }); }
-        b.back = setTimeout(paint, 1800, 0); told.back = setTimeout(() => { told.textContent = ''; }, 1800);
-      });
-      paint(0); all.push(paint);
-    });
-    new MutationObserver(() => all.forEach((paint) => paint(0))).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  };
   // ปุ่มยุบลงใต้นิ้วด้านละไม่เกิน 3px ปล่อยแล้วคืนตัว · ชิปในปฏิทินวางบิลไม่ยุบ เพราะลากได้
   document.addEventListener('pointerdown', (e) => {
     const b = e.button === 0 && e.target.closest('button, .cta, .pricing-cta, .sb');
@@ -2271,7 +2205,6 @@
 
   // คลิป: กดปุ่มเล่นแล้วเปิดซ้อนหน้าและเล่นทันที · ไม่มี JS = ลิงก์เปิดไฟล์คลิปตรง ๆ · ภาพปกโหลดเมื่อกดเท่านั้น
   const ga = (name, p) => { if (typeof gtag === 'function') gtag('event', name, { product: 'sales', ...p }); };   // gtag มีเฉพาะเมื่อยอมรับคุกกี้แล้ว (js/article.js)
-  copyButtons(ga);
   const film = document.getElementById('film-sales'), fv = film.querySelector('video');
   const cover = document.querySelector('.so-shot .mat > picture'), out = () => { fv.pause(); shrink(film, film, cover); };
   document.querySelector('.so-film').addEventListener('click', (e) => {
@@ -2523,7 +2456,6 @@
     ['.fq details:nth-child(6) > p', 'No. Customers, deals and quotations all stay. You can start with Sales Professional and move to Sales Enterprise later. <a class="nb" href="https://learn.microsoft.com/en-us/dynamics365/sales/faq-licenses-storage" target="_blank" rel="noopener" aria-label="Source: Microsoft, Do we lose data if we change licences?">Source: Microsoft</a>'],
     ['#contact h2', 'Let\'s talk about the right system for your business'],
     ['#contact .ci-list li:nth-child(1) > span', 'Bang Na, Bangkok 10260'],
-    ['#contact .form-heading h3', 'Message us — no appointment needed'],
     ['#contact .line-qr figcaption', '<strong>Scan to add us on LINE</strong>'],
     ['#contact .cal-line > span', 'Chat on LINE'],
     ['.footer-legal', '175 Udomsuk 58, Sukhumvit 103 Road,<br>Bang Na, Bangkok 10260'],

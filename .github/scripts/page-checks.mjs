@@ -139,7 +139,7 @@ const seasonOf = (t) => [
   ...(t.match(/<template id="season-[\w-]+">[\s\S]*?<\/template>/g) || []),
   t.slice(t.indexOf('// ธีมเทศกาลใน hero:'), t.indexOf('// จบธีมเทศกาล')),
 ].join('\n').replace(/\r/g, '');
-// so is the shared script: rolling figures, drawn ticks, the TH/EN ground, dialogs that grow out of a picture, copy buttons
+// so is the shared script: rolling figures, drawn ticks, the TH/EN ground, dialogs that grow out of a picture
 const sharedOf = (t) => (t.replace(/\r/g, '').match(/^  \/\/ ── ui กลาง:[\s\S]*?── จบ ui กลาง ──$/m) || [])[0];
 if (!sharedOf(html)) fail('index.html', 'the "ui กลาง" script block is gone');
 for (const [file, budget] of Object.entries(PRODUCT_PAGES)) {
