@@ -1039,6 +1039,7 @@
     .so { padding-bottom: 72px !important; }
     .so-grid { gap: 40px; }
     .kpi { position: relative; right: auto; top: auto; margin: -22px 14px 0; padding: 12px 20px; }
+    .kpi p { flex: 1; }
     .so .s1 { right: -170px; bottom: -60px; width: 440px; height: 440px; }
     .so .s2 { height: 130px; width: 46%; border-radius: 0 48px 0 0; }
     #sales-thailand .s1 { right: -200px; top: auto; bottom: 160px; width: 520px; height: 520px; }
@@ -1700,7 +1701,11 @@
     .so .sn-phone { bottom: -128px; }
     .so .season-sky:not(:empty) { top: -28px; }  /* หิมะไม่ตกทับปุ่ม */
     .so .sn-phone .snN-bu { top: -6px; }  /* ป้ายไม่บังหัวตารางในภาพจอ */
-    .so .sn-phone .snN-pp { translate: 0 48px; }  /* พลุกระดาษอยู่ต่ำ สายรุ้งไม่พาดตัวหนังสือ */
+    .so .sn-phone .snN-pp { translate: 0 64px; }  /* พลุกระดาษอยู่ต่ำ สายรุ้งไม่พาดตัวหนังสือ */
+    .so .sn-phone .snN-pp + .snN-pp { --w: 62px !important; translate: 0 44px; }  /* ตัวซ้ายเล็กลง สายรุ้งไม่ทับคำอธิบายสีใต้กราฟ (--w อยู่ใน style ของฉาก) */
+  }
+  @media screen and (min-width: 701px) and (max-width: 900px) {
+    .so .sn-phone .snN-pp + .snN-pp { --w: 56px !important; translate: 214px 44px; }  /* พ้นการ์ด 3.2 ล้านบาท */
   }
   @media screen and (max-width: 700px) {
     .so .season { bottom: -40px; }
