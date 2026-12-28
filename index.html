@@ -4148,7 +4148,7 @@
 <section id="billing-flow" class="alt">
   <div class="wrap">
     <h2 data-bf="h2">ระบบวางบิล</h2>
-    <p class="sub" data-bf="sub">งานวางบิลจบในเส้นเดียวบน Business Central ตั้งแต่ตั้งวันวางบิลรายลูกค้า วางแผนออกใบวางบิลตามรอบ ระบุวันนัดเก็บเงิน ไปจนปิดจบด้วยใบเสร็จรับเงิน โดยไม่ต้องคีย์ซ้ำ</p>
+    <p class="sub" data-bf="sub">งานวางบิลบน Business Central ตั้งแต่กำหนดวันวางบิลรายลูกค้า วางแผนออกใบวางบิลตามรอบ ระบุวันนัดเก็บเงิน ไปจนปิดจบด้วยใบเสร็จรับเงิน โดยไม่ต้องคีย์ซ้ำ</p>
 
     <!-- นิยาม ใช้กล่อง .tip ชุดเดียวกับ VAT Service — ข้อความของผู้ใช้ตามตัวอักษร (4 ต.ค. 2026)
          ตัวครอบเป็น <div> ไม่ใช่ <p> เพราะมีรายการ <ol> และไม่ให้ I18N ['.tip p', …] ของกล่อง Localization มาเขียนทับ
@@ -6125,8 +6125,8 @@
   (() => {
     const T = {
       h2: { th: 'ระบบวางบิล', en: 'Billing &amp; Receipt' },
-      sub: { th: 'งานวางบิลจบในเส้นเดียวบน Business Central ตั้งแต่ตั้งวันวางบิลรายลูกค้า วางแผนออกใบวางบิลตามรอบ ระบุวันนัดเก็บเงิน ไปจนปิดจบด้วยใบเสร็จรับเงิน โดยไม่ต้องคีย์ซ้ำ',
-            en: 'The whole billing run on one line inside Business Central — set each customer’s billing date, plan the notes by cycle, record the collection appointment, and close with the receipt, without re-keying anything.' },
+      sub: { th: 'งานวางบิลบน Business Central ตั้งแต่กำหนดวันวางบิลรายลูกค้า วางแผนออกใบวางบิลตามรอบ ระบุวันนัดเก็บเงิน ไปจนปิดจบด้วยใบเสร็จรับเงิน โดยไม่ต้องคีย์ซ้ำ',
+            en: 'Billing in Business Central, from setting each customer’s billing date and planning the notes by cycle to recording the collection appointment and closing with the receipt, without re-keying anything.' },
       tipTitle: { th: '💡 ใบวางบิลคืออะไร?', en: '💡 What is a billing note?' },
       tipBody: { th: 'คือเอกสารที่ผู้ขายหรือผู้ให้บริการนำส่งให้ลูกค้า เพื่อแจ้งยอดเงินที่ต้องชำระ และขอเรียกเก็บเงินตามกำหนด เช่น หลังส่งสินค้า หลังให้บริการ หรือเมื่อถึงรอบวางบิลตามที่ตกลงกัน'
                    + '<span class="bf-uses-h">ใบวางบิลใช้ทำอะไร?</span><ol class="bf-uses">'
