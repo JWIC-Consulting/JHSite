@@ -887,9 +887,13 @@
   .so-shot { position: relative; }
   .so-shot .mat { --mat: 14px; }
   .so-shot .mat > picture img { aspect-ratio: 16 / 9; object-fit: cover; }
-  /* the 72 s film (owner approved, 25 Dec 2026): the site's own play button and dialog; the cover leaves the gap between its bars for the button */
+  /* the 72 s film (owner approved, 25 Dec 2026): the site's own play button and dialog; the button sits on the funnel's tallest band */
   .so-film { position: absolute; inset: 0; border-radius: inherit; }
-  .so-film .hero-play { top: 63%; }
+  .so-film .hero-play { top: 54.4%; }
+  @media (max-width: 700px) {
+    .so-film .hero-play { width: 44px; height: 44px; }  /* stays inside the band */
+    .so-film .hero-play svg { width: 20px; height: 20px; }
+  }
   .so-film:hover .hero-play { background: var(--sales-navy-mid); transform: translate(-50%, -50%) scale(1.06); }
   .so-film:focus-visible { outline: 3px solid var(--sales-navy-mid); outline-offset: 4px; }
   .film::backdrop { background: rgba(11,27,51,.86); }
@@ -1954,6 +1958,7 @@
       <a href="#sales-follow">ติดตามงานขาย</a>
       <a href="#sales-thailand">JWIC Sales Thailand</a>
       <a href="#sales-faq">คำถาม</a>
+      <a href="#sales-articles">บทความ</a>
       <div class="lang lang-m" role="group" aria-label="เลือกภาษา / Language">
         <button type="button" class="on" data-lang="th" aria-pressed="true">TH</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -1989,7 +1994,7 @@
       <a class="sb" href="#contact"><span>นัดปรึกษา พร้อม Demo ระบบฟรี</span><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7l-10 10" /><path d="M8 7l9 0l0 9" /></svg></i></a>
     </div>
     <div class="so-shot">
-      <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-cover-m.webp"><img src="/img/sales-cover.webp" width="1760" height="990" alt="กราฟยอดคาดการณ์ของไตรมาสเทียบกับเป้า ภาคเหนือ 103% กรุงเทพฯ 94% ภาคตะวันออก 39% รวม 78%"></picture>
+      <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-cover-m.webp"><img src="/img/sales-cover.webp" width="1760" height="990" alt="ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ กราฟกรวยงานขายที่ยังไม่ปิด แยกตามขั้น Qualify 3.28, Develop 8.22, Propose 5.97 และ Close 2.19 ล้านบาท"></picture>
         <a class="so-film" href="/video/sales.mp4" data-film="film-sales" aria-label="เล่นคลิป ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ (1 นาที 11 วินาที)"><span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span></a></div>
       <!-- ธีมเทศกาล: สำเนาของหน้าแรก -->
       <div class="season" id="season" aria-hidden="true" hidden></div>
@@ -2736,6 +2741,7 @@
     ['.np-list a:nth-child(2) small', 'Sales deals, analysis and quotations'],
     ['.topnav .links > a[href="#sales-follow"]', 'Sales follow-up'],
     ['.topnav .links > a[href="#sales-faq"]', 'FAQ'],
+    ['.topnav .links > a[href="#sales-articles"]', 'Articles'],
     ['.topnav .links > a[href="#contact"]', 'Contact us'],
     ['.so .sp-lead', '<span class="nb">Microsoft\'s cloud CRM</span> <span class="nb">for every step of a sale:</span> <span class="nb">qualifying leads,</span> <span class="nb">tracking opportunities,</span> <span class="nb">quoting in Thai,</span> <span class="nb">forecasting</span> <span class="nb">and closing</span>'],
     ['.so .sb > span', 'Free consultation and demo'],
@@ -2876,7 +2882,7 @@
     ['meta[name="description"]', 'content', 'Dynamics 365 Sales is Microsoft\'s CRM for managing sales, analysing performance and issuing quotations in Thai. JWIC Consulting sets it up and trains your users.'],
     ['.topnav', 'aria-label', 'Main menu'],
     ['.topnav .dbd', 'aria-label', 'DBD Registered — e-commerce registration mark, Department of Business Development, Thailand'],
-    ['.so-shot img', 'alt', 'Forecast against this quarter\'s target: North 103%, Bangkok 94%, East 39%, total 78%'],
+    ['.so-shot img', 'alt', 'Will we hit target this quarter? Funnel of open deals by stage: Qualify 3.28, Develop 8.22, Propose 5.97 and Close 2.19 million baht'],
     ['.so-film', 'aria-label', 'Play clip: will we hit target this quarter? (1 min 11 s, in Thai)'],
     ['#film-sales', 'aria-label', 'Clip: will we hit target this quarter?'],
     ['#film-sales .film-close', 'aria-label', 'Close clip'],

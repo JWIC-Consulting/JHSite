@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!-- หน้าปกคลิปในหน้า dynamics-365-sales/ 1920×1080 → img/sales-cover.webp (กว้าง 1760) และ img/sales-cover-m.webp (กว้าง 1080 เปิดด้วย ?m ตัวหนังสือใหญ่ขึ้นสำหรับมือถือ)
      ไม่ขึ้นเว็บ: .claude/ ไม่ถูกเสิร์ฟ · วิธีเรนเดอร์อยู่ใน SKILL.md หัวข้อ Share images
-     ตัวเลขมาจากหน้า Forecasts ในคลิป video/sales.mp4 แก้ตัวเลขต้องแก้ alt ของภาพใน index.html ทั้งไทยและอังกฤษ
-     ช่องกลางระหว่างแท่งเว้นไว้ให้ปุ่มเล่น (.so-film .hero-play) -->
+     กรวยคือกราฟ Sales Pipeline ในคลิป video/sales.mp4 (วินาทีที่ 27) ตัดจาก _video/public/sales/k-pipe.png มาแต่รูปทรง ชื่อขั้นและยอดพิมพ์ใหม่ให้อ่านออกบนมือถือ
+     แก้ตัวเลขต้องแก้ alt ของภาพใน index.html ทั้งไทยและอังกฤษ · ปุ่มเล่น (.so-film .hero-play) วางกลางแถบสูงสุด ย้ายกรวยต้องย้ายปุ่มด้วย -->
 <html lang="th"><meta charset="utf-8"><title>Cover dynamics-365-sales</title><script>if (location.search === "?m") document.documentElement.className = "m"</script><style>
   @font-face { font-family: 'Anuphan'; font-style: normal; font-weight: 500 700; font-display: block; src: url(/css/fonts/anuphan-thai.woff2) format('woff2'); unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC; }
   @font-face { font-family: 'Anuphan'; font-style: normal; font-weight: 500 700; font-display: block; src: url(/css/fonts/anuphan-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -12,19 +12,12 @@ body{position:relative;font-family:Anuphan,sans-serif;color:#0B1B33;background:r
 *{box-sizing:border-box} .logo{position:absolute;left:76px;top:44px;height:56px}
 h1{position:absolute;left:0;right:0;margin:0;text-align:center;font-weight:700;letter-spacing:-.01em;line-height:1.25;white-space:nowrap} h1 em{font-style:normal;color:#2F5F9E}
 
-h1{top:170px;font-size:116px}
-.bar,.gap{position:absolute;width:210px;border-radius:14px 14px 0 0;font-style:normal}
-.bar{background:linear-gradient(180deg,#5B9BE0,#3E7FC9);color:#fff;text-align:center} .bar.ok{background:linear-gradient(180deg,#2F5F9E,#13294B)}
-.bar b{display:block;padding-top:22px;font-size:66px;font-weight:700;line-height:1.1}
-.bar.ok b{padding-top:38px}
-.gap{border:4px dashed #8FAFD2;border-bottom:0;background:rgba(255,255,255,.45)}
-span{position:absolute;width:350px;text-align:center;font-size:62px;font-weight:600}
-.goal{position:absolute;left:150px;right:150px;top:457px;height:6px;border-radius:3px;background:#0B1B33}
-.goal b{position:absolute;right:0;bottom:6px;font-size:62px;font-weight:600}
-.floor{position:absolute;left:150px;right:150px;top:900px;height:4px;background:#A9C1DD}
-.m h1{font-size:124px;top:182px}
-.m span{font-size:80px;line-height:1.2}
-.m .bar b{font-size:82px} .m .bar,.m .gap{width:258px;margin-left:-24px}
-.m .goal b{font-size:78px;line-height:1.2;bottom:0}
-.m .logo{top:40px;height:62px}
-</style><img class="logo" src="/img/brand/jwic-primary-color.svg" alt=""><h1>ไตรมาสนี้ <em>ยอดจะถึงเป้าหรือไม่</em></h1><i class="bar ok" style="left:230px;top:447px;height:453px"><b>103%</b></i><span style="left:160px;top:914px">เหนือ</span><i class="gap" style="left:530px;top:460px;height:26px"></i><i class="bar" style="left:530px;top:486px;height:414px"><b>94%</b></i><span style="left:460px;top:914px">กรุงเทพฯ</span><i class="gap" style="left:1180px;top:460px;height:268px"></i><i class="bar" style="left:1180px;top:728px;height:172px"><b>39%</b></i><span style="left:1110px;top:914px">ตะวันออก</span><i class="gap" style="left:1480px;top:460px;height:97px"></i><i class="bar" style="left:1480px;top:557px;height:343px"><b>78%</b></i><span style="left:1410px;top:914px">รวม</span><div class="goal"><b>เป้า</b></div><div class="floor"></div></html>
+h1{top:138px;font-size:116px}
+.funnel{position:absolute;left:50%;top:326px;height:704px;transform:translateX(-50%)}
+p{position:absolute;margin:0;font-size:62px;font-weight:600;line-height:1;white-space:nowrap;transform:translateY(-50%)}
+p b{font-weight:700}
+small{margin-left:14px;font-size:.74em;font-weight:500}
+.m h1{font-size:124px}
+.m p{font-size:76px}
+.m .logo{top:34px;height:56px}
+</style><img class="logo" src="/img/brand/jwic-primary-color.svg" alt=""><h1>ไตรมาสนี้ <em>ยอดจะถึงเป้าหรือไม่</em></h1><img class="funnel" src="cover-sales-funnel.webp" alt=""><p style="right:1294px;top:383px">Qualify</p><p style="left:1294px;top:383px"><b>3.28</b><small>ล้านบาท</small></p><p style="right:1203px;top:590px">Develop</p><p style="left:1203px;top:590px"><b>8.22</b></p><p style="right:1091px;top:846px">Propose</p><p style="left:1091px;top:846px"><b>5.97</b></p><p style="right:1027px;top:993px">Close</p><p style="left:1027px;top:993px"><b>2.19</b></p></html>

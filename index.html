@@ -1760,9 +1760,6 @@
   html[lang="th"] #pricing .wrap-rescue, html[lang="th"] #pricing .wrap-rescue * { white-space: normal; }
   /* ให้ข้อความที่ล้นล้นอยู่ในกล่องของมันเอง ไม่ดันคอลัมน์ของ grid ให้กว้างเกินจอ — .wrap-rescue จะได้ติดแค่ย่อหน้านั้น */
   .pricing-plans > *, .plan-group-cards > * { min-width: 0; }
-  /* เงื่อนไขราคาอยู่ใต้ตัวเลขทุกใบ คนถาม "ราคานี้รวมหมดไหม" ได้คำตอบตรงนั้น ไม่ต้องเลื่อนไปท้าย section
-     (ข้อความเต็มยังอยู่ที่ .pricing-excludes) — ห้ามใส่ VAT: ยังไม่จด VAT ดู PRODUCT.md */
-  .plan-excl { margin: 8px 0 0; font-size: .82rem; line-height: 1.5; color: var(--ui-muted); }
   .plan-card {
     display: flex; flex-direction: column; 
   }
@@ -4327,7 +4324,6 @@
                 <strong><span class="plan-num">280,000</span><sup aria-hidden="true">*</sup></strong>
                 <span class="plan-currency">บาท</span>
               </div>
-              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
             </div>
           </div>
           <p class="plan-note">ต่อ <wbr>1 <wbr>Tenant <wbr>ชำระ<wbr>ครั้ง<wbr>เดียว <wbr>ใช้<wbr>งาน<wbr>ได้<wbr>ตลอดไป</p>
@@ -4359,7 +4355,6 @@
             <div class="plan-price-box">
               <span class="plan-price-prefix">ราคา</span>
               <strong class="plan-price-quote">ตาม<wbr>ขอบเขต<wbr>งาน<sup aria-hidden="true">*</sup></strong>
-              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
             </div>
           </div>
           <a class="pricing-cta" href="#contact">ปรึกษา<wbr>ขอบเขต<wbr>โครงการ <wbr>ฟรี</a>
@@ -4395,7 +4390,6 @@
                 <span class="plan-currency">บาท</span>
                 <span class="plan-price-unit">/ Manday</span>
               </div>
-              <p class="plan-excl">ไม่<wbr>รวม <wbr>Microsoft <wbr>License <wbr>· <wbr>ค่า<wbr>ดูแล<wbr>รายปี <wbr>· <wbr>Customization</p>
             </div>
           </div>
           <a class="pricing-cta" href="#contact">รับ<wbr>การ<wbr>ประเมิน <wbr>Manday <wbr>ฟรี</a>
@@ -6832,7 +6826,6 @@
     ['.plan-ondemand .plan-features li:nth-child(6)', 'Can work and communicate in English'],
     ['.plan-ondemand .plan-assurance', '<strong>Mandays sized honestly</strong>We confirm the number of days and the deliverables with you before starting. Any extra work is raised and approved first.'],
     ['.plan-currency', 'THB'],
-    ['.plan-excl', 'Excludes Microsoft licences · annual support · customisation'],
     ['.pricing-excludes', '<strong>Additional information</strong>*Prices and service fees exclude Microsoft licences, annual support fees, and additional customisation.'],
     ['#contact h2', 'Let\'s talk about the right system for your business'],
     ['#contact .ci-list li:nth-child(1) > span', 'Bang Na, Bangkok 10260'],
