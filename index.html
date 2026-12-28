@@ -3532,7 +3532,7 @@
     footer .footer-bottom::after { content: "jwicconsulting.com"; display: block; margin-top: 6px; font-weight: 600; }
   }
 
-  /* เมนู ผลิตภัณฑ์ (ธ.ค. 2026): เปิดรายการหน้าผลิตภัณฑ์ · dynamics-365-sales/index.html ใช้ชุดเดียวกัน แก้ที่นี่ต้องแก้ที่นั่นด้วย
+  /* เมนู ระบบ (ธ.ค. 2026): เปิดรายการหน้าผลิตภัณฑ์ · dynamics-365-sales/index.html ใช้ชุดเดียวกัน แก้ที่นี่ต้องแก้ที่นั่นด้วย
      แถวเมนูเหลือที่ 60px ที่จอ 1180 และ 11px ที่จอ 1101: จอกว้างจึงไม่มี FAQ กับไอคอนอีเมลบนแถว (FAQ ยังอยู่ในเมนูที่พับและท้ายหน้า) */
   .np { position: relative; }
   .np > button { display: inline-flex; align-items: center; gap: 3px; padding: 8px 7px; border: 0; border-radius: 8px; background: none; color: var(--ui-ink); font: inherit; font-family: "Anuphan", sans-serif; font-size: .9rem; line-height: inherit; white-space: nowrap; cursor: pointer; transition: color .18s ease, background .18s ease; }
@@ -3558,12 +3558,12 @@
   .np-fold { display: none; }
   @media (min-width: 1101px) {
     .topnav .social a[href^="mailto"], .topnav .links a.nav-faq { display: none; }
-    /* เมนูเริ่มจุดเดียวกันทุกหน้าผลิตภัณฑ์ และปุ่ม ติดต่อเรา ปิดท้ายแถว เปลี่ยนหน้าแล้ว ผลิตภัณฑ์ ไม่ขยับ */
+    /* เมนูเริ่มจุดเดียวกันทุกหน้าผลิตภัณฑ์ และปุ่ม ติดต่อเรา ปิดท้ายแถว เปลี่ยนหน้าแล้ว ระบบ ไม่ขยับ */
     .topnav .links { flex: 1; margin-left: -12px; }
     .topnav .links > a:last-child { margin-left: auto; }
   }
   @media (min-width: 1101px) and (max-width: 1179px) { .topnav .social { display: none; } .topnav .wrap > .np { margin-left: 18px; } .topnav .links { margin-left: -8px; } .np > button { padding-inline: 6px; } }
-  /* จอที่เมนูพับ ผลิตภัณฑ์ ยังอยู่บนแถบ */
+  /* จอที่เมนูพับ ระบบ ยังอยู่บนแถบ */
   @media (max-width: 1100px) {
     .topnav .links.open { max-height: min(calc(var(--h, 640px) + 16px), calc(100vh - 80px)); overflow-y: auto; }   /* --h = ความสูงรายการจริง สคริปต์วัดตอนเปิด: เป้าสูงเกินจริงเมนูจะหยุดกึกกลางทาง · 16px = ขอบกับ padding ตอนเปิด */
     .topnav .links > a:last-child { margin-top: 16px; }
@@ -3606,7 +3606,7 @@
       <img src="https://dbdregistered.dbd.go.th/api/public/banner?param=E016A0310699BBD7D37CE6CA584AAEF5EAF18008E27AC61CC81688A586F819CC" width="324" height="154" alt="" onload="this.classList.add('ok')" onerror="this.onerror=null;this.src='img/credentials/dbd-registered.png'">
     </a>
     <div class="np">
-      <button type="button" aria-expanded="false" aria-controls="np-list"><span>ผลิตภัณฑ์</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
+      <button type="button" aria-expanded="false" aria-controls="np-list"><span>ระบบ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
       <div class="np-list" id="np-list" hidden>
         <a href="/" data-product="business-central" aria-current="page">Dynamics 365 Business Central<small>บัญชี สต็อก และภาษีไทย</small></a>
         <a href="/dynamics-365-sales/" data-product="sales">Dynamics 365 Sales<small>งานขาย วิเคราะห์ยอด เสนอราคา</small></a>
@@ -4997,7 +4997,7 @@
     });
   }
 
-  // เมนู ผลิตภัณฑ์: ปิดด้วย Esc, กดที่อื่น หรือโฟกัสออก · เปิดได้ทีละเมนูกับเมนูที่พับ (ชุดเดียวกับ dynamics-365-sales/index.html)
+  // เมนู ระบบ: ปิดด้วย Esc, กดที่อื่น หรือโฟกัสออก · เปิดได้ทีละเมนูกับเมนูที่พับ (ชุดเดียวกับ dynamics-365-sales/index.html)
   const np = document.querySelector('.np'), npBtn = np.querySelector('button'), npList = np.querySelector('.np-list');
   const setProducts = (on) => { npBtn.setAttribute('aria-expanded', String(on)); npList.hidden = !on; };
   npBtn.addEventListener('click', () => { setMobileMenu(false); setProducts(npList.hidden); });

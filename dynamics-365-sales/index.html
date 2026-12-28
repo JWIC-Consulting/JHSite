@@ -1940,7 +1940,7 @@
       <img src="https://dbdregistered.dbd.go.th/api/public/banner?param=E016A0310699BBD7D37CE6CA584AAEF5EAF18008E27AC61CC81688A586F819CC" width="324" height="154" alt="" onload="this.classList.add('ok')" onerror="this.onerror=null;this.src='/img/credentials/dbd-registered.png'">
     </a>
     <div class="np">
-      <button type="button" aria-expanded="false" aria-controls="np-list"><span>ผลิตภัณฑ์</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
+      <button type="button" aria-expanded="false" aria-controls="np-list"><span>ระบบ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
       <div class="np-list" id="np-list" hidden>
         <a href="/" data-product="business-central">Dynamics 365 Business Central<small>บัญชี สต็อก และภาษีไทย</small></a>
         <a href="/dynamics-365-sales/" data-product="sales" aria-current="page">Dynamics 365 Sales<small>งานขาย วิเคราะห์ยอด เสนอราคา</small></a>
@@ -2322,7 +2322,7 @@
     if (dbdImg.onerror && !(dbdImg.complete && dbdImg.naturalWidth)) dbdImg.onerror();
   }, Math.max(0, 3000 - performance.now()));
 
-  // เมนูที่พับ และเมนู ผลิตภัณฑ์ (ชุดเดียวกับหน้าแรก)
+  // เมนูที่พับ และเมนู ระบบ (ชุดเดียวกับหน้าแรก)
   const tog = document.querySelector('.menu-toggle'), nav = document.getElementById('primary-nav'), folded = () => tog.getAttribute('aria-expanded') === 'true';
   const menuLabel = (on) => document.documentElement.lang === 'en' ? (on ? 'Close menu' : 'Open menu') : (on ? 'ปิดเมนู' : 'เปิดเมนู');
   const setMenu = (on) => { if (on) nav.style.setProperty('--h', nav.scrollHeight + 'px'); tog.setAttribute('aria-expanded', String(on)); tog.setAttribute('aria-label', menuLabel(on)); nav.classList.toggle('open', on); };
