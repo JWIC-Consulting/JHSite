@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.th https://ad.doubleclick.net https://stats.g.doubleclick.net; script-src 'self' 'inline-speculation-rules' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.th https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src https://td.doubleclick.net https://www.googletagmanager.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Quotation, Sales Order, Invoice คืออะไร: จากใบเสนอราคาถึงวันรับเงิน | JWIC Consulting</title>
-<meta name="description" content="Quotation คืออะไร Sales Order คืออะไร Invoice คืออะไร ต่างจากใบสั่งซื้อและใบกำกับภาษีอย่างไร พร้อมขั้นตอนตั้งแต่ส่งใบเสนอราคาถึงรับเงิน เล่าผ่านงานขายหนึ่งงาน">
+<meta name="description" content="Quotation, Sales Order และ Invoice ใน CRM คืออะไร ต่างจากใบสั่งซื้อและใบกำกับภาษีอย่างไร พร้อมขั้นตอนตั้งแต่ส่งใบเสนอราคาถึงรับเงิน เล่าผ่านงานขายหนึ่งงานใน Dynamics 365 Sales">
 <link rel="canonical" href="https://www.jwicconsulting.com/articles/quotation-sales-order-invoice.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/img/brand/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Quotation, Sales Order, Invoice คืออะไร: จากใบเสนอราคาถึงวันรับเงิน">
-<meta property="og:description" content="ใบเสนอราคา ใบสั่งขาย ใบแจ้งหนี้ ต่างกันอย่างไร ใครออก ออกเมื่อไร พร้อมขั้นตอนตั้งแต่ส่งราคาถึงรับเงิน">
+<meta property="og:description" content="ใบเสนอราคา ใบสั่งขาย และใบแจ้งหนี้ใน CRM หมายถึงอะไร สร้างเมื่อไร และพนักงานขายดูอะไรจากแต่ละใบ">
 <meta property="og:url" content="https://www.jwicconsulting.com/articles/quotation-sales-order-invoice.html">
 <meta property="og:image" content="https://www.jwicconsulting.com/img/og/quotation-sales-order-invoice.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Quotation, Sales Order, Invoice คืออะไร: จากใบเสนอราคาถึงวันรับเงิน",
-  "description": "ใบเสนอราคา ใบสั่งขาย ใบแจ้งหนี้ ต่างกันอย่างไร ใครออก ออกเมื่อไร พร้อมขั้นตอนตั้งแต่ส่งราคาถึงรับเงิน",
+  "description": "ใบเสนอราคา ใบสั่งขาย และใบแจ้งหนี้ใน CRM หมายถึงอะไร สร้างเมื่อไร และพนักงานขายดูอะไรจากแต่ละใบ",
   "image": ["https://www.jwicconsulting.com/img/og/quotation-sales-order-invoice.png", "https://www.jwicconsulting.com/img/article-sales-quotation.webp"],
   "inLanguage": "th",
   "mainEntityOfPage": "https://www.jwicconsulting.com/articles/quotation-sales-order-invoice.html",
@@ -58,7 +58,7 @@
   <div class="wrap">
     <span class="tag">คำศัพท์งานขาย ภาค 3</span>
     <h1>Quotation, <span class="nb">Sales Order,</span> <span class="nb">Invoice คืออะไร:</span> <span class="ph"><span class="nb">จากใบเสนอราคา</span><span class="nb">ถึงวันรับเงิน</span></span></h1>
-    <p class="lead"><a href="/articles/pipeline-forecast.html">ภาค 2</a> จบตรงที่ลูกค้าตกลงซื้อโต๊ะกับเก้าอี้ 160 ชุด ภาคนี้เป็นเรื่องเอกสารของงานเดียวกัน คือใบเสนอราคา ใบสั่งขาย และใบแจ้งหนี้ ว่าแต่ละใบคืออะไร ใครเป็นคนออก และออกเมื่อไร</p>
+    <p class="lead"><a href="/articles/pipeline-forecast.html">ภาค 2</a> จบตรงที่ลูกค้าตกลงซื้อโต๊ะกับเก้าอี้ 160 ชุด ภาคนี้ตามงานเดียวกันต่อใน CRM อธิบายว่า<span class="nb">ใบเสนอราคา</span> <span class="nb">ใบสั่งขาย</span> และ<span class="nb">ใบแจ้งหนี้</span>หมายถึงอะไร สร้างเมื่อไร และพนักงานขายใช้ดูอะไร</p>
     <p class="meta">โดย Jirapat Wichayapong, ERP Consultant, <span class="nb">ธันวาคม 2026</span></p>
   </div>
 </header>
@@ -74,32 +74,33 @@
     <img src="/img/article-sales-quotation.webp" width="1520" height="760" alt="พนักงานขายอธิบายใบเสนอราคาที่วางบนโต๊ะให้คุณธิดารัตน์ฟัง">
   </figure>
 
-  <h2 id="compare">เอกสารสามใบ <span class="ph">ต่างกันตรงไหน</span></h2>
-  <p>ทั้งสามใบมีรายการสินค้าและราคาชุดเดียวกัน ที่ต่างคือใช้ตอนไหน และบอกอะไรกับใคร</p>
+  <h2 id="compare">สามคำนี้ใน CRM <span class="ph">หมายถึงอะไร</span></h2>
+  <p>ทั้งสามใบเป็นงานขายเดียวกัน แค่อยู่คนละช่วง <a href="https://learn.microsoft.com/en-us/dynamics365/sales/developer/quote-order-invoice-entities">Order คือ Quote ที่ลูกค้าตกลงแล้ว และ Invoice คือ Order ที่ถึงเวลาเก็บเงิน</a> รายการสินค้าและราคายกต่อกันไปทั้งชุด เห็นว่างานอยู่ที่ใบไหนก็รู้ว่าลูกค้าตกลงแล้วหรือยัง</p>
   <table class="stack">
-    <tr><th>คำบนหน้าจอ</th><th>เรียกในไทยว่า</th><th>ออกเมื่อไร</th><th>ใช้บอกว่า</th></tr>
-    <tr><td><a href="#quotation">Quotation (Quote)</a></td><td data-l="ภาษาไทย"><span class="nb">ใบเสนอราคา</span></td><td data-l="ออกเมื่อไร">ลูกค้าขอราคา</td><td data-l="ใช้บอกว่า">เราขายให้ได้ในราคานี้ ถึงวันที่เท่านี้</td></tr>
-    <tr><td><a href="#sales-order">Sales Order (Order)</a></td><td data-l="ภาษาไทย">ใบสั่งขาย</td><td data-l="ออกเมื่อไร">ลูกค้าตกลงซื้อ</td><td data-l="ใช้บอกว่า">ทีมเราต้องเตรียมของอะไร ส่งที่ไหน <span class="nb">วันไหน</span></td></tr>
-    <tr><td><a href="#invoice">Invoice</a></td><td data-l="ภาษาไทย">ใบแจ้งหนี้</td><td data-l="ออกเมื่อไร">ส่งของแล้ว</td><td data-l="ใช้บอกว่า">ลูกค้าต้องจ่ายเท่าไร ภายใน<span class="nb">วันไหน</span></td></tr>
+    <tr><th>คำบนหน้าจอ</th><th>ภาษาไทย</th><th>ความหมายใน CRM</th><th>ในงานขายโต๊ะกับเก้าอี้</th></tr>
+    <tr><td><a href="#quotation">Quotation (Quote)</a></td><td data-l="ภาษาไทย"><span class="nb">ใบเสนอราคา</span></td><td data-l="ความหมาย">ข้อเสนอที่ส่งให้ลูกค้า รอคำตอบอยู่</td><td data-l="ตัวอย่าง"><span class="nb">3,200,000 บาท</span> ก่อนภาษี ราคาใช้ได้ถึง <span class="nb">31 ธ.ค.</span></td></tr>
+    <tr><td><a href="#sales-order">Sales Order (Order)</a></td><td data-l="ภาษาไทย"><span class="nb">ใบสั่งขาย</span></td><td data-l="ความหมาย"><span class="nb">ใบเสนอราคา</span>ที่ลูกค้าตกลงแล้ว ต้องส่งของให้ครบ</td><td data-l="ตัวอย่าง">ลูกค้า<span class="nb">สั่งซื้อ</span>วันที่ <span class="nb">22 ธ.ค.</span> ต้องส่ง <span class="nb">160 ชุด</span></td></tr>
+    <tr><td><a href="#invoice">Invoice</a></td><td data-l="ภาษาไทย"><span class="nb">ใบแจ้งหนี้</span></td><td data-l="ความหมาย"><span class="nb">ใบสั่งขาย</span>ที่ถึงเวลาเก็บเงิน <span class="nb">รอลูกค้าจ่าย</span></td><td data-l="ตัวอย่าง"><span class="nb">3,424,000 บาท</span> รวมภาษี <span class="nb">ครบกำหนด</span> <span class="nb">19 ก.พ.</span></td></tr>
   </table>
 
   <h2 id="process">ขั้นตอน<span class="ph">ตั้งแต่ส่งราคาถึงรับเงิน</span></h2>
-  <p>งานโต๊ะกับเก้าอี้ <span class="nb">160 ชุด</span>ใช้เอกสารตามลำดับนี้ มีใบสั่งขายใบเดียวที่ลูกค้าไม่เห็น</p>
+  <p>งานโต๊ะกับเก้าอี้ <span class="nb">160 ชุด</span>ใช้เอกสารตามลำดับนี้ ใน CRM มี<span class="nb">ใบเสนอราคา</span> <span class="nb">ใบสั่งขาย</span> และ<span class="nb">ใบแจ้งหนี้</span> ส่วน<span class="nb">ใบสั่งซื้อ</span>มาจากลูกค้า ใบส่งของมาจากคลัง <span class="nb">ใบกำกับภาษี</span>และใบเสร็จรับเงินมาจากฝ่ายบัญชี</p>
   <figure class="draw">
     <figcaption>ใครออกเอกสารอะไร <span class="nb">วันไหน</span></figcaption>
     <p class="lanes"><span>ร้านเฟอร์นิเจอร์</span><span><span class="nb">ฟ้าหลังฝน</span>การค้า</span></p>
     <ol class="route">
       <li><time datetime="2026-11-24">24 พ.ย.</time><div><b><span class="nb">ใบเสนอราคา</span> (Quotation)</b><span><span class="nb">3,200,000 บาท</span> ยังไม่รวมภาษีมูลค่าเพิ่ม</span></div></li>
       <li class="cus"><time datetime="2026-12-22">22 ธ.ค.</time><div><b><span class="nb">ใบสั่งซื้อ</span> (Purchase Order)</b><span>ลูกค้าตกลงตาม<span class="nb">ใบเสนอราคา</span></span></div></li>
-      <li class="own"><time datetime="2026-12-22">22 ธ.ค.</time><div><b>ใบสั่งขาย (Sales Order)</b><span>ใช้ในร้าน ให้คลังเตรียมของและจัด<span class="nb">คิวส่ง</span></span></div></li>
+      <li class="own"><time datetime="2026-12-22">22 ธ.ค.</time><div><b><span class="nb">ใบสั่งขาย</span> (Sales Order)</b><span>ใช้ในร้าน ให้คลังเตรียมของและจัด<span class="nb">คิวส่ง</span></span></div></li>
       <li><time datetime="2027-01-20">20 ม.ค.</time><div><b>ใบส่งของ</b><span>ส่งและติดตั้งครบ <span class="nb">160 ชุด</span> ลูกค้าเซ็นรับ</span></div></li>
-      <li><time datetime="2027-01-20">20 ม.ค.</time><div><b>ใบแจ้งหนี้ (Invoice) และ<span class="nb">ใบกำกับภาษี</span></b><span><span class="nb">3,424,000 บาท</span> รวมภาษีแล้ว เครดิต <span class="nb">30 วัน</span></span></div></li>
+      <li><time datetime="2027-01-20">20 ม.ค.</time><div><b><span class="nb">ใบแจ้งหนี้</span> (Invoice) และ<span class="nb">ใบกำกับภาษี</span></b><span><span class="nb">3,424,000 บาท</span> รวมภาษีแล้ว เครดิต <span class="nb">30 วัน</span></span></div></li>
       <li class="cus"><time datetime="2027-02-19">19 ก.พ.</time><div><b>ลูกค้าโอนเงิน</b><span>ร้านออกใบเสร็จรับเงินให้</span></div></li>
     </ol>
   </figure>
 
   <h2 id="quotation">Quotation คืออะไร</h2>
-  <p>Quotation คือ<span class="nb">ใบเสนอราคา</span> บอกลูกค้าว่าจะได้อะไร ราคาเท่าไร และราคานี้ใช้ได้ถึง<span class="nb">วันไหน</span> ลูกค้ามักนำไปเทียบกับเจ้าอื่นหรือส่งให้ผู้บริหารอนุมัติ คนที่อ่านจึงอาจไม่เคยคุยกับพนักงานขายเลย <span class="nb">ใบเสนอราคา</span>ที่ดีต้องอ่านเข้าใจได้โดยไม่มีใครอธิบาย</p>
+  <p>Quotation ใน CRM คือข้อเสนอที่ส่งให้ลูกค้า ระบุสินค้า ราคา และเงื่อนไขการจ่ายเงิน เมื่อสร้างจาก Opportunity สินค้าและราคาที่คุยไว้จะยกมาให้ ถ้าลูกค้าอยากเทียบสองรุ่น ก็ทำ Quote สองใบในงานเดียวกันได้</p>
+  <p>ใบที่ลูกค้าได้รับคือ<span class="nb">ใบเสนอราคา</span> บอกว่าจะได้อะไร ราคาเท่าไร และราคานี้ใช้ได้ถึง<span class="nb">วันไหน</span> ลูกค้ามักนำไปเทียบกับเจ้าอื่นหรือส่งให้ผู้บริหารอนุมัติ คนที่อ่านจึงอาจไม่เคยคุยกับพนักงานขายเลย <span class="nb">ใบเสนอราคา</span>ที่ดีต้องอ่านเข้าใจได้โดยไม่มีใครอธิบาย</p>
   <figure class="draw">
     <figcaption>รายการใน<span class="nb">ใบเสนอราคา</span>ของงานนี้</figcaption>
     <div class="slip">
@@ -138,15 +139,15 @@
     </div>
     <img src="/img/article-sales-purchase-order.webp" width="1520" height="700" alt="คุณธิดารัตน์ส่งใบสั่งซื้อจากโน้ตบุ๊กไปถึงพนักงานขาย" loading="lazy" decoding="async">
   </figure>
-  <p>สองใบนี้สลับกันบ่อยเพราะชื่อคล้ายกันและออกวันเดียวกันได้ วิธีจำคือดูว่าใครเป็นคนออก</p>
+  <p>Sales Order ใน CRM คือ<span class="nb">ใบเสนอราคา</span>ที่ลูกค้าตกลงแล้ว เปิด Quote ใบนั้นแล้วกด Create Order <a href="https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-order-sales">รายการสินค้าทั้งหมดจะยกไปที่ Order</a> ไม่ต้องคีย์ใหม่ และ Quote จะปิดเป็น Won ให้เอง จากนั้นทุกฝ่ายเปิด Order ใบเดียวกันดูได้ว่าต้องเตรียมอะไร ส่งที่ไหน <span class="nb">วันไหน</span></p>
+  <p>ส่วน<span class="nb">ใบสั่งซื้อ</span>เป็นเอกสารของลูกค้า สองใบนี้สลับกันบ่อยเพราะชื่อคล้ายกันและออกวันเดียวกันได้ วิธีจำคือดูว่าใครเป็นคนออก</p>
   <table class="stack">
-    <tr><th></th><th><span class="nb">ใบสั่งซื้อ</span> (Purchase Order, PO)</th><th>ใบสั่งขาย (Sales Order, SO)</th></tr>
+    <tr><th></th><th><span class="nb">ใบสั่งซื้อ</span> (Purchase Order, PO)</th><th><span class="nb">ใบสั่งขาย</span> (Sales Order, SO)</th></tr>
     <tr><td>ใครออก</td><td data-l="ใบสั่งซื้อ">ลูกค้า</td><td data-l="ใบสั่งขาย">ร้านเฟอร์นิเจอร์</td></tr>
     <tr><td>ใครใช้</td><td data-l="ใบสั่งซื้อ">ร้านเฟอร์นิเจอร์ ใช้ยืนยันว่าลูกค้าสั่งจริง</td><td data-l="ใบสั่งขาย">คลัง จัดซื้อ และทีมติดตั้งของร้าน</td></tr>
     <tr><td>เลขที่เอกสาร</td><td data-l="ใบสั่งซื้อ">เลขของลูกค้า ฝ่ายบัญชีของลูกค้าใช้อ้างอิงตอนจ่ายเงิน</td><td data-l="ใบสั่งขาย">เลขของร้าน ใช้ตามงานภายใน</td></tr>
   </table>
   <p>เมื่อได้<span class="nb">ใบสั่งซื้อ</span>มา ให้เทียบกับ<span class="nb">ใบเสนอราคา</span>ก่อนเปิด Sales Order ดูจำนวน ราคา ที่อยู่ส่งของ และวันที่ต้องการของ ถ้าไม่ตรงให้โทรถามก่อน เพราะแก้ตอนนี้ง่ายกว่าแก้หลังส่งของแล้ว</p>
-  <p>ใน Dynamics 365 Sales เปิด Quote ที่ลูกค้าตกลงแล้วกด Create Order <a href="https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-order-sales">รายการสินค้าทั้งหมดจะยกไปที่ Order</a> ไม่ต้องคีย์ใหม่ และ Quote ใบนั้นจะปิดเป็น Won ให้เอง</p>
 
   <h2 id="delivery">ส่งของ: <span class="ph">ใบส่งของที่ลูกค้าเซ็นแล้ว</span><span class="ph">คือ<span class="nb">หลักฐาน</span></span></h2>
   <figure class="scene" style="--l:#F6E9D3">
@@ -156,7 +157,8 @@
     </div>
     <img src="/img/article-sales-delivery.webp" width="1520" height="740" alt="พนักงานส่งของยื่นกล่องให้คุณธิดารัตน์ มีรถบรรทุกจอดอยู่ด้านหลังและเก้าอี้สำนักงานวางอยู่ข้าง ๆ" loading="lazy" decoding="async">
   </figure>
-  <p>ก่อนให้ลูกค้าเซ็นรับ ควรนับของต่อหน้ากัน ถ้าส่งได้แค่ <span class="nb">150 ชุด</span> ให้เขียนจำนวนจริงลงในใบส่งของ แล้วออกใบแจ้งหนี้ตามจำนวนที่ส่ง ใบส่งของที่มีลายเซ็นคือเอกสารที่ฝ่ายบัญชีใช้ยืนยันเมื่อลูกค้าถามว่าได้ของครบหรือยัง</p>
+  <p>ก่อนให้ลูกค้าเซ็นรับ ควรนับของต่อหน้ากัน ถ้าส่งได้แค่ <span class="nb">150 ชุด</span> ให้เขียนจำนวนจริงลงในใบส่งของ แล้วออก<span class="nb">ใบแจ้งหนี้</span>ตามจำนวนที่ส่ง ใบส่งของที่มี<span class="nb">ลายเซ็น</span>คือเอกสารที่ฝ่ายบัญชีใช้ยืนยันเมื่อลูกค้าถามว่าได้ของครบหรือยัง</p>
+  <p>เมื่อส่งครบแล้ว ให้เปิด Order ใน CRM กด Fulfill Order สถานะจะเปลี่ยนเป็น Fulfilled ทีมขายจึงรู้ว่างานนี้ส่งแล้วโดยไม่ต้องโทรถามคลัง</p>
 
   <h2 id="invoice">Invoice <span class="nb">คืออะไร</span> <span class="ph">ต่างจาก<span class="nb">ใบกำกับภาษี</span>อย่างไร</span></h2>
   <figure class="scene" style="--l:#DCEAF8">
@@ -166,20 +168,21 @@
     </div>
     <img src="/img/article-sales-invoice.webp" width="1520" height="700" alt="ฝ่ายบัญชีคุยกับพนักงานขายก่อนออกใบแจ้งหนี้" loading="lazy" decoding="async">
   </figure>
-  <p>Invoice คือใบแจ้งหนี้ บอกลูกค้าว่าต้องจ่ายเท่าไรและภายใน<span class="nb">วันไหน</span> งานนี้ให้เครดิต <span class="nb">30 วัน</span> ใบแจ้งหนี้วันที่ 20 มกราคมจึงครบกำหนดวันที่ 19 กุมภาพันธ์</p>
-  <p>ในไทยมีเอกสารใกล้เคียงกันอีกสามใบ หลายบริษัทพิมพ์รวมในกระดาษแผ่นเดียว เช่น ใบแจ้งหนี้/<span class="nb">ใบกำกับภาษี</span> แต่แต่ละชื่อมีหน้าที่ของตัวเอง</p>
+  <p>Invoice ใน CRM คือ<span class="nb">ใบสั่งขาย</span>ที่ถึงเวลาเก็บเงิน เปิด Order ที่ส่งของแล้ว <a href="https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-invoice-sales">กด Create Invoice</a> รายการและราคาจะยกมาทั้งใบ ถ้าส่งไม่ครบ ให้แก้จำนวนใน Invoice ตามที่ส่งจริง จากนั้นพนักงานขายใช้ Invoice ใบนี้ดูว่าลูกค้าต้องจ่ายเท่าไร ภายใน<span class="nb">วันไหน</span> และจ่ายแล้วหรือยัง</p>
+  <p>ใบที่ลูกค้าได้รับคือ<span class="nb">ใบแจ้งหนี้</span> งานนี้ให้เครดิต <span class="nb">30 วัน</span> <span class="nb">ใบแจ้งหนี้</span>วันที่ 20 มกราคมจึง<span class="nb">ครบกำหนด</span>วันที่ 19 กุมภาพันธ์</p>
+  <p>ในไทยมีเอกสารใกล้เคียงกันอีกสามใบที่ฝ่ายบัญชีเป็นคนออก หลายบริษัทพิมพ์รวมในกระดาษแผ่นเดียว เช่น <span class="nb">ใบแจ้งหนี้</span>/<span class="nb">ใบกำกับภาษี</span> แต่แต่ละชื่อมีหน้าที่ของตัวเอง</p>
   <table class="stack">
     <tr><th>เอกสาร</th><th>ออกเมื่อไร</th><th>ลูกค้าใช้ทำอะไร</th></tr>
-    <tr><td>ใบแจ้งหนี้</td><td data-l="ออกเมื่อไร">เมื่อส่งของ หรือตามงวดที่ตกลงกัน</td><td data-l="ลูกค้าใช้">ตั้งเรื่องจ่ายเงิน</td></tr>
+    <tr><td><span class="nb">ใบแจ้งหนี้</span></td><td data-l="ออกเมื่อไร">เมื่อส่งของ หรือตามงวดที่ตกลงกัน</td><td data-l="ลูกค้าใช้">ตั้งเรื่องจ่ายเงิน</td></tr>
     <tr><td><span class="nb">ใบกำกับภาษี</span></td><td data-l="ออกเมื่อไร">ขายสินค้า ออกเมื่อส่งของ<br>งานบริการ ออกเมื่อรับเงิน</td><td data-l="ลูกค้าใช้">ใช้เป็นภาษีซื้อ</td></tr>
-    <tr><td>ใบวางบิล</td><td data-l="ออกเมื่อไร">ตามวันวางบิลของลูกค้า</td><td data-l="ลูกค้าใช้">รวมใบแจ้งหนี้หลายใบไว้จ่ายรอบเดียว</td></tr>
+    <tr><td><span class="nb">ใบวางบิล</span></td><td data-l="ออกเมื่อไร">ตามวันวางบิลของลูกค้า</td><td data-l="ลูกค้าใช้">รวม<span class="nb">ใบแจ้งหนี้</span>หลายใบไว้จ่ายรอบเดียว</td></tr>
     <tr><td>ใบเสร็จรับเงิน</td><td data-l="ออกเมื่อไร">เมื่อได้รับเงิน</td><td data-l="ลูกค้าใช้">เป็น<span class="nb">หลักฐาน</span>ว่าจ่ายแล้ว</td></tr>
   </table>
   <div class="note">
     <b>รับมัดจำก่อนส่งของ</b>
     <p>ถ้าลูกค้าจ่ายเงินก่อนส่งของ ต้องออก<span class="nb">ใบกำกับภาษี</span>ตามยอดที่รับในวันที่รับเงิน ไม่ต้องรอวันส่ง พนักงานขายที่รับมัดจำควรแจ้งฝ่ายบัญชีในวันเดียวกัน</p>
   </div>
-  <p>Dynamics 365 Sales สร้าง Invoice จาก Order ได้ด้วยปุ่ม Create Invoice แต่<span class="nb">ใบกำกับภาษี</span>ควรออกจากระบบบัญชีที่ใช้ยื่นภาษีอยู่ เมื่อเชื่อมสองระบบเข้าด้วยกัน พนักงานขายส่ง Order ให้ฝ่ายบัญชีแล้ว<a href="https://learn.microsoft.com/en-us/training/modules/process-sales-orders-dynamics-365-sales/1-sales-order-processing-overview">เห็นสถานะ Invoice ใน Dynamics 365 Sales ได้</a> ไม่ต้องโทรถามว่าจ่ายแล้วหรือยัง</p>
+  <p><span class="nb">ใบกำกับภาษี</span> รวมถึงใบที่พิมพ์รวมกับ<span class="nb">ใบแจ้งหนี้</span> ควรออกจากระบบบัญชีที่ใช้ยื่นภาษีอยู่ ส่วน Invoice ใน CRM ใช้ติดตามการจ่ายเงิน เมื่อเชื่อมสองระบบเข้าด้วยกัน พนักงานขายส่ง Order ให้ฝ่ายบัญชีแล้ว<a href="https://learn.microsoft.com/en-us/training/modules/process-sales-orders-dynamics-365-sales/1-sales-order-processing-overview">เห็นสถานะ Invoice ใน Dynamics 365 Sales ได้</a> ไม่ต้องโทรถามว่าจ่ายแล้วหรือยัง</p>
 
   <h2 id="status"><span class="ph">ดูสถานะแล้วรู้ว่า</span><span class="ph">ต้องทำอะไรต่อ</span></h2>
   <figure class="scene" style="--l:#DCEAF8">
@@ -195,7 +198,7 @@
     <tr><td>Quote: Won</td><td data-l="แปลว่า">ลูกค้าตกลง และเปิด Order แล้ว</td><td data-l="ทำอะไรต่อ">เก็บ<span class="nb">ใบสั่งซื้อ</span>ของลูกค้าแนบไว้</td></tr>
     <tr><td>Order: Active</td><td data-l="แปลว่า">กำลังเตรียมของ</td><td data-l="ทำอะไรต่อ">แจ้งลูกค้าเมื่อรู้วันส่งแน่นอน</td></tr>
     <tr><td>Order: Fulfilled</td><td data-l="แปลว่า">ส่งของแล้ว</td><td data-l="ทำอะไรต่อ">โทรถามว่าใช้งาน<span class="nb">ได้ดีไหม</span></td></tr>
-    <tr><td>Invoice: Active</td><td data-l="แปลว่า">ลูกค้ายังไม่จ่าย</td><td data-l="ทำอะไรต่อ">เตือนก่อนครบกำหนดหนึ่งสัปดาห์</td></tr>
+    <tr><td>Invoice: Active</td><td data-l="แปลว่า">ลูกค้ายังไม่จ่าย</td><td data-l="ทำอะไรต่อ">เตือนก่อน<span class="nb">ครบกำหนด</span>หนึ่งสัปดาห์</td></tr>
     <tr><td>Invoice: Paid</td><td data-l="แปลว่า">รับเงินแล้ว</td><td data-l="ทำอะไรต่อ">ขอให้ลูกค้าช่วยแนะนำคนรู้จัก</td></tr>
   </table>
 
@@ -205,10 +208,10 @@
     <tr><td>ลูกค้าสั่งตามราคาเก่า</td><td>ใส่วันหมดอายุใน<span class="nb">ใบเสนอราคา</span><span class="nb">ทุกใบ</span></td></tr>
     <tr><td><span class="nb">ใบสั่งซื้อ</span>ไม่ตรงกับ<span class="nb">ใบเสนอราคา</span></td><td>เทียบสองใบก่อนเปิด Sales Order ทุกครั้ง</td></tr>
     <tr><td>ลูกค้าขอเพิ่มของหลังสั่งแล้ว</td><td>ออก<span class="nb">ใบเสนอราคา</span>เพิ่ม และขอ<span class="nb">ใบสั่งซื้อ</span>ฉบับใหม่ อย่ารับปากทางแชท</td></tr>
-    <tr><td>ลูกค้าไม่จ่ายเพราะไม่มีเลข PO</td><td>ใส่เลขที่<span class="nb">ใบสั่งซื้อ</span>ของลูกค้าในใบแจ้งหนี้</td></tr>
-    <tr><td>ใบแจ้งหนี้ไปถึงหลังวันวางบิล</td><td>ถามวันวางบิลของลูกค้าตั้งแต่ตอนรับ<span class="nb">ใบสั่งซื้อ</span> อ่านต่อใน <a href="/articles/billing-note-billing-day.html">ใบวางบิลและวันวางบิล</a></td></tr>
+    <tr><td>ลูกค้าไม่จ่ายเพราะไม่มีเลข PO</td><td>ใส่เลขที่<span class="nb">ใบสั่งซื้อ</span>ของลูกค้าใน<span class="nb">ใบแจ้งหนี้</span></td></tr>
+    <tr><td><span class="nb">ใบแจ้งหนี้</span>ไปถึงหลังวันวางบิล</td><td>ถามวันวางบิลของลูกค้าตั้งแต่ตอนรับ<span class="nb">ใบสั่งซื้อ</span> อ่านต่อใน <a href="/articles/billing-note-billing-day.html"><span class="nb">ใบวางบิล</span>และวันวางบิล</a></td></tr>
   </table>
-  <p class="source-note">อ้างอิงจากเอกสารของ Microsoft: <a href="https://learn.microsoft.com/en-us/dynamics365/sales/sales-transactions">Manage quote, order, and invoice</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-invoice-sales">Create or edit invoices</a> เวลาออก<span class="nb">ใบกำกับภาษี</span>อ้างอิงมาตรา 78, 78/1 และ 86 แห่ง<a href="https://www.rd.go.th/5205.html">ประมวลรัษฎากร</a> ชื่อบริษัทและตัวเลขเป็นตัวอย่าง</p>
+  <p class="source-note">อ้างอิงจากเอกสารของ Microsoft: <a href="https://learn.microsoft.com/en-us/dynamics365/sales/sales-transactions">Manage quote, order, and invoice</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/developer/quote-order-invoice-entities">Quote, order, and invoice tables</a>, <a href="https://learn.microsoft.com/en-us/dynamics365/sales/create-edit-invoice-sales">Create or edit invoices</a> เวลาออก<span class="nb">ใบกำกับภาษี</span>อ้างอิงมาตรา 78, 78/1 และ 86 แห่ง<a href="https://www.rd.go.th/5205.html">ประมวลรัษฎากร</a> ชื่อบริษัทและตัวเลขเป็นตัวอย่าง</p>
 
 
   <div class="article-cta">
