@@ -1648,7 +1648,7 @@
   @keyframes snHeave { 0%, 100% { transform: none; } 22% { transform: translateY(-1.2px) rotate(-1.4deg); } 50% { transform: translateY(.8px) rotate(1.1deg); } 76% { transform: translateY(-.4px) rotate(-.5deg); } }
   @keyframes snFlame { 0% { transform: skewX(16deg); } 30% { transform: skewX(11deg) scaleY(1.07); } 52% { transform: skewX(6deg) scaleY(.96); } 76% { transform: skewX(-4deg) scaleY(1.03); } 100% { transform: none; } }
   /* หิมะที่ตกผ่าน hero (.season-sky) มีเฉพาะคริสต์มาส: สคริปต์สุ่มที่ ขนาด และจังหวะให้ ทุกเม็ดตกครั้งเดียวแล้วจางหาย
-     จอกว้าง: อยู่ใน .hero-grid หลังข้อความและหลังกรอบคลิป · จอแคบ: อยู่ใน .hero-doc ตกหน้าคลิป จบที่ขอบล่างของแถบสี · ปิด motion = ไม่มีหิมะ */
+     จอกว้าง: อยู่ใน .hero-grid หลังข้อความและหลังกรอบคลิป · จอแคบ: อยู่ใน .hero-doc ตกหน้าคลิป เริ่มใต้แถบเมนู (สคริปต์ตั้ง top) จบที่ขอบล่างของแถบสี · ปิด motion = ไม่มีหิมะ */
   .season-sky { display: none; }
   @media (prefers-reduced-motion: no-preference) {
     .season-sky:not(:empty) { display: block; position: absolute; z-index: 1; top: -120px; bottom: -72px; left: calc(50% - 50vw); width: 100vw; overflow: hidden; pointer-events: none; }
@@ -4917,6 +4917,10 @@
       flake.remove();
       const narrow = window.matchMedia('(max-width: 900px)').matches;
       if (narrow) heroDoc.append(sky);
+      // จอแคบ: ห้ามมีหิมะอยู่ใต้แถบเมนู iPhone ขึ้นสี่เหลี่ยมดำลอดแถบโปร่งที่มุมซ้ายบน (29 ธ.ค. 2026) · lift = ระยะที่ตัดออกจากขอบบน -120px เดิม
+      const lift = narrow ? 120 + document.getElementById('top').getBoundingClientRect().top - heroDoc.getBoundingClientRect().top : 0;
+      if (narrow) sky.style.top = lift - 120 + 'px';
+      sky.addEventListener('animationend', e => e.target.remove());  // ตกเสร็จแล้วเอาออก ไม่ทิ้งชั้นภาพโปร่งใสไว้
       // เป็น % ของความกว้างจอ: ช่วงที่มีข้อความ (เผื่อหิมะที่ลอยเฉียง) และขอบซ้ายของก้อนสีขวา (.hero-grid::after)
       const copy = document.querySelector('.hero-copy').getBoundingClientRect();
       const textFrom = copy.left / innerWidth * 100 - 5;
@@ -4936,11 +4940,12 @@
         const late = !mid && i % 2;
         const delay = Math.random() * (late ? 1.9 : .4);
         const time = Math.min(4.8 - delay, 3 + Math.random() * 1.5);
+        const y = late ? 4 : mid ? 60 + Math.random() * 12 : Math.random() * 74;
         const drop = mid ? 90 + Math.random() * 50 : narrow ? 150 + Math.random() * 110 : height * (.36 + Math.random() * .22);
         if (narrow || x < blocks) item.classList.add('sky-light');
         if (behindText) item.classList.add('sky-soft');
         for (const [key, value] of Object.entries({
-          x: x + '%', y: (late ? 4 : mid ? 60 + Math.random() * 12 : Math.random() * 74) + '%', w: (isFlake ? 13 + Math.random() * 15 : 4 + Math.random() * 6) * (narrow ? .8 : 1) + 'px',
+          x: x + '%', y: `calc(${y}% + ${lift * (y / 100 - 1)}px)`, w: (isFlake ? 13 + Math.random() * 15 : 4 + Math.random() * 6) * (narrow ? .8 : 1) + 'px',
           o: behindText ? .3 : 1, d: delay + 's', t: time + 's', dx: (narrow ? Math.random() * 16 - 8 : Math.random() * 60 - 40) + 'px', dy: drop + 'px', sway: 3 + Math.random() * (narrow ? 4 : 9) + 'px'
         })) item.style.setProperty('--' + key, value);
         return item;
