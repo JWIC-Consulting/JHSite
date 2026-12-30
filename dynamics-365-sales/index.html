@@ -2515,6 +2515,7 @@
   film.addEventListener('click', (e) => { if (downOnBackdrop && e.target === film) out(); });
   film.addEventListener('close', () => fv.pause());
   fv.addEventListener('playing', () => ga('clip_play', { clip: film.id }), { once: true });
+  fv.addEventListener('ended', () => ga('clip_complete', { clip: film.id }), { once: true });
   document.querySelectorAll('#sales-faq details').forEach((d, i) => d.querySelector('summary').addEventListener('click', () => { if (!d.open) ga('faq_open', { question: i + 1 }); }));
 
   // Dashboard เปลี่ยนตามวันของงานที่เลื่อนถึง

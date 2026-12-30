@@ -91,7 +91,8 @@
         }
       },
       "sameAs": [
-        "https://dbdregistered.dbd.go.th/api/public/shopinfo?param=E016A0310699BBD7D37CE6CA584AAEF5EAF18008E27AC61CC81688A586F819CC"
+        "https://dbdregistered.dbd.go.th/api/public/shopinfo?param=E016A0310699BBD7D37CE6CA584AAEF5EAF18008E27AC61CC81688A586F819CC",
+        "https://www.youtube.com/@JWICConsulting"
       ],
       "hasOfferCatalog": {
         "@id": "https://www.jwicconsulting.com/#services"
@@ -216,6 +217,40 @@
           "unitText": "manday",
           "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "manday" }
         }
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.jwicconsulting.com/#film",
+      "name": "ครบทั้งเดือน ในระบบเดียว",
+      "description": "งานบัญชีหนึ่งเดือนใน Business Central ตั้งแต่ใบสั่งซื้อ จ่ายเงินพร้อมหนังสือรับรองหัก ณ ที่จ่าย ใบกำกับภาษี ใบวางบิล และใบเสร็จรับเงิน ไปจนถึงไฟล์ ภ.ง.ด.53 รายงานภาษีซื้อและภาษีขาย และ ภ.พ.30 ตอนสิ้นเดือน",
+      "thumbnailUrl": "https://www.jwicconsulting.com/video/month.webp",
+      "contentUrl": "https://www.jwicconsulting.com/video/month.mp4",
+      "uploadDate": "2026-10-14T00:55:01+07:00",
+      "duration": "PT1M33S",
+      "inLanguage": "th",
+      "publisher": {
+        "@id": "https://www.jwicconsulting.com/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://www.jwicconsulting.com/#film-loc",
+      "name": "Localization คืออะไร",
+      "description": "อธิบายว่าทำไม ERP ที่ใช้กันทั่วโลกต้องมี Localization ของแต่ละประเทศ ข้อกำหนดสามหมวดตามแนวทางของ Microsoft และตัวอย่างใน Business Central: ภ.พ.30 หนังสือรับรองภาษีหัก ณ ที่จ่าย 50 ทวิ และใบวางบิล",
+      "thumbnailUrl": "https://www.jwicconsulting.com/video/localization.webp",
+      "contentUrl": "https://www.jwicconsulting.com/video/localization.mp4",
+      "uploadDate": "2026-10-21T22:42:28+07:00",
+      "duration": "PT2M24S",
+      "inLanguage": "th",
+      "caption": {
+        "@type": "MediaObject",
+        "contentUrl": "https://www.jwicconsulting.com/video/localization.th.vtt",
+        "encodingFormat": "text/vtt",
+        "inLanguage": "th"
+      },
+      "publisher": {
+        "@id": "https://www.jwicconsulting.com/#organization"
       }
     },
     {
@@ -3874,7 +3909,7 @@
     <!-- คำนิยาม Localization ย้ายมาไว้ใต้หัวข้อ — เดิมลอยอยู่เหนือหัวข้อ ผู้อ่านยังไม่รู้ว่ากำลังอยู่ section ไหน
          คลิป "Localization คืออะไร" (มีเสียงพากย์ ผู้ใช้เลือกช่องนี้ 21 ต.ค. 2026) ทำแบบคลิป hero: ภาพปก + ปุ่ม ▶ ไม่เล่นเอง กดแล้วเปิด dialog#film-loc
          ไม่ใช้ .clip วนเงียบแบบกล่องนิยามอื่น เพราะคลิปนี้ต้องฟังเสียง · ข้างในห้ามมี b/p เพิ่ม — I18N ['.tip b'] / ['.tip p'] เขียนทับทุกตัวใน .tip
-         ไฟล์เว็บ = NVENC re-encode ของ _video/out/appsource-2026-12-19/master-localization.mp4 (ฉบับ 19 ธ.ค. 2026 ไม่มีชื่อ Dynamics 365 และเลขผู้เสียภาษีปลอม ห้าม encode จาก jwic-localization.mp4 ตัวเก่า) ที่ 60 fps เท่า master (ผู้ใช้ย้ำ 21 ต.ค.) · คลิปเปลี่ยน: encode ใหม่แบบเดิม แล้วแก้ความยาวใน aria-label ทั้งไทย (ตรงนี้) และ I18N_ATTR -->
+         ไฟล์เว็บ = NVENC re-encode ของ _video/out/appsource-2026-12-19/master-localization.mp4 (ฉบับ 19 ธ.ค. 2026 ไม่มีชื่อ Dynamics 365 และเลขผู้เสียภาษีปลอม ห้าม encode จาก jwic-localization.mp4 ตัวเก่า) ที่ 60 fps เท่า master (ผู้ใช้ย้ำ 21 ต.ค.) · คลิปเปลี่ยน: encode ใหม่แบบเดิม แล้วแก้ความยาวใน aria-label ทั้งไทย (ตรงนี้) และ I18N_ATTR กับ duration ใน VideoObject (JSON-LD) และจับเวลาซับ video/localization.th.vtt ใหม่ (_video/youtube/sub-intro.py แล้ว web-vtt.py) -->
     <div class="tip has-clip reveal">
       <b>💡 Localization คืออะไร?</b>
       <p>การปรับระบบการทำงานมาตรฐานให้รองรับกฎหมาย ภาษา เอกสาร และวิธีการทำงานที่แตกต่างกันไปในแต่ละประเทศ</p>
@@ -3886,6 +3921,7 @@
       <dialog class="film" id="film-loc" aria-label="คลิป Localization คืออะไร">
         <video controls playsinline preload="none" width="1920" height="1080">
           <source src="video/localization.mp4" type="video/mp4">
+          <track kind="captions" src="video/localization.th.vtt" srclang="th" label="ไทย">
         </video>
         <button class="film-close" type="button" aria-label="ปิดคลิป">×</button>
       </dialog>
@@ -5543,6 +5579,7 @@
     film.addEventListener('close', () => fv.pause());
     // ชื่อคลิปใน event = id ของ dialog — คลิป hero ยังส่ง 'film' เหมือนเดิม สถิติเก่าต่อกันได้
     fv.addEventListener('playing', () => trackSeoEvent('clip_play', { clip: film.id }), { once: true });
+    fv.addEventListener('ended', () => trackSeoEvent('clip_complete', { clip: film.id }), { once: true });
   });
 
   // scrollspy: ไฮไลต์เมนูตาม section ที่กำลังดู
