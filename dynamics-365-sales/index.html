@@ -1529,11 +1529,11 @@
   .qd-sign { width: 34%; padding-top: 22px; }
   /* CRM Series, a comic of three: the heading takes the first of four columns, a panel each of the others.
      Up to 1000px the heading is on top and the panels go sideways, the next one showing. Panel and bubble lines are the ink of the figures in the films; the words take the speaker's colour */
-  #crm-series { --toon-ink: #241815; }
+  #crm-series { --toon-ink: #241815; background: var(--sales-ice); }
   .toon-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 18px; }
   .toon-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; min-width: 0; margin: 0; padding: 0; list-style: none; }
   .toon { display: block; color: var(--ui-ink); text-decoration: none; }
-  .toon-cel { position: relative; display: block; overflow: hidden; border: 3px solid var(--toon-ink); border-radius: var(--sales-r-shot); background: var(--sales-ice); }
+  .toon-cel { position: relative; display: block; overflow: hidden; border: 3px solid var(--toon-ink); border-radius: var(--sales-r-shot); background: var(--sales-navy-pale); }
   .toon-cel img { display: block; width: 100%; height: auto; aspect-ratio: 400 / 400; object-fit: cover; }
   .toon-say { position: absolute; inset: 0; width: 100%; height: 100%; }
   .toon-say path { fill: #fff; stroke: var(--toon-ink); stroke-width: 4.5; stroke-linejoin: round; }
@@ -1563,7 +1563,7 @@
   @media (max-width: 720px) { .toon-strip { --edge: 20px; } }
   @media print { #crm-series { display: none; } }   /* films: nothing to press on paper */
   /* articles: four, two by two, a cartoon scene with the title on its right, the whole of it one link */
-  #sales-articles { background: var(--sales-ice); }
+  #sales-articles { background: #fff; }
   .sa-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; margin-top: 40px; }
   .sa { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: 24px; align-items: center; color: var(--sales-ink); text-decoration: none; }
   .sa:nth-child(n + 3) { padding-top: 32px; border-top: 1px solid var(--sales-navy-light); }  /* a line between one row of articles and the next */
