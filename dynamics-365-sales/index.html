@@ -1527,6 +1527,41 @@
   #sales-faq .fq details p { padding-left: 0; font-size: 1.125rem; color: #3B4C63; }
   #sales-faq .fq details p a { color: var(--sales-navy-mid); text-underline-offset: 4px; }
   .qd-sign { width: 34%; padding-top: 22px; }
+  /* CRM Series, a comic of three: the heading takes the first of four columns, a panel each of the others.
+     Up to 1000px the heading is on top and the panels go sideways, the next one showing. Panel and bubble lines are the ink of the figures in the films; the words take the speaker's colour */
+  #crm-series { --toon-ink: #241815; }
+  .toon-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 18px; }
+  .toon-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+  .toon { display: block; color: var(--ui-ink); text-decoration: none; }
+  .toon-cel { position: relative; display: block; overflow: hidden; border: 3px solid var(--toon-ink); border-radius: var(--sales-r-shot); background: var(--sales-ice); }
+  .toon-cel img { display: block; width: 100%; height: auto; aspect-ratio: 400 / 400; object-fit: cover; }
+  .toon-say { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .toon-say path { fill: #fff; stroke: var(--toon-ink); stroke-width: 4.5; stroke-linejoin: round; }
+  .toon-say text { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 700; text-anchor: middle; }
+  .toon-say .toon-who { font-size: 21px; fill: #fff; }
+  .toon .hero-play { left: auto; top: auto; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 10px; box-shadow: none; transform: none; }
+  .toon .hero-play svg { width: 17px; height: 17px; margin-left: 2px; }
+  .toon:hover .hero-play { background: var(--sales-navy-mid); }
+  .toon-soon .toon-cel { aspect-ratio: 400 / 400; }
+  .toon-wait { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 15%; white-space: nowrap; font: 700 1.375rem/1.4 "Anuphan", "Segoe UI", sans-serif; color: var(--toon-ink); }
+  .toon-ep, .toon-title, .toon-len { display: block; }
+  .toon-ep { margin-top: 12px; font: 600 1rem/1.4 "Anuphan", "Segoe UI", sans-serif; color: var(--sales-navy-mid); }
+  .toon-title { font: 600 1.125rem/1.45 "Anuphan", "Segoe UI", sans-serif; text-wrap: balance; transition: color .18s ease; }
+  .toon:hover .toon-title { color: var(--sales-navy-mid); }
+  .toon-len { margin-top: 2px; font-size: .95rem; color: var(--ui-muted); }
+  .toon:focus-visible { outline: none; }
+  .toon:focus-visible .toon-cel { outline: 3px solid var(--sales-navy-mid); outline-offset: 2px; }
+  @media (max-width: 1000px) {
+    .toon-row { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .toon-strip {
+      --edge: 28px; display: flex; gap: 14px; margin: -6px calc(var(--edge) * -1) 0; padding: 6px var(--edge) 12px;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none;
+    }
+    .toon-strip::-webkit-scrollbar { display: none; }
+    .toon-strip > li { flex: 0 0 min(76%, 290px); scroll-snap-align: start; }
+  }
+  @media (max-width: 720px) { .toon-strip { --edge: 20px; } }
+  @media print { #crm-series { display: none; } }   /* films: nothing to press on paper */
   /* articles: four, two by two, a cartoon scene with the title on its right, the whole of it one link */
   #sales-articles { background: var(--sales-ice); }
   .sa-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; margin-top: 40px; }
@@ -2004,7 +2039,7 @@
     </div>
     <div class="so-shot">
       <div class="mat rv" style="--d:.1s"><picture><source media="(max-width: 700px)" srcset="/img/sales-cover-m.webp"><img src="/img/sales-cover.webp" width="1760" height="990" alt="ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ กราฟกรวยงานขายที่ยังไม่ปิด แยกตามขั้น Qualify 3.28, Develop 8.22, Propose 5.97 และ Close 2.19 ล้านบาท"></picture>
-        <a class="so-film" href="/video/sales.mp4" data-film="film-sales" aria-label="เล่นคลิป ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ (1 นาที 11 วินาที)"><span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span></a></div>
+        <a class="so-film" href="/video/sales.mp4" data-film="film-sales" data-poster="/video/sales.webp" aria-label="เล่นคลิป ไตรมาสนี้ยอดจะถึงเป้าหรือไม่ (1 นาที 11 วินาที)"><span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span></a></div>
       <!-- ธีมเทศกาล: สำเนาของหน้าแรก -->
       <div class="season" id="season" aria-hidden="true" hidden></div>
       <template id="season-christmas">
@@ -2240,6 +2275,43 @@
       <details class="rv" style="--d:.20s"><summary><span>ข้อมูลของบริษัทเก็บไว้ที่ไหน</span></summary><p><span class="nb">เก็บในศูนย์ข้อมูล Azure</span> <span class="nb">ของ Microsoft</span> <span class="nb">ตามภูมิภาคที่เลือกไว้</span><wbr><span class="nb">ตอนเปิดระบบ</span> <span class="nb">บริษัทจึงไม่ต้องตั้ง Server เอง</span> <a class="nb" href="https://learn.microsoft.com/en-us/dynamics365/sales/faq-licenses-storage" target="_blank" rel="noopener" aria-label="ที่มา: Microsoft คำถาม ข้อมูลของบริษัทเก็บไว้ที่ไหน">ที่มา: Microsoft</a></p></details>
       <details class="rv" style="--d:.25s"><summary><span>เปลี่ยน License แล้วข้อมูลหายไหม</span></summary><p><span class="nb">ไม่หาย ข้อมูลลูกค้า งานขาย</span> <span class="nb">และใบเสนอราคายังอยู่ครบ</span> <span class="nb">เริ่มจาก Sales Professional</span> <span class="nb">แล้วเปลี่ยนเป็น Sales Enterprise</span> <span class="nb">ภายหลังได้</span> <a class="nb" href="https://learn.microsoft.com/en-us/dynamics365/sales/faq-licenses-storage" target="_blank" rel="noopener" aria-label="ที่มา: Microsoft คำถาม เปลี่ยน License แล้วข้อมูลหายไหม">ที่มา: Microsoft</a></p></details>
     </div>
+  </div>
+</section>
+
+<!-- CRM Series as a comic: one panel, one episode, stopped where the question comes up; a press opens the whole film.
+     The pictures are the films' own frames without their bubbles; the words are the films' own lines, drawn as SVG so they scale with the panel. An episode that is not out is an empty panel (.toon-soon) -->
+<section class="sp" id="crm-series">
+  <div class="wrap toon-row">
+    <h2 class="rv">CRM Series</h2>
+    <ol class="toon-strip rv">
+      <li>
+        <a class="toon" lang="th" href="/video/crm-ep1.mp4" data-film="film-crm1" data-poster="/video/crm-ep1.webp">
+          <span class="toon-cel">
+            <img src="/img/crm-ep1.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
+            <svg class="toon-say" viewBox="0 0 400 400" focusable="false"><path d="M82 12H318Q340 12 340 34V70Q340 92 318 92H201Q193.5 103 196 106Q172.5 97 171 92H82Q60 92 60 70V34Q60 12 82 12Z"/><text font-size="26" fill="#9E2440"><tspan x="200" y="44.2">ไม่ทราบว่า</tspan><tspan x="200" y="79.6">คุยกับท่านไหนไว้คะ</tspan></text></svg>
+            <span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span>
+          </span>
+          <span class="toon-ep">EP.1</span>
+          <b class="toon-title">CRM คืออะไร</b>
+          <span class="toon-len">1 นาที 33 วินาที</span>
+        </a>
+      </li>
+      <li class="toon toon-soon">
+        <span class="toon-cel"><svg class="toon-say" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path d="M102 118.0H298Q320 118.0 320 140.0V200.0Q320 222.0 298 222.0H165Q157.5 249 122 268.0Q136.5 243 135 222.0H102Q80 222.0 80 200.0V140.0Q80 118.0 102 118.0Z"/></svg><span class="toon-wait">เร็ว ๆ นี้</span></span>
+        <span class="toon-ep">EP.2</span>
+      </li>
+      <li class="toon toon-soon">
+        <span class="toon-cel"><svg class="toon-say" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path d="M102 118.0H298Q320 118.0 320 140.0V200.0Q320 222.0 298 222.0H165Q157.5 249 122 268.0Q136.5 243 135 222.0H102Q80 222.0 80 200.0V140.0Q80 118.0 102 118.0Z"/></svg><span class="toon-wait">เร็ว ๆ นี้</span></span>
+        <span class="toon-ep">EP.3</span>
+      </li>
+    </ol>
+    <dialog class="film" id="film-crm1" lang="th" aria-label="คลิป CRM คืออะไร">
+      <video controls playsinline preload="none" width="1920" height="1080">
+        <source src="/video/crm-ep1.mp4" type="video/mp4">
+        <track kind="captions" src="/video/crm-ep1.th.vtt" srclang="th" label="ไทย">
+      </video>
+      <button class="film-close" type="button" aria-label="ปิดคลิป">×</button>
+    </dialog>
   </div>
 </section>
 
@@ -2502,20 +2574,23 @@
 
   // คลิป: กดปุ่มเล่นแล้วเปิดซ้อนหน้าและเล่นทันที · ไม่มี JS = ลิงก์เปิดไฟล์คลิปตรง ๆ · ภาพปกโหลดเมื่อกดเท่านั้น
   const ga = (name, p) => { if (typeof gtag === 'function') gtag('event', name, { product: 'sales', ...p }); };   // gtag มีเฉพาะเมื่อยอมรับคุกกี้แล้ว (js/article.js)
-  const film = document.getElementById('film-sales'), fv = film.querySelector('video');
-  const cover = document.querySelector('.so-shot .mat > picture'), out = () => { fv.pause(); shrink(film, film, cover); };
-  document.querySelector('.so-film').addEventListener('click', (e) => {
-    if (!film.showModal) return;
-    e.preventDefault(); fv.poster = '/video/sales.webp'; grow(film, film, cover); fv.play().catch(() => {});
+  // a[data-film] ชี้ id ของ dialog ตัวเอง: คลิปเปิดหน้า กับช่องการ์ตูนของ CRM Series
+  document.querySelectorAll('a[data-film]').forEach((link) => {
+    const film = document.getElementById(link.dataset.film), fv = film.querySelector('video');
+    const cover = link.querySelector('img') || document.querySelector('.so-shot .mat > picture'), out = () => { fv.pause(); shrink(film, film, cover); };
+    link.addEventListener('click', (e) => {
+      if (!film.showModal) return;
+      e.preventDefault(); fv.poster = link.dataset.poster; grow(film, film, cover); fv.play().catch(() => {});
+    });
+    film.querySelector('.film-close').addEventListener('click', out);
+    film.addEventListener('cancel', (e) => { e.preventDefault(); out(); });
+    let downOnBackdrop = false;   // ลากแถบเวลาเลยขอบคลิปแล้วปล่อยข้างนอกต้องไม่ปิด
+    film.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === film; });
+    film.addEventListener('click', (e) => { if (downOnBackdrop && e.target === film) out(); });
+    film.addEventListener('close', () => fv.pause());
+    fv.addEventListener('playing', () => ga('clip_play', { clip: film.id }), { once: true });
+    fv.addEventListener('ended', () => ga('clip_complete', { clip: film.id }), { once: true });
   });
-  film.querySelector('.film-close').addEventListener('click', out);
-  film.addEventListener('cancel', (e) => { e.preventDefault(); out(); });
-  let downOnBackdrop = false;   // ลากแถบเวลาเลยขอบคลิปแล้วปล่อยข้างนอกต้องไม่ปิด
-  film.addEventListener('pointerdown', (e) => { downOnBackdrop = e.target === film; });
-  film.addEventListener('click', (e) => { if (downOnBackdrop && e.target === film) out(); });
-  film.addEventListener('close', () => fv.pause());
-  fv.addEventListener('playing', () => ga('clip_play', { clip: film.id }), { once: true });
-  fv.addEventListener('ended', () => ga('clip_complete', { clip: film.id }), { once: true });
   document.querySelectorAll('#sales-faq details').forEach((d, i) => d.querySelector('summary').addEventListener('click', () => { if (!d.open) ga('faq_open', { question: i + 1 }); }));
 
   // Dashboard เปลี่ยนตามวันของงานที่เลื่อนถึง
@@ -2865,6 +2940,7 @@
     ['#sales-thailand li:nth-child(2)', '<span class="nb">Tax ID</span><wbr> <span class="nb">and branch</span>'],
     ['#sales-thailand li:nth-child(3)', 'Discounts'],
     ['#sales-faq h2', '<span class="nb">Questions</span><wbr> <span class="nb">before you start</span>'],
+    ['.toon-wait', 'Coming soon'],
     ['#sales-articles h2', '<span class="nb">Articles on sales work</span> <span class="nb">(in Thai)</span>'],
     ['.fq details:nth-child(1) > summary > span', 'What is CRM?'],
     ['.fq details:nth-child(1) > p', 'A system that keeps customer information from sales, marketing and service in one place, including contacts and the history of every conversation, and tracks the deals that are still open. <a class="nb" href="https://www.microsoft.com/en-us/dynamics-365/resources/what-is-a-crm-system" target="_blank" rel="noopener" aria-label="Source: Microsoft, What is CRM?">Source: Microsoft</a>'],

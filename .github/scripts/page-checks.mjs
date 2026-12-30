@@ -26,7 +26,7 @@ import { chromium } from 'playwright-core';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const MOBILE_LENGTH_BUDGET = 21000; // px at 390×844, TH, demos collapsed (Sep 2026: ~18,700)
 const PRINT_PAGE_BUDGET = 5;        // A4 pages (Sep 2026: 4)
-const PRODUCT_PAGES = { 'dynamics-365-sales/index.html': 9500 }; // each with its own mobile length budget (Dec 2026: see the log line)
+const PRODUCT_PAGES = { 'dynamics-365-sales/index.html': 10100 }; // each with its own mobile length budget (Dec 2026: see the log line)
 const MIN_TARGET = 24;              // WCAG 2.5.8
 const NAV_MAX = 77;                 // px: one row is 69px, 76px at 601–767px by design (folded menu line); two rows = 114px
 
