@@ -33,7 +33,7 @@ Every committed file is served as a real URL on jwicconsulting.com, except folde
 | Internal notes at the root (`CLAUDE.md` `DESIGN.md` `PRODUCT.md` `JH-Site.code-workspace`) | listed under `exclude` in `_config.yml` (21 Oct 2026) — without it Pages served them as files and rendered the Markdown ones as `/CLAUDE.html` `/PRODUCT.html` `/DESIGN.html`. A new internal file at the root goes on that list too |
 | Presales (PowerPoint decks + scripts) | **not in this repo any more** — moved to JWIC, see "Folders starting with `_`" below |
 | Plans and site reviews (not published) | `_plans/` — the `_` prefix keeps Jekyll from serving it (see the `.nojekyll` section below) |
-| Web films and posters | `video/` — raw captures (`video/raw/`) and the Remotion project (`_video/`) are gitignored, never commit them |
+| Web films and posters | `video/` — raw captures (`video/raw/`) are gitignored, never commit them; the Remotion project that makes the films is its own private repo, `D:\JHStudio` |
 | Help, support, privacy and licence pages of the BC app (English, linked from its Marketplace listing) | `thai-localization/` — neither CI workflow checks it |
 | Temporary screenshot/test output | `output/`, `.playwright-cli/` — gitignored, always safe to delete |
 

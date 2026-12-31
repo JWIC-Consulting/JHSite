@@ -20,5 +20,5 @@ worker/.wrangler/
 # playwright-core ของ CI page-checks (ติดตั้งตอนรันเท่านั้น)
 .github/scripts/node_modules/
 
-# โปรเจกต์ Remotion: มีเพลง Mixkit, SFX และเสียงโคลน ห้ามขึ้น repo สาธารณะ (DESIGN.md: _video/ never committed)
+# โปรเจกต์ Remotion: มีเพลง Mixkit, SFX และเสียงโคลน ห้ามขึ้น repo สาธารณะ (ย้ายไป D:/JHStudio ซึ่งเป็น repo private แล้ว 31 ธ.ค. 2026 บรรทัดนี้กันไว้เผื่อมีคนสร้างกลับมา)
 _video/

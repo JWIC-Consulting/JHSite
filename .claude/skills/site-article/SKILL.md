@@ -55,10 +55,10 @@ python -c "import re,sys,html;t=open(sys.argv[1],encoding='utf-8').read();b=re.s
 - **A sentence stands on its own.** Readers jump in at a heading: the section names the people and shops in it again, says
   both sides of a comparison (whose price, how much each, then the difference) and takes the word with one reading. The
   owner stopped at `สายวันที่ 9 ธันวาคมทำให้รู้…ถูกกว่า 300,000 บาท`: `สาย` is also late morning, and cheaper than whom?
-- **The four Sales articles are built.** Their source is `_video/article-scenes/pages/` (gitignored, map of files in its
+- **The four Sales articles are built.** Their source is `D:/JHStudio/article-scenes/pages/` (private repo, map of files in its
   `build.py`), never the HTML. Run it first and expect no diff; a diff is an edit made in the HTML, so bring it back into
   the source before changing anything:
-  `python _video/article-scenes/pages/build.py D:/Web/promote-site/_video/article-scenes/pages`
+  `python D:/JHStudio/article-scenes/pages/build.py D:/JHStudio/article-scenes/pages`
 - soco-st people: someone in an office would really do this, no bubble that only says a term, different clothes on every
   card. The source drawings never enter the repo or an image generator.
 
