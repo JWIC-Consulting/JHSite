@@ -1990,6 +1990,42 @@
 
   .nb { white-space: nowrap; }   /* กันเบราว์เซอร์ตัดกลางคำไทย เช่น ครบ|วงจร */
 
+  /* ---- #erp-series: การ์ตูน 4 ช่อง ----
+     จอกว้างสี่ช่องแถวเดียว · ไม่เกิน 1000px ปัดข้างทีละช่อง ช่องถัดไปโผล่ให้รู้ว่ามีต่อ (ไม่เลื่อนเอง)
+     เส้นขอบช่องกับขอบกรอบคำพูดใช้หมึกสีเดียวกับเส้นตัวละครในคลิป · สีตัวหนังสือในกรอบ = สีประจำตัวของคนพูด · หน้า Dynamics 365 Sales มีชุดเดียวกัน แก้ต้องแก้ทั้งสองไฟล์ */
+  #erp-series { --toon-ink: #241815; background: var(--ui-tint); }
+  #erp-series h2 { margin-bottom: 32px; }
+  .toon-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .toon { display: block; color: var(--ui-ink); text-decoration: none; }
+  .toon-cel { position: relative; display: block; overflow: hidden; border: 3px solid var(--toon-ink); border-radius: var(--ui-radius-btn); background: #fff; }
+  .toon-cel img { display: block; width: 100%; height: auto; aspect-ratio: 400 / 400; object-fit: cover; }
+  .toon-say { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .toon-say path { fill: #fff; stroke: var(--toon-ink); stroke-width: 4.5; stroke-linejoin: round; }
+  .toon-say text { font-family: "Anuphan", "Segoe UI", sans-serif; font-weight: 700; text-anchor: middle; }
+  .toon-say .toon-who { font-size: 21px; fill: #fff; }
+  .toon .hero-play { left: auto; top: auto; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: var(--ui-radius-card); box-shadow: none; transform: none; }
+  .toon .hero-play svg { width: 17px; height: 17px; margin-left: 2px; }
+  .toon:hover .hero-play { background: var(--brand-burgundy); }
+  .toon-soon .toon-cel { aspect-ratio: 400 / 400; }
+  .toon-wait { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 15%; white-space: nowrap; font: 700 1.375rem/1.4 "Anuphan", "Segoe UI", sans-serif; color: var(--toon-ink); }
+  .toon-ep, .toon-title, .toon-len { display: block; }
+  .toon-ep { margin-top: 12px; font: 600 1rem/1.4 "Anuphan", "Segoe UI", sans-serif; color: var(--brand-teal); }
+  .toon-title { font: 600 1.125rem/1.45 "Anuphan", "Segoe UI", sans-serif; text-wrap: balance; transition: color .18s ease; }
+  .toon:hover .toon-title { color: #8E2C46; }
+  .toon-len { margin-top: 2px; font-size: .95rem; color: var(--ui-muted); }
+  .toon:focus-visible { outline: none; }
+  .toon:focus-visible .toon-cel { outline: 3px solid var(--brand-pink-deep); outline-offset: 2px; }
+  @media (max-width: 1000px) {
+    #erp-series h2 { margin-bottom: 26px; }
+    .toon-strip {
+      --edge: 28px; display: flex; gap: 14px; margin: -6px calc(var(--edge) * -1) 0; padding: 6px var(--edge) 12px;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none;
+    }
+    .toon-strip::-webkit-scrollbar { display: none; }
+    .toon-strip > li { flex: 0 0 min(76%, 290px); scroll-snap-align: start; }
+  }
+  @media (max-width: 720px) { .toon-strip { --edge: 20px; } }
+
   /* ---- Horizon glow: แสงเรืองครึ่งล่างของ section บนพื้น --ui-page ผืนเดียว ----
      เทียบจากหน้า Business Central ของ Microsoft (th-th, ก.ย. 2026): เขาใช้แสงแค่ ~5 จาก 14 section
      เป็นจังหวะ (showcase / หลักฐาน / แหล่งข้อมูล / CTA) ส่วน section ที่ต้องอ่านหรือต้องตัดสินใจ
@@ -3462,7 +3498,7 @@
     .hero-decor, .season-sky, .hero-doc, .hero-actions, .hero-learn-link, .hero-partner,
     #business-central .bc-tabs, .feature-tab-scroll, .feature-visual, .feature-link, .tip-film,
     #reports, .pricing-cta, .plan-more > summary, .contact-form,
-    #pp36, #billing-flow, #vat-service, #bot-rate, #faq, #about, #articles,
+    #pp36, #billing-flow, #vat-service, #bot-rate, #faq, #about, #erp-series, #articles,
     .footer-menu, .footer-app, #cookie-manage, footer a[href="#contact"] { display: none !important; }
 
     .topnav { position: static; border-bottom: 1px solid #c9d6d2; }
@@ -4557,6 +4593,48 @@
   </div>
 </section>
 
+<!-- ERP Series เป็นการ์ตูน 4 ช่อง: หนึ่งช่องคือหนึ่งตอน หยุดตรงจังหวะที่มีคำถาม กดแล้วเปิดคลิปเต็ม (a[data-film] ชุดเดียวกับ hero)
+     ภาพ = ฉากจากคลิปจริงที่ไม่มีกรอบคำพูด · คำพูดตรงกับบทในคลิป วาดเป็น SVG จึงย่อขยายไปกับช่อง · ตอนที่ยังไม่เปิดเป็นช่องเปล่า (.toon-soon)
+     ภาษาไทยทั้ง section โดยตั้งใจ (คลิปเป็นภาษาไทย) แบบเดียวกับ #articles · หน้า Dynamics 365 Sales มี CRM Series แบบเดียวกัน -->
+<section id="erp-series" lang="th">
+  <div class="wrap">
+    <h2>ERP Series</h2>
+    <ol class="toon-strip reveal">
+      <li>
+        <a class="toon" lang="th" href="video/erp-ep1.mp4" data-film="film-erp1" data-poster="video/erp-ep1.webp">
+          <span class="toon-cel">
+            <img src="img/erp-ep1.webp" width="720" height="720" alt="" loading="lazy" decoding="async">
+            <svg class="toon-say" viewBox="0 0 400 400" focusable="false"><path d="M30 10H124Q146 10 146 32V110Q146 132 124 132H127Q119.5 148 158 156Q98.5 142 97 132H30Q8 132 8 110V32Q8 10 30 10Z"/><text font-size="26" fill="#B54400"><tspan x="77" y="45.5">100 ตัว</tspan><tspan x="77" y="80.9">ขึ้นรถครบ</tspan><tspan x="77" y="116.2">แล้วครับ</tspan></text></svg>
+            <span class="hero-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z"/></svg></span>
+          </span>
+          <span class="toon-ep">EP.1</span>
+          <b class="toon-title">ERP <span class="nb">ช่วยงาน</span>ได้อย่างไร</b>
+          <span class="toon-len">1 นาที 35 วินาที</span>
+        </a>
+      </li>
+      <li class="toon toon-soon">
+        <span class="toon-cel"><svg class="toon-say" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path d="M102 118.0H298Q320 118.0 320 140.0V200.0Q320 222.0 298 222.0H165Q157.5 249 122 268.0Q136.5 243 135 222.0H102Q80 222.0 80 200.0V140.0Q80 118.0 102 118.0Z"/></svg><span class="toon-wait">เร็ว ๆ นี้</span></span>
+        <span class="toon-ep">EP.2</span>
+      </li>
+      <li class="toon toon-soon">
+        <span class="toon-cel"><svg class="toon-say" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path d="M102 118.0H298Q320 118.0 320 140.0V200.0Q320 222.0 298 222.0H165Q157.5 249 122 268.0Q136.5 243 135 222.0H102Q80 222.0 80 200.0V140.0Q80 118.0 102 118.0Z"/></svg><span class="toon-wait">เร็ว ๆ นี้</span></span>
+        <span class="toon-ep">EP.3</span>
+      </li>
+      <li class="toon toon-soon">
+        <span class="toon-cel"><svg class="toon-say" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path d="M102 118.0H298Q320 118.0 320 140.0V200.0Q320 222.0 298 222.0H165Q157.5 249 122 268.0Q136.5 243 135 222.0H102Q80 222.0 80 200.0V140.0Q80 118.0 102 118.0Z"/></svg><span class="toon-wait">เร็ว ๆ นี้</span></span>
+        <span class="toon-ep">EP.4</span>
+      </li>
+    </ol>
+    <dialog class="film" id="film-erp1" lang="th" aria-label="คลิป ERP ช่วยงานได้อย่างไร">
+      <video controls playsinline preload="none" width="1920" height="1080">
+        <source src="video/erp-ep1.mp4" type="video/mp4">
+        <track kind="captions" src="video/erp-ep1.th.vtt" srclang="th" label="ไทย">
+      </video>
+      <button class="film-close" type="button" aria-label="ปิดคลิป">×</button>
+    </dialog>
+  </div>
+</section>
+
 <section id="articles" lang="th">
   <div class="wrap">
     <h2>บทความ</h2>
@@ -5505,7 +5583,8 @@
     filmLink.addEventListener('click', (e) => {
       e.preventDefault();
       // คลิปที่อยู่ลึกในหน้าไม่ใส่ poster ไว้ใน markup (โหลดตั้งแต่เปิดหน้า) — ใช้ภาพปกที่ผู้ชมเห็นอยู่แล้ว ไม่โหลดซ้ำ
-      if (!fv.poster) fv.poster = filmLink.querySelector('img').currentSrc;
+      // ช่องการ์ตูนเป็นภาพแนวตั้ง จึงบอกภาพปกแนวนอนไว้ใน data-poster
+      if (!fv.poster) fv.poster = filmLink.dataset.poster || filmLink.querySelector('img').currentSrc;
       grow(film, film, filmLink.querySelector('img'));
       fv.play().catch(() => {});
     });
@@ -5525,7 +5604,7 @@
   const navLinkById = new Map();
   document.querySelectorAll('.topnav .links a[href^="#"]').forEach(a => navLinkById.set(a.getAttribute('href').slice(1), a));
   // ตัวอย่างรายงานไม่มีเมนูของตัวเอง อยู่ใต้เมนูฟังก์ชัน · ระบบวางบิลอยู่ใต้เมนูนำเสนอ (ชี้ #pp36 ที่เป็นเดโมแรก)
-  const navAlias = { reports: 'features', 'billing-flow': 'pp36' };
+  const navAlias = { reports: 'features', 'billing-flow': 'pp36', 'erp-series': 'articles' };
   const spy = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
