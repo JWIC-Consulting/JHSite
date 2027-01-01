@@ -3,7 +3,7 @@
 Landing page selling Microsoft Dynamics 365 Business Central localization for Thai businesses (JWIC Consulting, single page, TH/EN).
 
 - **Live: https://www.jwicconsulting.com/** — GitHub Pages deploys on every push to `main` (repo JWIC-Consulting/JHSite, **public**). Never delete `CNAME` at the root, or the custom domain breaks.
-- `dynamics-365-sales/index.html` = the Dynamics 365 Sales page (TH/EN, own `I18N` at the end of its page script, own navy look, DESIGN.md "Dynamics 365 Sales Page"). Its bar, contact block, footer, `:root` and festival scenes (CSS, `season-*` templates, SEASONS script) and the script block `ui กลาง` (rolling figures, dialogs, TH/EN) are copies of the homepage's: a change there is made in both files.
+- `dynamics-365-sales/index.html` = the Dynamics 365 Sales page (TH/EN, own `I18N` at the end of its page script, own navy look, DESIGN.md "Dynamics 365 Sales Page"). Its bar, contact block, footer, `:root` and festival pieces (CSS, the Christmas template, SEASONS script) and the script block `ui กลาง` (rolling figures, dialogs, TH/EN) are copies of the homepage's: a change there is made in both files.
 - One file: `index.html` — all HTML + CSS inline, no build step, no dependencies (`poster.html` = A4 poster, printed to PDF).
 - Run / screenshot / test: skill `/run-promote-site`.
 - Contact: phone/LINE 084-148-7480 (Jirapat Wichayapong — Sun) · e-mail **`jirapat@jwicconsulting.com`** (domain mailbox on Microsoft 365, replaced `jirapat.wi@outlook.co.th` on 20 Nov 2026) in every file of this repo (page, JSON-LD, articles, print pages, llms.txt, PRODUCT.md), never mixed with the old Outlook addresses — schema and Google Business Profile should match. The LINE QR code in `#contact` (`img/line-qr.svg`) is an image of the button's link, so grep cannot find it: a new LINE ID means remaking it with `D:\Riposte\qr.cjs`.
@@ -25,7 +25,7 @@ Every committed file is served as a real URL on jwicconsulting.com, except folde
 | Original certificate PDFs | `credentials/` |
 | CSS shared by several pages | `css/` |
 | Fonts (self-hosted woff2 + `OFL.txt`) | `css/fonts/` — the same set Google Fonts serves; `@font-face` declared at the top of index.html's `<style>` and of `css/article.css` |
-| Full-hero festival scenes (HTML fragments that `index.html` fetches on the festival's dates, see `SEASONS`) | `season/<id>.html`, their pictures in `img/season/` · `robots.txt` keeps `season/` out of search · the lion in `img/season/` (no scene uses it since 1 Jan 2027) is under the Lottie Simple License: the comment with the licence text stays in the file |
+| Festival pieces in the hero (HTML fragments that both pages fetch on the festival's dates, see `SEASONS`; built from `D:\JHStudio\season-src`, never edited here) | `season/<id>.html`, pictures in `img/season/` · `robots.txt` keeps `season/` out of search · the lion in `img/season/` (no scene uses it since 1 Jan 2027) is under the Lottie Simple License: the comment with the licence text stays in the file |
 | JS shared by several pages (only `js/article.js` today = cookie bar + GA for articles and the Sales page) | `js/` |
 | Article share image (og:image) 1200×630 | `img/og/` — made with `node .claude/skills/run-promote-site/og.mjs` |
 | Home page share image (og:image) 1200×630 | `img/og/home.png` — rendered from `.claude/skills/run-promote-site/og-home.html` (command in its header); og.mjs leaves it alone · `img/jh-poster.png` is no longer the share image but must not be deleted (old links still point at it) |
