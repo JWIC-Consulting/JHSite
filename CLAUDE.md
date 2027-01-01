@@ -14,6 +14,8 @@ Landing page selling Microsoft Dynamics 365 Business Central localization for Th
 
 ## File layout — where a new file goes
 
+**Where anything already is: `README.md`**, the owner's map in Thai (page sections, articles, films, picture names). A new page, section, article, film or folder gets its row there in the same change; `links.yml` checks its links.
+
 Every committed file is served as a real URL on jwicconsulting.com, except folders starting with `_` or `.` and what `_config.yml` excludes. **Never move or rename an existing file** — links already shared would break.
 
 | Kind of file | Goes to |
@@ -30,9 +32,9 @@ Every committed file is served as a real URL on jwicconsulting.com, except folde
 | Article share image (og:image) 1200×630 | `img/og/` — made with `node .claude/skills/run-promote-site/og.mjs` |
 | Home page share image (og:image) 1200×630 | `img/og/home.png` — rendered from `.claude/skills/run-promote-site/og-home.html` (command in its header); og.mjs leaves it alone · `img/jh-poster.png` is no longer the share image but must not be deleted (old links still point at it) |
 | Pages + Pages system files (`index.html` `404.html` `CNAME` `_config.yml` `robots.txt` `sitemap.xml` `llms.txt` `favicon.ico` `style.css`, and the print pages `poster.html` `banner.html` `flyer-overview.html` `flyer-implementation.html`) | root — only these; no new root file unless it is a real page |
-| Internal notes at the root (`CLAUDE.md` `DESIGN.md` `PRODUCT.md` `JH-Site.code-workspace`) | listed under `exclude` in `_config.yml` (21 Oct 2026) — without it Pages served them as files and rendered the Markdown ones as `/CLAUDE.html` `/PRODUCT.html` `/DESIGN.html`. A new internal file at the root goes on that list too |
+| Internal notes at the root (`README.md` `CLAUDE.md` `DESIGN.md` `PRODUCT.md` `JH-Site.code-workspace`) | listed under `exclude` in `_config.yml` (21 Oct 2026) — without it Pages served them as files and rendered the Markdown ones as `/CLAUDE.html` `/PRODUCT.html` `/DESIGN.html`. A new internal file at the root goes on that list too |
 | Presales (PowerPoint decks + scripts) | **not in this repo any more** — moved to JWIC, see "Folders starting with `_`" below |
-| Plans and site reviews (not published) | `_plans/` — the `_` prefix keeps Jekyll from serving it (see the `.nojekyll` section below) |
+| Plans and site reviews (not published) | `_plans/`, moved to `_plans/done/` once finished; a section taken off the page or parked goes to `_plans/shelf/<id>/` — the `_` prefix keeps Jekyll from serving it (see the `.nojekyll` section below) |
 | Web films and posters | `video/` — raw captures (`video/raw/`) are gitignored, never commit them; the Remotion project that makes the films is its own private repo, `D:\JHStudio` |
 | Help, support, privacy and licence pages of the BC app (English, linked from its Marketplace listing) | `thai-localization/` — neither CI workflow checks it |
 | Temporary screenshot/test output | `output/`, `.playwright-cli/` — gitignored, always safe to delete |

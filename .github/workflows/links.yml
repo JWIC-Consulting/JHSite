@@ -18,5 +18,5 @@ jobs:
           args: >-
             --offline --no-progress --include-fragments --root-dir "$GITHUB_WORKSPACE"
             --exclude "#(contact|articles|billing-flow|pricing|vat-service)$"
-            "*.html" "articles/*.html" "dynamics-365-sales/*.html"
+            "README.md" "*.html" "articles/*.html" "dynamics-365-sales/*.html"
           fail: true

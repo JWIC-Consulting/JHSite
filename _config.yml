@@ -6,4 +6,5 @@ exclude:
   - CLAUDE.md
   - DESIGN.md
   - PRODUCT.md
+  - README.md
   - JH-Site.code-workspace

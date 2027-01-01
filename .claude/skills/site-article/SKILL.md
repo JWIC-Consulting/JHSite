@@ -112,6 +112,7 @@ CI reports a missing row, entry or file in 2 to 5, not a wrong title, date or pi
 6. Links back from the articles it belongs with; a new part renumbers the others, in titles and links
 7. Sales: a card in `#sales-articles` of `dynamics-365-sales/index.html` and `img/sales-article-<slug>.webp`, 960×640
 8. CLAUDE.md, Photo credits: where the picture came from
+9. `README.md`: a row in the same group as on the homepage, and the article count under หน้าเว็บ
 
 A changed article moves `dateModified` and its `lastmod` together.
 
