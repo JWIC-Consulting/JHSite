@@ -1925,42 +1925,23 @@
   /* ฉากเต็ม hero ต้องจบที่ขอบ hero พอดี: top และ bottom เท่ากับ padding ของ .so ในแต่ละความกว้าง */
   @media screen and (min-width: 901px) {
     .so .sn-desk, .so .season-sky:not(:empty) { top: -84px; bottom: -136px; }
-    /* ตัวละครยืนบนขอบบนของภาพจอ: เพิ่มที่ว่างด้านบนให้พ้นแถบเมนู ปีใหม่มีป้าย HAPPY NEW YEAR เหนือเลขปีอีกชั้น */
-    :is(.so-fest .so, .so:has(.season > svg)) { padding-top: 132px; }
+    /* ตัวละครยืนบนขอบบนของภาพจอ: เพิ่มที่ว่างด้านบนให้พ้นแถบเมนู */
+    :is(.so-fest .so, .so-ny .so, .so:has(.season > svg)) { padding-top: 132px; }
     .so:has(.season > svg) :is(.sn-desk, .season-sky:not(:empty)) { top: -132px; }
-    :is(.so-ny .so, .so-lion .so, .so:has(.season > .snN-y, .season > svg > path[stroke="#B87A0E"])) { padding-top: 204px; }  /* สิงโตตรุษจีนสูงเท่าป้ายปีใหม่ */
-    .so:has(.season > .snN-y, .season > svg > path[stroke="#B87A0E"]) :is(.sn-desk, .season-sky:not(:empty)) { top: -204px; }
+    :is(.so-lion .so, .so:has(.season > svg > path[stroke="#B87A0E"])) { padding-top: 204px; }  /* สิงโตตรุษจีนสูงกว่าชิ้นอื่น */
+    .so:has(.season > svg > path[stroke="#B87A0E"]) :is(.sn-desk, .season-sky:not(:empty)) { top: -204px; }
   }
   @media screen and (max-width: 900px) {
     :is(.so-fest .so, .so:has(.season > svg)) .so-shot { padding-bottom: 44px; }  /* ที่ยืนของตัวละครใต้ภาพ ไม่ทับชื่อขั้นและตัวเลข */
-    .so-ny .so { padding-top: 44px; }  /* ป้ายปีใหม่อยู่ระหว่างแถบเมนูกับกราฟ ไม่โดนตัดและไม่บังกราฟ */
-    .so-ny .so:has(.season) .so-shot { padding-bottom: 84px; }  /* เลขปีกับสายรุ้งสูงกว่าชิ้นอื่น */
-    .so .sn-phone:has(> .snN-bu) { top: -44px; }
-    .so .sn-phone .snN-bu { top: 8px; }
-    .so .season .snN-y { z-index: 3; }  /* เลขปีอยู่หน้าสายรุ้ง ไม่โดนบังตัวท้าย */
-    .so .sn-phone .snN-pp { translate: 0 24px; }  /* พลุกระดาษอยู่ต่ำ สายรุ้งไม่พาดตัวหนังสือ */
-    .so .sn-phone .snN-pp + .snN-pp { --w: 62px !important; translate: 0 4px; }  /* ตัวซ้ายเล็กลง สายรุ้งไม่ทับคำอธิบายสีใต้กราฟ (--w อยู่ใน style ของฉาก) */
-  }
-  @media screen and (min-width: 400px) and (max-width: 900px) {
-    .so-ny .so { padding-top: 60px; }  /* ธงกว้างตามจอ จึงห้อยต่ำกว่าบนมือถือ */
-    .so .sn-phone:has(> .snN-bu) { top: -60px; }
+    html.so-ny .so .so-shot { padding-bottom: 0; }  /* ป้ายเลขปีเตี้ย คร่อมขอบล่างของกรอบได้โดยไม่ต้องเว้นที่ */
   }
   @media screen and (min-width: 431px) and (max-width: 900px) {
     html:not(.so-ny) :is(.so-fest .so, .so:has(.season > svg)) .so-shot { padding-bottom: clamp(72px, 10vw, 90px); }  /* ฉากกว้างตามจอ ดอกไม้จึงสูงกว่าบนมือถือ */
   }
-  @media screen and (min-width: 560px) and (max-width: 700px) {
-    .so .sn-phone .snN-bu + .snN-pp { display: none; }  /* ข้างกรอบไม่มีที่ จะไปอยู่หลังเลข 7 */
-  }
-  @media screen and (max-width: 500px) {
-    .so-ny .so .so-shot::after { height: 313px; }  /* มุมโค้งอยู่หลังกรอบ */
-  }
   @media screen and (min-width: 701px) and (max-width: 900px) {
-    .so .sn-phone .snN-pp + .snN-pp { --w: 56px !important; --x: calc((100vw - 560px) / 4) !important; translate: 0 4px; }  /* อยู่ในที่ว่างซ้ายมือของกรอบ */
-    .so .sn-phone .snN-bu + .snN-pp { --w: 90px !important; --x: calc(100% - (100vw - 560px) / 4) !important; translate: none; }  /* ฝั่งขวาเหมือนกัน ไม่อยู่หลังเลข 7 */
     .so .sn-phone .snV:not(.snVi) { --x: 64px !important; }  /* ลูกโป่งพ้นชื่อขั้นแรก */
   }
   @media screen and (max-width: 700px) {
-    .so .season .snN-y { max-width: 206px; }  /* นาฬิกาแทนเลข 0 ไม่ปีนขึ้นหน้าปกคลิป */
     .so .sn-phone .snMv:last-child { --w: 54px !important; }  /* พวงมาลัยจบเหนือตัวเลขของแถบแรก */
     .so .sn-phone .snV:not(.snVi) { --w: 28px !important; --y: calc(100% - 17px) !important; }  /* ลูกโป่งอยู่ใต้ชื่อขั้น */
     .so .season > svg:has(> path[stroke="#B87A0E"]) { translate: 0 -20px; }
